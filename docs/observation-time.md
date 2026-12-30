@@ -1,6 +1,6 @@
 # How long can bounded errors hide the missing bit?
 
-[One-page note](pair-motion.pdf) · [Two-state proof](pair-motion.md) · [Experiment](../scripts/observation_time.py)
+[One-page note](../academic_paper.pdf) · [Two-state proof](pair-motion.md) · [Experiment](../scripts/observation_time.py)
 
 In the triangle example, making every sensor **32 times more precise** only halves the worst time needed to distinguish the two groups of motions, to leading order. The reason is that the signal starts at the fifth power of time.
 
@@ -59,4 +59,4 @@ The default bound is $2\times 10^{-6}$ and the cadence is $0.001$. The first two
 
 The shifted trials use the construction above with a small margin for floating-point roundoff. They exhibit particular delays. The finite experiment does not maximize over all possible shifts. The [tests](../scripts/test_pair_observation.py) check the leading vectors independently from Cartesian forces, repeat the default runs with half the integration step and compare the small-error estimates at $\epsilon=2\times10^{-10}$.
 
-All three trials use masses $(1,2,1)$ and $G=1$. The third-order trial spins a right triangle with legs 1 and 2. The fourth-order trial starts on a unit equilateral triangle with velocity $(X-\sigma Y,\sigma X,X+\sigma Y)$ at each vertex $(X,Y,0)$, $\sigma=\pm1$. The fifth-order trial is the [example on the one-page note](pair-motion.pdf).
+All three trials use masses $(1,2,1)$ and $G=1$. The third-order trial spins a right triangle with legs 1 and 2. The fourth-order trial starts on a unit equilateral triangle with velocity $(X-\sigma Y,\sigma X,X+\sigma Y)$ at each vertex $(X,Y,0)$, $\sigma=\pm1$. The fifth-order trial is the [sensor noise example](pair-motion.md#a-sharp-example-and-a-noise-limit). The [external acceleration experiment](masking.md) uses masses $(1,4,1)$ and perfect sensors.

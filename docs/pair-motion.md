@@ -1,12 +1,14 @@
 # Many bodies, one missing bit
 
-[One-page note](pair-motion.pdf) · [Noisy measurements](observation-time.md) · [Earlier paper check](paper-check.md)
+[One-page paper](../academic_paper.pdf) · [Lean proof](../formal/OneBit.lean) · [Unknown forces](masking.md) · [Noisy measurements](observation-time.md)
 
 **How many futures fit one snapshot?** At a single instant, measure every labelled pair's squared distance, how fast it is changing, and how fast that rate is changing.
 
 **At most two** for any finite number $N\ge 3$ of Newtonian point masses in three dimensions. The measurements must be exact and physically possible, the masses positive and known, $G$ known, and positions distinct. A future means all labelled distances on the common interval of regular motion. We ignore a common translation, uniform drift, rotation or reflection.
 
-The number of readings grows as $3N(N-1)/2$. What stays small is the **remaining ambiguity**. One bit suffices to select between two candidates. The theorem doesn't give a universal way to measure this bit or attach probabilities to the candidates.
+The bit answers one yes-or-no question **after** observing all those numbers. For the example below, did the triangle initially spin clockwise when viewed from above? Either answer fits the readings. A single extra sign can select the right motion. The theorem gives neither a universal sensor for that sign nor odds for the two answers.
+
+The full snapshot contains $3N(N-1)/2$ numbers. If four bodies form a tetrahedron, [just $4N-10$ links](range-snapshot.md) suffice to reconstruct it, with three numbers per link. Unknown forces change the inference from that snapshot. They can even [keep the spin hidden from a perfect continuous record](masking.md).
 
 - For **any** $N\ge 3$, two genuinely different distance histories can fit. With four or more bodies spanning 3D, the ambiguity requires a special pattern of velocities.
 - For **three**, we can compute the two candidates and identify a single third, fourth or fifth derivative that distinguishes them whenever their distance histories differ.
@@ -65,6 +67,8 @@ p=Xh,\quad q=X\ell,\quad u=Vh,\quad v=V\ell.
 $$
 
 These dot products give the matrix in step 1. Since the sum of the two mixed terms is fixed, the three values of $b$ would be distinct. Step 1 rules this out. These combinations need not be physical orbits. Only their instantaneous dot products matter. This argument also covers collinear and planar systems.
+
+The [Lean proof](../formal/README.md) uses finite sums with repetitions in place of a generic choice. It verifies the at-most-two bound on the full mixed matrices from the three sets of Gram data. The reduction to those inputs and the implications for the differential equations are given here.
 
 ### Step 3 · Show the bound is sharp for every body count
 
@@ -158,7 +162,7 @@ python3 scripts/observation_time.py
 python3 -B -m unittest discover -s scripts -p 'test_pair*.py' -v
 ```
 
-The three-body demo computes both endpoints from the first three rows of the table. The [independent Cartesian calculation](../scripts/test_pair_cartesian.py) differentiates the vector forces directly and advances a Taylor expansion. Tests check derivatives through order five, both trajectories at all 701 times against Cartesian motion and a half-step run (absolute tolerance $10^{-8}$ in squared distance), and the first distinguishable sample. The many-body demo is a forward example, with a small CLI range of 3–32 bodies. Use `just pair-paper` with pdfLaTeX, Latin Modern and TikZ to regenerate the [one-page PDF](pair-motion.pdf) and plot.
+The three-body demo computes both endpoints from the first three rows of the table. The [independent Cartesian calculation](../scripts/test_pair_cartesian.py) differentiates the vector forces directly and advances a Taylor expansion. Tests check derivatives through order five, both trajectories at all 701 times against Cartesian motion and a half-step run (absolute tolerance $10^{-8}$ in squared distance), and the first distinguishable sample. The many-body demo is a forward example, with a small CLI range of 3–32 bodies. Use `just pair-paper` with pdfLaTeX, Latin Modern and TikZ to regenerate the [one-page PDF](../academic_paper.pdf) and numerical table.
 
 ```python
 from scripts import pair_motion as pm
@@ -179,9 +183,11 @@ For known vectors use `python3 scripts/pair_motion.py --ic path/to/ic.json` with
 ## Further research
 
 - **What derivative order suffices for four bodies?** The proof bounds the number of candidates. The third-through-fifth rule uses the closed equations for a triangle. Whether an equally low order suffices for a tetrahedron is a separate project question.
-- **Which sensors can be dropped?** The proof uses every pair. For incomplete measurements, body positions, accelerations and the dimension of the remaining ambiguity all need rechecking.
+- **Which sensors can be dropped?** [Four moving anchors](range-snapshot.md) suffice in a spanning configuration. How well can a sparse network handle errors or an almost flat tetrahedron?
 - **How common are orbits that travel arbitrarily far and return repeatedly in both time directions?** The [zero-measure conjecture, Conjecture 1.2](https://web.mat.upc.edu/tere.m-seara/articles/GuardiaLSCMP2025legal.pdf#page=3) is a broader open problem. A finite simulation can count returns before a deadline but cannot settle an infinite-time measure claim.
 
 ## Context and priority
+
+There is a precise precedent for the generic triangle count. For two columns, the known Gram data specify $\|(sX+tV)(a,b)^\top\|^2$. This is a quadratic form on the quadric surface with homogeneous coordinates $[sa:sb:ta:tb]$ in $\mathbb P^3$. Its three-square representations correspond to the three coordinate rows up to orthogonal equivalence. [Blekherman, Plaumann, Sinn and Vinzant, Theorem 2.15](https://arxiv.org/pdf/1606.04387#page=14) gives exactly two representations for a generic nonnegative form there. The proof above handles nongeneric inputs and arbitrary numbers of labels in the same elementary framework.
 
 The foundation is Lagrange's reduction, presented in [Albouy, pp. 3–5, equation (5)](https://perso.imcce.fr/alain-albouy/Albouy_Nankai09_2004.pdf#page=5). [Tisserand, vol. I, chapter VIII, pp. 135–138](https://upload.wikimedia.org/wikipedia/commons/2/20/Trait%C3%A9_de_m%C3%A9canique_c%C3%A9leste_%28IA_gri_33125000752077%29.pdf#page=151) discusses the classical quartic for the missing scalar. [Chenciner's survey](https://arxiv.org/abs/1111.1334) treats the general $N$-body reduction. Closely related reconstruction work includes [kinetic Euclidean distance matrices](https://arxiv.org/abs/1811.03193) and [relative kinematics of mobile networks](https://arxiv.org/abs/1807.11296). The claims here are supported by the arguments above. Historical priority and novelty of the proposed research questions remain unverified.

@@ -80,17 +80,31 @@ test:
 bench:
   cargo bench
 
-paper:
-  if command -v pdflatex >/dev/null 2>&1; then PDFLATEX="pdflatex"; elif [ -x "/Library/TeX/texbin/pdflatex" ]; then PDFLATEX="/Library/TeX/texbin/pdflatex"; else echo "pdflatex not found. Install BasicTeX or TeX Live." >&2; echo "macOS: brew install --cask basictex" >&2; exit 1; fi; "$PDFLATEX" -interaction=nonstopmode academic_paper.tex
+legacy-paper:
+  mkdir -p results/legacy-paper
+  PATH="$PATH:/Library/TeX/texbin" pdflatex -halt-on-error -interaction=nonstopmode -output-directory=results/legacy-paper docs/archive/academic_paper.tex
 
-# Compile the one-page note with fresh plot data. Keep build files under results/.
-pair-paper:
+# Use the Lean standard library, with one compiler thread per file.
+proof:
+  #!/usr/bin/env bash
+  set -euo pipefail
+  cd formal
+  export LEAN_PATH=../results/formal
+  mkdir -p "$LEAN_PATH"
+  for unit in Dependence Separation Four OneBit Spin Mask Forecast; do
+    lean -j1 -DwarningAsError=true -o "$LEAN_PATH/$unit.olean" "$unit.lean"
+  done
+  lean -j1 -DwarningAsError=true Check.lean
+
+# Compile fresh experiment values into the one-page note.
+paper:
   #!/usr/bin/env bash
   set -euo pipefail
   export PATH="$PATH:/Library/TeX/texbin"
   mkdir -p results/pair-paper
-  python3 -B scripts/pair_motion.py --stride 25 > results/pair-paper/example.csv
-  cd results/pair-paper
-  pdflatex -halt-on-error -interaction=nonstopmode ../../docs/pair-motion.tex
-  grep -q '(1 page,' pair-motion.log || { echo 'Expected a single page' >&2; exit 1; }
-  cp pair-motion.pdf ../../docs/
+  python3 -B scripts/paper_data.py > results/pair-paper/values.tex
+  pdflatex -halt-on-error -interaction=nonstopmode -output-directory=results/pair-paper academic_paper.tex
+  grep -q '(1 page,' results/pair-paper/academic_paper.log || { echo 'Expected a single page' >&2; exit 1; }
+  cp results/pair-paper/academic_paper.pdf .
+
+pair-paper: paper
