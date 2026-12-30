@@ -91,7 +91,7 @@ proof:
   cd formal
   export LEAN_PATH=../results/formal
   mkdir -p "$LEAN_PATH"
-  for unit in Dependence Separation Four OneBit Spin Mask Forecast Pulse FourReadings Moment Direction ShortPulse LongPulse Perfect; do
+  for unit in Dependence Separation Four OneBit Spin Mask Forecast Pulse FourReadings Moment Direction ShortPulse LongPulse Perfect Camera; do
     lean -j1 -DwarningAsError=true -o "$LEAN_PATH/$unit.olean" "$unit.lean"
   done
   lean -j1 -DwarningAsError=true Check.lean

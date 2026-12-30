@@ -6,6 +6,7 @@ import Pulse
 import LongPulse
 import Perfect
 import Direction
+import Camera
 
 #print axioms PairMotion.oneBit
 #print axioms PairMotion.spinSplit
@@ -22,3 +23,5 @@ import Direction
 #print axioms PairMotion.FourReadings.shortPulse
 #print axioms PairMotion.FourReadings.longPulse
 #print axioms PairMotion.Perfect.minimax
+#print axioms PairMotion.Camera.fiveBlind
+#print axioms PairMotion.Camera.sixSigns

@@ -179,6 +179,30 @@
         </div>
       </div>
     </section>
+    <section class="limit" id="camera">
+      <div>
+        <p class="kicker">A fixed camera clock</p>
+        <h2>What if the camera misses those times?</h2>
+        <p>Try a camera with 110 frames per time unit. It offers eleven frames around the push. The spin is either +1 or −1, the impulse has strength 1, and the angle error can reach 1 µrad.</p>
+        <p><strong>Choose any five frames.</strong> For every choice there are two allowed motions with opposite spins that can both report 90° at those frames. The example changes to fit your selection.</p>
+        <p>With the right six frames, the sign is guaranteed for every allowed motion. The weighted estimate has error at most 0.9914, just below 1.</p>
+        <a class="textlink" href="__REPO__/docs/camera.md" target="_blank" rel="noopener">See the six weights and the proof ↗</a>
+      </div>
+      <div class="data clockLab">
+        <div class="bar"><h3>True offset from 90°</h3><span id="clockStatus" role="status"></span></div>
+        <div class="framePlot">
+          <div class="frameAxis mono" aria-hidden="true"><span>+1</span><span>0</span><span>−1</span></div>
+          <div id="frameButtons" role="group" aria-label="Select camera frames" aria-describedby="frameHelp"></div>
+        </div>
+        <div class="clockKey"><span class="plus">● +1 spin</span><span class="minus">◆ −1 spin</span><span>↕ Beyond ±1 µrad</span></div>
+        <p class="fine" id="frameHelp">The shaded band is the sensor error allowance in µrad. Select a column to toggle it. A sixth choice replaces the oldest. Frame zero is the push.</p>
+        <div class="actions bitTest">
+          <button class="action" id="sixFrames">Use six decisive frames</button>
+          <button class="action" id="resetFrames">Reset five</button>
+        </div>
+        <p class="fine" id="clockNote" aria-live="polite"></p>
+      </div>
+    </section>
     <section class="limit" id="perfect">
       <div>
         <p class="kicker">A perfect sensor</p>

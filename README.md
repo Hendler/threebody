@@ -16,7 +16,8 @@ Open [`index.html`](index.html) in a browser from your checkout, or save the dow
 2. Restore the push. The default estimates are about $+0.990$ and $-0.990$ rad per time unit. Their uncertainty is at most $0.567$. Neither interval contains zero, so both signs are clear.
 3. Change **Sampling** to 60 frames per time unit. The bound rises to $1.8108$ and no longer certifies the signs. At 240 it falls to $0.6228$. A fixed camera uses the best symmetric pair of frame offsets under this rule.
 4. Choose **Wind + lift** and **Try matched pulses**. Switch between a flat and a triangular push. The readings change, while the four sample times and the bound stay fixed.
-5. In **A perfect sensor**, play both controlled orbits. A shared controller cancels gravity and adds forces that keep every side length identical in both runs. Even perfect ranges can miss the sign in this wider class.
+5. Under **A fixed camera clock**, pick any five of the eleven frames. The page finds two opposite spins that could give identical readings. Select **Use six decisive frames** to see where those motions separate.
+6. In **A perfect sensor**, play both controlled orbits. A shared controller cancels gravity and adds forces that keep every side length identical in both runs. Even perfect ranges can miss the sign in this wider class.
 
 ## The result in one line
 
@@ -34,7 +35,9 @@ The target $\omega$ is the angular speed of the ray from A to B **toward the ray
 
 **If only the sign is missing**, a guaranteed answer exists exactly when the known magnitude exceeds $Mc/k$. For possible spins $+1$ and $-1$ and the default impulse, an angle error cap of 5 microradians suffices. At 5.5 microradians even a continuous recording can be ambiguous. [Lean checks the strict threshold](formal/Direction.lean).
 
-**Research status.** Maneuvers for [angles-only navigation](https://doi.org/10.1109/TAES.2009.5259193) and [optimal differentiation with bounded noise](https://arxiv.org/abs/2111.12638) are established subjects. The proposed contribution is the four-reading result, its pulse timing rule and the physical examples showing why more readings need not help. Priority and real-world performance remain open.
+**What if a camera misses the optimal times?** In the [110-frame clock experiment](docs/camera.md), only eleven frames fall in the observation window. With a unit impulse, $M=108$, possible spins $\pm1$ and error up to one microradian, **exactly six frames are required** for a guaranteed sign decision. Every five-frame choice admits an indistinguishable pair. The six frames at indices $-3,-2,-1,1,2,3$ always suffice. [Lean checks the integer examples and the counting argument](formal/Camera.lean).
+
+**Research status.** Maneuvers for [angles-only navigation](https://doi.org/10.1109/TAES.2009.5259193) and [optimal differentiation with bounded noise](https://arxiv.org/abs/2111.12638) are established subjects. The proposed contribution is the four-reading result, the timing variance rule and the clock example with an exact sample count. Priority and real-world performance remain open.
 
 ## Reproduce the numbers
 
@@ -45,6 +48,7 @@ python3 -B scripts/spin_probe.py
 python3 -B scripts/spin_probe.py --air --duration .003
 python3 -B scripts/spin_probe.py --air --duration .004242640687119286 --profile tent
 python3 -B scripts/spin_probe.py --air --duration .020
+python3 -B scripts/camera_clock.py --frames -4 -3 -2 1 2
 python3 -B scripts/perfect_spin.py
 ```
 

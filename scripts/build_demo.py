@@ -5,6 +5,7 @@ from dataclasses import asdict
 import json
 from pathlib import Path
 
+import camera_clock as camera
 import perfect_spin as perfect
 import spin_probe as probe
 
@@ -17,6 +18,8 @@ FILE = ROOT / "index.html"
 def configuration():
     return {"medium": asdict(probe.system(1, air=True)), "jerk": probe.JERK,
             "finiteJerk": probe.FINITE_JERK, "window": probe.WINDOW,
+            "clock": {"examples": camera.examples(), "cap": camera.CAP, "six": camera.SIX,
+                      "weights": camera.WEIGHTS, "rate": camera.RATE},
             "perfect": {"kick": perfect.KICK, "duration": perfect.DURATION, "speed": perfect.SPEED}}
 
 
@@ -27,7 +30,7 @@ def render():
         "/*__STYLE__*/": (WEB / "style.css").read_text(encoding="utf-8"),
         "/*__PHYSICS__*/": (WEB / "physics.js").read_text(encoding="utf-8"),
         "/*__APP__*/": "\n".join((WEB / script).read_text(encoding="utf-8")
-                                for script in ("view.js", "charts.js", "playback.js", "app.js")),
+                                for script in ("view.js", "charts.js", "playback.js", "camera.js", "app.js")),
         "/*__CONFIG__*/": json.dumps(data, separators=(",", ":"), allow_nan=False),
         "__JERK__": f"{data['jerk']:g}",
         "__FINITE_JERK__": f"{data['finiteJerk']:g}",

@@ -1,7 +1,9 @@
 """Generate the one-page paper's numbers and plotted data from the simulator."""
 
 import math
+from itertools import combinations
 
+import camera_clock as camera
 import perfect_spin
 import spin_probe as probe
 
@@ -10,6 +12,13 @@ def main():
     epsilon, k, m = 1e-6, 1.0, probe.FINITE_JERK
     print(rf"\def\residualcap{{{m:g}}}")
     print(rf"\def\floorval{{{perfect_spin.SPEED:g}}}")
+    examples = camera.examples()
+    choices = list(combinations(camera.FRAMES, 5))
+    if not all(any(camera.hides(row, times) for row in examples.values()) for times in choices):
+        raise ValueError("missing a five-frame counterexample")
+    bound = camera.six_bound()
+    print(rf"\def\choices{{{len(choices)}}}")
+    print(rf"\def\clockradius{{{bound.numerator}/{bound.denominator}}}")
     print(r"\def\spinrows{%")
     cases = [(r"Flat, $0.003$", "box", .003),
              (r"Triangle, $0.003\sqrt2$", "tent", .003*math.sqrt(2)),

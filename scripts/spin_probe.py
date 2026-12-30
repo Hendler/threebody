@@ -141,12 +141,22 @@ def witness_state(time, spin, plan):
     else:
         vx, vz = (plan.kick if time >= 0 else 0), omega
         x, z = 1 + vx*time, omega*time
-    r2 = x*x + z*z
     g, dg, ddg = extremal(time/h, delta/h, plan.profile)
+    return oriented_triangle(x, z, vx, vz, b_acc, omega, spin*plan.epsilon*g,
+                             spin*plan.epsilon*dg/h, spin*plan.epsilon*ddg/h**2)
+
+
+def oriented_triangle(x, z, vx, vz, b_acc, omega, offset, rate, curvature):
+    """Lift an angle jet about π/2 to physical positions, velocities and forces.
+
+    B follows a radial-force path with conserved angular momentum omega.
+    The angle at A is supplied independently. C stays one unit from A.
+    """
+    r2 = x*x + z*z
     # The polar angle of B has velocity omega/r² on every segment.
-    phase = math.atan2(z, x) + math.pi/2 + spin*plan.epsilon*g
-    speed = omega/r2 + spin*plan.epsilon*dg/h
-    accel = -2*omega*(vx*x + vz*z)/r2**2 + spin*plan.epsilon*ddg/h**2
+    phase = math.atan2(z, x) + math.pi/2 + offset
+    speed = omega/r2 + rate
+    accel = -2*omega*(vx*x + vz*z)/r2**2 + curvature
     c, s = math.cos(phase), math.sin(phase)
     p = (fm.ZERO, (x, 0, z), (c, 0, s))
     v = (fm.ZERO, (vx, 0, vz), (-s*speed, 0, c*speed))

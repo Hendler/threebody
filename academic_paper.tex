@@ -28,7 +28,7 @@
 {\fontsize{29}{32}\selectfont\bfseries Four angle readings and one push\par}
 \vspace{4pt}
 {\sffamily\fontsize{12}{15}\selectfont
-Two triangles can spin in opposite directions with all three sides identical. Give one body a radial push. Four readings of a single angle can then match the best worst-case accuracy of a continuous recording.\par}
+Which way is a triangle spinning? With one radial push, four well-timed angles can match the worst-case accuracy of a continuous recording. On a fixed clock, even five can fail.\par}
 \vspace{9pt}
 \begin{minipage}[c]{0.265\linewidth}
 \centering
@@ -47,9 +47,9 @@ Two triangles can spin in opposite directions with all three sides identical. Gi
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.707\linewidth}
-\textbf{What to measure.} Let $\omega$ be the signed angular speed of ray $AB$ toward ray $AC$ at time zero. Either ray may turn. Read $\theta=\angle BAC$ with absolute error $\epsilon$ radians. Accelerate B by $kp(t)(B-A)$, with $k>0$ and an even nonnegative pulse $p$ of unit area and timing variance $\sigma^2$.\par
+\textbf{What to measure.} At time zero ray $AB$ turns toward ray $AC$ at signed speed $\omega$. Either ray may move. Read $\theta=\angle BAC$ to within $\epsilon$ radians. Push B with acceleration $kp(t)(B-A)$, $k>0$. The even nonnegative pulse $p$ has unit area and timing variance $\sigma^2$.\par
 \vspace{4pt}
-Let $H$ be the fraction delivered so far. Assume $\theta''-2k\omega H$ changes by at most $M$ per unit time. For an impulse $\Delta v_B=k(B-A)$, the polar product rule gives a jump $[\theta'']=2k\omega$ if other transverse accelerations are continuous.\par
+Let $H$ be the fraction delivered so far. Assume $\theta''-2k\omega H$ changes by at most $M$ per unit time. An impulse $\Delta v_B=k(B-A)$ gives $[\theta'']=2k\omega$ if other transverse accelerations are continuous.\par
 \end{minipage}
 \divider
 \subhead{When to look}
@@ -59,7 +59,7 @@ Set $h=(3\epsilon/M)^{1/3}$ and $c=\sqrt{3(h^2+\sigma^2)}$. Take readings $y$ at
 $\displaystyle \widehat\omega=\frac{2[D(b)-D(a)]}{k(b-a)(1-\sigma^2/(ab))}\,,\qquad
 |\widehat\omega-\omega|\le\frac{M}{k}\sqrt{3(h^2+\sigma^2)}\,.$\par}
 \vspace{6pt}
-\textbf{One missing bit.} If only the sign of a known speed $\Omega$ is missing, a guaranteed decision is possible exactly when $\Omega>Mc/k$. For unknown speed, report the sign if the error interval excludes zero. For an impulse, $b/a=2+\sqrt3$ and cutting sensor error eightfold halves the uncertainty.
+\textbf{One missing bit.} For known speed $\Omega$, the sign is guaranteed exactly when $\Omega>Mc/k$. For an impulse, $b/a=2+\sqrt3$ and cutting sensor error eightfold halves the uncertainty.
 \divider
 \begin{minipage}[t]{0.48\linewidth}
 \labeltext{DIFFERENT PUSHES, SAME FOUR TIMES}\par\vspace{4pt}
@@ -77,7 +77,7 @@ $\displaystyle \widehat\omega=\frac{2[D(b)-D(a)]}{k(b-a)(1-\sigma^2/(ab))}\,,\qq
 \node[clay,font=\sffamily\footnotesize] at (1.83,.93) {triangular};
 \end{tikzpicture}\par
 \raggedright\small
-\textbf{Upper bound.} Integrate the odd part of $\theta''$ twice. In $D(b)-D(a)$ the initial slope cancels. The pulse contributes $k\omega(b-a)(1-\sigma^2/(ab))/2$. The residual contributes at most $M(b^2-a^2)/6$ and noise at most $\epsilon(1/a+1/b)$. Substitution gives the bound. On this shortest symmetric window every optimal finite sampling rule needs all four times on a flat record.\par
+\textbf{Upper bound.} Integrate the odd part of $\theta''$ twice. In $D(b)-D(a)$ the initial slope cancels. The pulse contributes $k\omega(b-a)(1-\sigma^2/(ab))/2$. The residual contributes at most $M(b^2-a^2)/6$ and noise at most $\epsilon(1/a+1/b)$. On this shortest symmetric window all four times are needed on a flat record.\par
 \end{minipage}\hfill
 \begin{minipage}[t]{0.483\linewidth}
 \labeltext{OPPOSITE SPINS, SAME POSSIBLE RECORD}\par\vspace{4pt}
@@ -99,7 +99,7 @@ $\big((s-x)^3-3(s-x)-3s\,\mathbb E(Y-x)_+^2\big)/2$ through $x=s+1$. It stays in
 \end{minipage}
 \divider
 \subhead{A test with gravity, wind, drag and thermal lift}
-{\small Three equal masses, unit equilateral start, initial spins $\pm1$, $k=1$, $M=\residualcap$, $\epsilon=1$ microradian. The short pushes have equal variance. The longer push uses the general timing rule, with inner readings during the push. Rates are in radians per time unit. Estimates use simulated angles before sensor error.\par}
+{\small Three equal masses, unit equilateral start, spins $\pm1$, $k=1$, $M=\residualcap$, $\epsilon=1$ microradian. Rates in radians per time unit use simulated angles before sensor error. The first two pushes have equal variance.\par}
 \vspace{4pt}
 {\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
@@ -108,12 +108,14 @@ $\big((s-x)^3-3(s-x)-3s\,\mathbb E(Y-x)_+^2\big)/2$ through $x=s+1$. It stays in
 \spinrows
 \end{tabular*}\par}
 \vspace{5pt}
-{\small\textbf{Reading the table.} Both short pushes resolve the spin. The long one leaves it uncertain. For a flat push of width $2\delta$, perfect continuous angles give sharp error $M\delta/k$, here $\floorval$ even with zero noise. A separate controller can hold a right angle at either limiting spin with all three lengths identical.\par}
+{\small\textbf{Even perfect ranges.} Both short pulses resolve the sign. For the long flat pulse of width $2\delta$, additional forces can keep all three lengths identical at opposite rates $\pm M\delta/k=\pm\floorval$ even with perfect sensors.\par}
+\divider
+{\small\repo{docs/camera.md}{A clock that requires six frames.} Set $\omega=\pm1$, $k=1$ (impulse), $M=108$, $\epsilon=1$ microradian. Sample at $j\Delta$ with $\Delta=1/110$, $|j|\le5$. Each of the \choices{} five-frame choices admits an indistinguishable pair. Weight frames $(-3,-2,-1,1,2,3)$ by $(1,-9,15,-15,9,-1)/(12\Delta^2)$. Error is at most $\clockradius<1$, so the sign is certain.\par}
 \vfill
 {\color{line}\hrule}\vspace{4pt}
 {\sffamily\fontsize{8.7}{10.6}\selectfont\color{slate}
 \textbf{Scope.} Exact timing, $M>0$, $0<\epsilon<\pi/2$, noncollinear rays and bounded errors. Numerical errors are separate.
-\repo{formal/README.md}{Lean 4} checks the normalized minimax and moment arguments. The \repo{docs/four-readings.md}{full proof} adds calculus, longer pulses and the physical constructions.\\
+\repo{formal/README.md}{Lean 4} checks the normalized minimax argument and frame certificates. The \repo{docs/four-readings.md}{full proof} adds calculus, longer pulses and physical examples.\\
 \href{https://github.com/Hendler/threebody/pull/2}{\textbf{Simulation and sources} \enspace github.com/Hendler/threebody \enspace PR 2}\hfill
 \href{https://arxiv.org/abs/2111.12638}{Related work \enspace Seeber \& Haimovich, arXiv 2111.12638}\par}
 \end{document}

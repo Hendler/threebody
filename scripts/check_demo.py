@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from itertools import combinations
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -81,6 +82,36 @@ def check(page):
     at("#above").click()
     assert "no rule" in at("#binaryNote").text_content()
     assert at("#above").get_attribute("aria-pressed") == "true"
+    assert at("#frameButtons button").count() == 11
+    assert at('#frameButtons button[aria-pressed="true"].beyond').count() == 0
+    at("#frameButtons button").first.click()
+    assert at('#frameButtons button[aria-pressed="true"]').count() == 5
+    assert at('#frameButtons button[aria-pressed="true"].beyond').count() == 0
+    prior = at("#clockNote").text_content()
+    at("#sixFrames").click()
+    assert at('#frameButtons button[aria-pressed="true"]').count() == 6
+    assert at('#frameButtons button[aria-pressed="true"].beyond').count() > 0
+    assert "Sign guaranteed" in at("#clockStatus").text_content()
+    at("#sixFrames").click()
+    assert at("#clockNote").text_content() == prior
+    if page.context.browser.browser_type.name == "chromium":
+        # Test the whole clock through the actual controls, including returning
+        # from the six decisive frames to the previous five.
+        page.evaluate("""groups => {
+          const all = [...document.querySelectorAll("#frameButtons button")];
+          const six = document.getElementById("sixFrames");
+          const checked = b => b.getAttribute("aria-pressed")==="true";
+          const outside = b => checked(b) && b.classList.contains("beyond");
+          for (const group of groups) {
+            all.forEach((b,i)=>{if (checked(b) && !group.includes(i)) b.click();});
+            group.forEach(i=>{if(!checked(all[i])) all[i].click();});
+            if(all.some(outside) || all.filter(checked).length!==5) throw Error("Bad five: "+group);
+            six.click();
+            if (!all.some(outside) || all.filter(checked).length!==6) throw Error("Bad six: "+group);
+            six.click();
+          }
+        }""", list(combinations(range(11), 5)))
+    at("#resetFrames").click()
     at("#playPair").click()
     page.wait_for_function("Number(document.querySelector('#seekPair').value) > -.44")
     at("#playPair").click()

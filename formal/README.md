@@ -19,6 +19,7 @@ Run `just proof` at the repository root using `just` and Lean 4.37.1 (pinned in 
 | [`FourReadings.shortPulse`](ShortPulse.lean) | The impulse and every rectangle of normalized half-width $0\le d\le1$ fit the envelope and have sharp error $s$ at offsets $s\pm1$. | Supply the positive root $s^2=3+d^2$. |
 | [`FourReadings.longPulse`](LongPulse.lean) | The algebraic equations for a long rectangular pulse imply the minimax result, including the bound between sample times. | The existence of the scalar root follows by continuity and monotonicity in the proof. |
 | [`Perfect.minimax`](Perfect.lean) | The sharp error for the complete exact curvature record during a flat pulse is $M\delta/k$. | Recovering curvature from a perfect continuous angle record, and realizing the constant-angle histories by physical forces. |
+| [`Camera.fiveBlind` and `Camera.sixSigns`](Camera.lean) | Exact integer recurrence, validity and coverage of the five examples and their reflections for every selection of up to five frames. The six-frame weighted score gives the right sign under the stated noise and residual bounds. | [The camera proof](../docs/camera.md) gives the truncated powers, interpretation of the coefficients, argument for adaptive sampling and integral bound on the residual. |
 
 ### How the data enter Lean
 

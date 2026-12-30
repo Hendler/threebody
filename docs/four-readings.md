@@ -170,7 +170,7 @@ More generally, for bounded density $p$ the perfect-record radius is $M/(2k\|p\|
 
 ## What is established here?
 
-The mathematical statement concerns a single known push and an angular observation with deterministic bounded errors. It is a worst-case guarantee. It does not assert that extra frames have no statistical value, or that the default vacuum orbit is itself a worst case. The fixed-clock option searches symmetric pairs on the clock and makes no optimality claim about all grid algorithms.
+The mathematical statement concerns a single push and an angular observation with deterministic bounded errors. It is a worst-case guarantee. It does not assert that extra frames have no statistical value, or that the default vacuum orbit is itself a worst case. The fixed-clock option searches symmetric pairs on the clock and makes no optimality claim about all grid algorithms. In a [separate fixed-clock experiment](camera.md), five readings can fail and six guarantee the sign.
 
 [Lean](../formal/README.md) checks the normalized minimax certificate, the moment envelope argument, the box-pulse formulas given their scalar hypotheses, the perfect flat-pulse bound and the projected jump algebra. The calculus, actuator comparison, existence arguments, sample necessity, tail continuation and physical realizations are mathematical arguments here and in the [mechanics note](pulse-physics.md).
 

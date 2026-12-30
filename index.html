@@ -242,6 +242,37 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
   th{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+.framePlot{display:flex;gap:5px;margin:10px 0 14px}
+.frameAxis{position:relative;width:27px;font-size:13px;color:var(--quiet)}
+.frameAxis span{position:absolute;top:calc((100% - 29px)*.19);right:0;transform:translateY(-50%)}
+.frameAxis span:nth-child(2){top:calc((100% - 29px)*.5)}
+.frameAxis span:last-child{top:calc((100% - 29px)*.81)}
+#frameButtons{flex:1;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));min-width:0}
+#frameButtons button{display:block;min-width:0;border-radius:5px}
+#frameButtons button:focus-visible{outline-offset:1px;z-index:1}
+.frameMarks{position:relative;display:block;height:171px;
+  background:linear-gradient(transparent 18.8%,#a9bdb2 18.8% 19.5%,#e5eee7 19.5% 49.7%,#8ba69f 49.7% 50.3%,#e5eee7 50.3% 80.5%,#a9bdb2 80.5% 81.2%,transparent 81.2%)}
+.frameMarks::after{content:"";position:absolute;left:50%;top:3px;bottom:3px;border-left:1px dashed #c3d1cc}
+.frameMarks i{position:absolute;left:50%;transform:translate(-50%,-50%);color:var(--teal);border-radius:50%;background:currentColor;
+  width:9px;height:9px;z-index:1;opacity:.45}
+.frameMarks i+i{border-radius:0;transform:translate(-50%,-50%) rotate(45deg);color:var(--rust);width:8px;height:8px}
+.beyond .frameMarks i{width:auto;height:auto;background:none;font:bold 21px/1 sans-serif;transform:translate(-50%,-50%)}
+.frameIndex{display:block;font-size:14px;border-radius:5px;margin:0 2px;line-height:29px}
+#frameButtons button[aria-pressed=true] .frameIndex{background:var(--night);color:white}
+#frameButtons button[aria-pressed=true] i,#frameButtons button:hover i{opacity:1}
+#frameButtons button[aria-pressed=true] .frameMarks{box-shadow:inset 0 0 0 1px #a2b5ab;border-radius:5px}
+#frameButtons button:hover .frameIndex{background:var(--teal);color:white}
+.clockKey{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;font-weight:550}
+#clockStatus{font-size:13px;font-weight:600;color:var(--rust)}
+#clockStatus.certain{color:var(--teal)}
+@media(max-width:480px){
+  .frameAxis{width:17px;font-size:11px}
+  .frameIndex{margin:0 1px;font-size:11.5px}
+  .frameMarks{height:139px}
+  .clockKey{gap:7px 12px;font-size:12px}
+  .bitTest{gap:7px}
+  .bitTest .action{font-size:13px;padding-inline:8px}
+}
   </style>
 </head>
 <body>
@@ -412,6 +443,30 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
           <button class="action" id="below">Impulse · 5 µrad</button>
           <button class="action" id="above">Impulse · 5.5 µrad</button>
         </div>
+      </div>
+    </section>
+    <section class="limit" id="camera">
+      <div>
+        <p class="kicker">A fixed camera clock</p>
+        <h2>What if the camera misses those times?</h2>
+        <p>Try a camera with 110 frames per time unit. It offers eleven frames around the push. The spin is either +1 or −1, the impulse has strength 1, and the angle error can reach 1 µrad.</p>
+        <p><strong>Choose any five frames.</strong> For every choice there are two allowed motions with opposite spins that can both report 90° at those frames. The example changes to fit your selection.</p>
+        <p>With the right six frames, the sign is guaranteed for every allowed motion. The weighted estimate has error at most 0.9914, just below 1.</p>
+        <a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/camera.md" target="_blank" rel="noopener">See the six weights and the proof ↗</a>
+      </div>
+      <div class="data clockLab">
+        <div class="bar"><h3>True offset from 90°</h3><span id="clockStatus" role="status"></span></div>
+        <div class="framePlot">
+          <div class="frameAxis mono" aria-hidden="true"><span>+1</span><span>0</span><span>−1</span></div>
+          <div id="frameButtons" role="group" aria-label="Select camera frames" aria-describedby="frameHelp"></div>
+        </div>
+        <div class="clockKey"><span class="plus">● +1 spin</span><span class="minus">◆ −1 spin</span><span>↕ Beyond ±1 µrad</span></div>
+        <p class="fine" id="frameHelp">The shaded band is the sensor error allowance in µrad. Select a column to toggle it. A sixth choice replaces the oldest. Frame zero is the push.</p>
+        <div class="actions bitTest">
+          <button class="action" id="sixFrames">Use six decisive frames</button>
+          <button class="action" id="resetFrames">Reset five</button>
+        </div>
+        <p class="fine" id="clockNote" aria-live="polite"></p>
       </div>
     </section>
     <section class="limit" id="perfect">
@@ -1074,6 +1129,79 @@ function playback({stage, seek, play, jump, output, reduced, speed, paint, label
   return {draw, setPlaying, scrub, replay, start, end, finished:()=>time===end};
 }
 
+/* Eleven fixed frames, exact integer witnesses read from formal/Camera.lean.
+ * The separate six-frame experiment keeps the same two underlying motions.
+ */
+function cameraExperiment({examples,cap,six,weights,rate}) {
+  const buttons = document.getElementById("frameButtons");
+  const status = document.getElementById("clockStatus");
+  const note = document.getElementById("clockNote");
+  const test = document.getElementById("sixFrames");
+  const initial = [-2,-1,0,1,2];
+  let selected = initial.slice(), decisive = false;
+  const label = i => (i>0 ? "+" : i<0 ? "−" : "")+Math.abs(i);
+  const columns = Array.from({length:11},(_,index)=>{
+    const frame=index-5;
+    const button = document.createElement("button");
+    button.innerHTML='<span class="frameMarks" aria-hidden="true"><i></i><i></i></span>'+
+      '<span class="frameIndex mono">'+label(frame)+'</span>';
+    button.addEventListener("click",()=>{
+      if (decisive) selected=six.slice();
+      decisive=false;
+      const at=selected.indexOf(frame);
+      if (at>=0) selected.splice(at,1);
+      else selected.push(frame);
+      selected=selected.slice(-5);
+      draw();
+    });
+    buttons.append(button);
+    return button;
+  });
+
+  function draw() {
+    const frames = decisive ? six : selected;
+    const [name,values] = Object.entries(examples).find(([,row])=>
+      selected.every(i=>Math.abs(row[i+5])<=cap));
+    const score = six.reduce((total,i,j)=>total+weights[j]*values[i+5],0);
+    const estimate=score/cap*1e-6*rate**2/12;
+    const noise=weights.reduce((sum,c)=>sum+Math.abs(c),0)*1e-6*rate**2/12;
+    if (estimate<=noise) throw new Error("The camera examples are inconsistent.");
+    status.textContent = decisive ? "6 · Sign guaranteed" :
+      selected.length ? selected.length+" · Can match" : "Select frames";
+    status.classList.toggle("certain",decisive);
+    test.textContent=decisive ? "Back to my frames" : "Use six decisive frames";
+    test.setAttribute("aria-pressed",String(decisive));
+    columns.forEach((button,index)=>{
+      const i=index-5, offset=values[index]/cap, beyond=Math.abs(offset)>1;
+      button.setAttribute("aria-pressed",String(frames.includes(i)));
+      button.setAttribute("aria-label","Frame "+label(i)+". Offsets "+
+        offset.toFixed(5)+" and "+(-offset).toFixed(5)+" microradians."+
+        (beyond ? " Outside the band." : " Within the band."));
+      button.title="Frame "+label(i)+"  ·  "+offset.toFixed(5)+" / "+(-offset).toFixed(5)+" µrad";
+      button.classList.toggle("beyond",beyond);
+      button.querySelectorAll("i").forEach((marker,j)=>{
+        const v=(j ? -1 : 1)*offset;
+        marker.style.top=(beyond ? (v>0 ? 8 : 92) : 50-31*v)+"%";
+        marker.textContent=beyond ? (v>0 ? "↑" : "↓") : "";
+      });
+    });
+    note.textContent = "Example "+name+". "+(decisive
+      ? "The same two motions now give estimates of ±"+estimate.toFixed(3)+
+        " before sensor error. The six weights work for all allowed ±1 trials."
+      : selected.length
+        ? "All selected offsets lie within the band. An allowed sensor error can move each one to zero."
+        : "Pick any five frame numbers, in any order.");
+  }
+
+  test.addEventListener("click",()=>{decisive=!decisive;draw();});
+  document.getElementById("resetFrames").addEventListener("click",()=>{
+    selected=initial.slice();
+    decisive=false;
+    draw();
+  });
+  draw();
+}
+
 function boot(config) {
   "use strict";
   const el = id => document.getElementById(id);
@@ -1289,9 +1417,10 @@ function boot(config) {
     });
     new ResizeObserver(()=>{other.resize();control.draw();}).observe(el("orbits"));
     control.draw();
+    cameraExperiment(config.clock);
   } catch(e) {fail(e);}
 }
-boot({"medium":{"bodies":[{"mass":0.3333333333333333,"pos":[-0.5,0,-0.28867513459481287],"vel":[0.28867513459481287,0,-0.5],"drag":0.1,"lift":0.02,"bias":[0.0,0.0,0.0]},{"mass":0.3333333333333333,"pos":[0.5,0,-0.28867513459481287],"vel":[0.28867513459481287,0,0.5],"drag":0.16,"lift":0.015,"bias":[0.0,0.0,0.0]},{"mass":0.3333333333333333,"pos":[0.0,0,0.5773502691896257],"vel":[-0.5773502691896257,0,0.0],"drag":0.08,"lift":0.03,"bias":[0.0,0.0,0.0]}],"wind":[0.32,0,0],"shear":0.15,"offset":1.2,"gradient":[0.1,0,-0.2]},"jerk":108.0,"finiteJerk":144.0,"window":0.05,"perfect":{"kick":1.0,"duration":0.02,"speed":1.44}});
+boot({"medium":{"bodies":[{"mass":0.3333333333333333,"pos":[-0.5,0,-0.28867513459481287],"vel":[0.28867513459481287,0,-0.5],"drag":0.1,"lift":0.02,"bias":[0.0,0.0,0.0]},{"mass":0.3333333333333333,"pos":[0.5,0,-0.28867513459481287],"vel":[0.28867513459481287,0,0.5],"drag":0.16,"lift":0.015,"bias":[0.0,0.0,0.0]},{"mass":0.3333333333333333,"pos":[0.0,0,0.5773502691896257],"vel":[-0.5773502691896257,0,0.0],"drag":0.08,"lift":0.03,"bias":[0.0,0.0,0.0]}],"wind":[0.32,0,0],"shear":0.15,"offset":1.2,"gradient":[0.1,0,-0.2]},"jerk":108.0,"finiteJerk":144.0,"window":0.05,"clock":{"examples":{"A":[511069,-511069,511069,-511065,511083,-511027,511159,6709046,-510790,-510655,-510501],"A\u2032":[510501,510655,510790,-6709046,-511159,511027,-511083,511065,-511069,511069,-511069],"B":[395923,-395923,395923,-395925,395918,-7627002,-11848944,-395876,396025,-395751,396181],"B\u2032":[-396181,395751,-396025,395876,11848944,7627002,-395918,395925,-395923,395923,-395923],"C":[-341630,341630,-341630,341630,8310555,-7,-8310584,-341704,341481,-341884,341241],"C\u2032":[-341241,341884,-341481,341704,8310584,7,-8310555,-341630,341630,-341630,341630],"D":[-530984,530984,7819673,-530997,530951,-140259,-531114,530740,-21559017,-36274899,-531818],"D\u2032":[531818,36274899,21559017,-530740,531114,140259,-530951,530997,-7819673,-530984,530984],"E":[-37899785,-21519005,532137,-532151,532105,-258423,-532269,531879,-40244667,-166040595,-420034593],"E\u2032":[420034593,166040595,40244667,-531879,532269,258423,-532105,532151,-532137,21519005,37899785]},"cap":532400,"six":[-3,-2,-1,1,2,3],"weights":[1,-9,15,-15,9,-1],"rate":110},"perfect":{"kick":1.0,"duration":0.02,"speed":1.44}});
 </script>
 </body>
 </html>

@@ -213,5 +213,6 @@ function boot(config) {
     });
     new ResizeObserver(()=>{other.resize();control.draw();}).observe(el("orbits"));
     control.draw();
+    cameraExperiment(config.clock);
   } catch(e) {fail(e);}
 }
