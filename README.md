@@ -1,19 +1,24 @@
 # threebody
 
-## [Three bodies, one missing bit](docs/pair-motion.pdf)
+## [Many bodies, one missing bit](docs/pair-motion.pdf)
 
-Newtonian gravity is deterministic. How much can we predict if we only see the triangle?
-For three known positive masses in 3D, the squared distances and their first two time
-derivatives at one instant leave **at most two** possible distance histories before collision.
-Two motions can even agree through the fourth derivative. The fifth resolves the example.
+Newtonian gravity is deterministic. How many futures fit a single snapshot?
+For any number of known positive masses in 3D, measure **every pair's** squared
+distance and its first two derivatives. These exact readings leave **at most two**
+possible distance histories while the solutions exist. In a three-body example the
+two histories agree through the fourth derivative and differ at the fifth.
 
 ```bash
 python3 scripts/pair_motion.py
+python3 scripts/many_body.py 4
+python3 scripts/observation_time.py
 ```
 
-The demo infers both possibilities from the same nine numbers and prints their predictions
-for one edge. It uses the Python 3.11+ standard library, one CPU thread and no data files.
-Read the [proof, limits and experiments](docs/pair-motion.md) or the
+The first demo infers both three-body motions from nine numbers. The second simulates
+a pair of four-body motions that start with the same readings. The third tests how long
+measurement error can hide the difference in three triangle examples.
+All use the Python 3.11+ standard library, one CPU thread and no data files.
+Read the [proof and experiments](docs/pair-motion.md), [noise limit](docs/observation-time.md) or the
 [evidence check on the earlier paper](docs/paper-check.md).
 
 ## Rust simulator and discovery

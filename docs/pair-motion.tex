@@ -6,7 +6,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,tikz}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Three bodies, one missing bit},pdfsubject={Distance prediction under Newtonian gravity}}
+\hypersetup{pdftitle={Many bodies, one missing bit},pdfsubject={Distance prediction under Newtonian gravity}}
 \definecolor{ink}{HTML}{152E42}
 \definecolor{sea}{HTML}{006E69}
 \definecolor{clay}{HTML}{B4431B}
@@ -35,15 +35,15 @@
 \closein\csv
 \labeltext{CELESTIAL MECHANICS}\hfill\labeltext{RESEARCH NOTE  /  01}
 \par\vspace{5pt}{\color{ink}\hrule height 1pt}\vspace{10pt}
-{\fontsize{32}{35}\selectfont\bfseries Three bodies, one missing bit\par}
+{\fontsize{32}{35}\selectfont\bfseries Many bodies, one missing bit\par}
 \vspace{5pt}
 {\sffamily\fontsize{13}{16}\selectfont
-How many futures fit one snapshot of a moving triangle?\par}
+How many futures fit a single snapshot of every pair?\par}
 \vspace{11pt}
-Newtonian gravity is deterministic. For three labelled bodies of known positive mass in 3D, record the squared distances $s$ and their first two time derivatives. These nine exact numbers allow \textbf{at most two future distance histories} up to collision. One bit selects between them.\par
+Under Newtonian gravity in 3D, take any number of bodies with known positive masses. Measure every labelled pair's squared distance and its first two time derivatives at one instant. These exact data allow \textbf{at most two future distance histories} while the motion remains regular. One bit selects between them.\par
 \vspace{10pt}
 \begin{minipage}[t]{0.39\linewidth}
-\labeltext{THE SAME NINE READINGS}\par\vspace{5pt}
+\labeltext{THREE BODIES, NINE READINGS}\par\vspace{5pt}
 Start with a unit equilateral triangle in the $xy$ plane. Give it opposite initial spins in two trials. In both, lift $C$ at unit speed.\par
 \vspace{3pt}
 \begin{center}
@@ -82,23 +82,22 @@ Start with a unit equilateral triangle in the $xy$ plane. Give it opposite initi
 {\small At $t=0$ the trials agree through the \textbf{fourth} derivative on every edge. The fifth derivative of $CA^2$ is $\pm12\sqrt{3}$. By $t=0.7$, one value of $CA^2$ is about twice the other.}\par
 \end{minipage}
 \par\vspace{9pt}{\color{line}\hrule}\vspace{8pt}
-\subhead{Why only two?}
-Let $p=B-A$ and $q=C-A$. The readings fix the dot products of $p,q,\dot p,\dot q$ except for one difference, $b=p\cdot\dot q-q\cdot\dot p$. Gravity supplies the acceleration term in $s''$, so the three relative speeds are known. The resulting $4\times4$ matrix of dot products is linear in $b$ plus a constant.\par
+\subhead{Why does the bound survive adding more bodies?}
+Put positions and velocities relative to one body in columns of $X$ and $V$. The cosine rule fixes $X^\top X$. Gravity supplies the acceleration terms, so the second derivatives give all relative speeds and hence $V^\top V$. The first derivatives fix $M+M^\top$ for $M=X^\top V$. Only the skew part is missing.\par
 \vspace{5pt}
-The matrix is positive semidefinite on an interval of $b$. A singular interior point would imply a null vector shared by both ends, impossible since the coefficient of $b$ is invertible. Four vectors in 3D need a singular matrix. Only the endpoints work, each fixing the motion up to isometry and drift.\par
+Suppose three distinct matrices $M$ fit. Choose coefficient vectors $h,\ell$ so $h^\top M \ell$ differs for all three. A generic choice works since each tie is a nonzero polynomial equation. Form the four vectors $Xh,X\ell,Vh,V\ell$. Their dot products are fixed except for $h^\top M\ell$ and $\ell^\top M h$, whose sum is known.\par
+\vspace{5pt}
+The middle matrix of dot products is a convex combination of the two extremes. Four vectors in 3D make it singular. Its null vector must then lie in both positive semidefinite extremes' kernels. Yet their difference is invertible, a multiple of a signed permutation matrix. Thus at most two full Gram matrices fit, each fixing the relative state up to rotation or reflection.\par
+\vspace{5pt}
+\textbf{What the bit means.} When the positions span 3D, two states can fit only if, viewed along some axis, all bodies share one instantaneous expansion and spin. Reversing that spin preserves the readings.\par
 \vspace{10pt}
-\subhead{When does a distance reveal the bit?}
-For two distinct endpoints, compare the three edges first by $s$, then $s'$, then $s''$. The first unequal row tells us which derivative distinguishes them, respectively the \textbf{third}, \textbf{fourth} or \textbf{fifth}. If all three rows tie, the triangle stays equilateral and the bit is unnecessary.\par
+\subhead{How long can noise hide the bit?}
+In the triangle above, the largest gap starts as $(\sqrt3/5)t^5$. With bounded error $\epsilon$ on all nine initial readings and continuous squared-distance observations, the worst delay scales as $(20\epsilon/\sqrt3)^{1/5}$. Making sensors \textbf{32 times more precise} only halves this delay in the small-error limit.\par
 \vspace{5pt}
-For $(x,y,z)=(AB^2,BC^2,CA^2)$, Newton's law gives $x'''=F(s,s')-2Gm_C(y^{-3/2}-z^{-3/2})b$.
-The known term $F$ is initially the same for both states. Choose an edge whose \emph{other two} edges differ first. Each order of equality there delays the effect of $b$ by one derivative.\par
-\vspace{9pt}
-\subhead{Could noise hide the difference?}
-Yes. Allow error up to $2\times10^{-6}$ per squared distance and sample every $0.001$. The two simulations admit identical noisy readings through $t=0.102$. The next sample separates them. This ambiguity comes from missing information. Chaos can separately amplify small errors.\par
+At $\epsilon=2\times10^{-6}$, sampling every $0.001$, the first disjoint readings occur at $t=0.103$ with an exact start and $0.118$ for one allowed initial shift. The ambiguity comes from incomplete observations of deterministic motion. No assumption of chaos is needed.\par
 \vfill
 {\color{line}\hrule}\vspace{6pt}
 {\sffamily\fontsize{8.5}{10.4}\selectfont\color{slate}
-Built on Lagrange's reduction, \href{https://perso.imcce.fr/alain-albouy/Albouy_Nankai09_2004.pdf\#page=5}{Albouy, \emph{Mutual Distances in Celestial Mechanics}, eq. (5)}. Priority unverified.\\
-Numerical example, RK4 step $0.001$, checked against Cartesian motion. \quad
-\texttt{python3 scripts/pair\_motion.py}\par}
+Based on Lagrange's reduction. See \href{https://arxiv.org/abs/1111.1334}{Chenciner, \emph{The Lagrange reduction of the N-body problem}}. Priority unverified.\\
+\href{https://github.com/Hendler/threebody/pull/2}{Proofs and examples at github.com/Hendler/threebody}\hfill RK4 step $0.001$, checked against Cartesian motion.\par}
 \end{document}

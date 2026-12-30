@@ -1,23 +1,29 @@
-# Three bodies, one missing bit
+# Many bodies, one missing bit
 
-[One-page note](pair-motion.pdf) · [Simulator](../scripts/pair_motion.py) · [Earlier paper check](paper-check.md)
+[One-page note](pair-motion.pdf) · [Noisy measurements](observation-time.md) · [Earlier paper check](paper-check.md)
 
-**What can a triangle tell us?** Suppose we can measure the three squared distances, how fast each is changing, and how fast those rates are changing. We know which body is which. We take all nine readings at the same instant. How many different futures could agree with them?
+**How many futures fit one snapshot?** At a single instant, measure every labelled pair's squared distance, how fast it is changing, and how fast that rate is changing.
 
-**At most two**, for exact, physically possible data from three point masses in three dimensions under Newtonian gravity. We assume known positive masses, known $G>0$, and no collision. A future means the three labelled distances over time, up to the first collision. Absolute position, orientation and uniform drift are out of scope.
+**At most two** for any finite number $N\ge 3$ of Newtonian point masses in three dimensions. The measurements must be exact and physically possible, the masses positive and known, $G$ known, and positions distinct. A future means all labelled distances on the common interval of regular motion. We ignore a common translation, uniform drift, rotation or reflection.
 
-Two candidates can agree through the fourth time derivative. One suitably chosen fifth derivative always suffices in that case. This is a corollary of classical mechanics. It gives an information bound without assuming any probability distribution over initial conditions.
+The number of readings grows as $3N(N-1)/2$. What stays small is the **remaining ambiguity**. One bit suffices to select between two candidates. The theorem doesn't give a universal way to measure this bit or attach probabilities to the candidates.
+
+- For **any** $N\ge 3$, two genuinely different distance histories can fit. With four or more bodies spanning 3D, the ambiguity requires a special pattern of velocities.
+- For **three**, we can compute the two candidates and identify a single third, fourth or fifth derivative that distinguishes them whenever their distance histories differ.
+- With **measurement error**, even the initial snapshot can admit a continuum of states. We derive a [small-error limit](observation-time.md) for distinguishing the two groups of three-body motions.
 
 ## Why a prediction can fail
 
-- **Missing information.** Two different full initial states can produce the same nine measurements. Simulating both makes this uncertainty visible.
+- **Missing information.** Two different full initial states can produce the same distance measurements. Simulating both makes this uncertainty visible.
 - **Sensitivity.** Each full initial state has a unique solution because the force is smooth away from collision. In chaotic regimes, tiny initial errors can grow rapidly. [Regular motions also exist](https://www.scholarpedia.org/article/KAM_theory_for_the_three-body_problem). The example below requires no assumption of chaos.
 - **Randomness.** In [standard Brownian motion](https://www.stat.uchicago.edu/~lalley/Courses/313/WienerProcess.pdf), future increments are random even given the entire past. In a fluid, [molecular impacts](https://farside.ph.utexas.edu/teaching/355/Surveyhtml/node218.html) motivate that model. Here each candidate obeys deterministic equations. The two candidates need not be equally likely.
 - **Numerical error.** Finite steps and rounding can change a computed answer. We check shorter steps and another set of equations below.
 
-## Proof of the two-future bound
+## Proof for any number of bodies
 
-Put $p=B-A$, $q=C-A$, $u=p'$, $v=q'$ and $s=(x,y,z)=(|p|^2,|q-p|^2,|q|^2)$. Write $D=p\cdot q=(x+z-y)/2$. For any edge vector $r$, Newton's law gives $r''$ as a known linear combination of $p,q$ once the distances are known. Thus
+### Step 1 · Four vectors admit at most two completions
+
+First consider three bodies. Put $p=B-A$, $q=C-A$, $u=p'$, $v=q'$ and $s=(x,y,z)=(|p|^2,|q-p|^2,|q|^2)$. Write $D=p\cdot q=(x+z-y)/2$. For any edge vector $r$, Newton's law gives $r''$ as a known linear combination of $p,q$ once the distances are known. Thus
 
 $$
 |r'|^2=\tfrac12(|r|^2)''-r\cdot r''
@@ -40,7 +46,55 @@ $$
 
 This includes collinear configurations and singleton intervals. The bit chooses the lower or upper endpoint. Both can be negative, as the [tests](../scripts/test_pair_motion.py) illustrate.
 
-## Which measurement distinguishes them?
+### Step 2 · Compress any proposed three solutions to four vectors
+
+Choose one body as the origin at each time. Write the other relative positions as columns of $X$ and their relative velocities as columns of $V$. The complete snapshot fixes
+
+$$
+X^\top X,\qquad V^\top V,\qquad M+M^\top,\quad M=X^\top V .
+$$
+
+Indeed, all position dot products follow by the cosine rule. So do the velocity dot products after subtracting the acceleration term as in step 1. This subtraction uses **all** the bodies, since each acceleration is a sum of position differences with known inverse-cube weights. Differentiating the position products gives the symmetric cross terms.
+
+If three distinct relative states fit, they have different $M_1,M_2,M_3$, since the full Gram matrix fixes the state up to the symmetries already removed. Pick two common vectors of coefficients $h,\ell$ making the three numbers $h^\top M_i\ell$ distinct. Such a choice exists since each forbidden equality is the zero set of a nonzero polynomial and their product is nonzero as a polynomial.
+
+Now use **the same two linear combinations** in every proposed state,
+
+$$
+p=Xh,\quad q=X\ell,\quad u=Vh,\quad v=V\ell.
+$$
+
+These dot products give the matrix in step 1. Since the sum of the two mixed terms is fixed, the three values of $b$ would be distinct. Step 1 rules this out. These combinations need not be physical orbits. Only their instantaneous dot products matter. This argument also covers collinear and planar systems.
+
+### Step 3 · Show the bound is sharp for every body count
+
+Set $G=1$ and all masses to one. Start $A=(0,0,0), B=(1,0,0), C=(0,2,0)$ and add $N-3$ bodies at $(0,0,j)$ for $j=1,\ldots,N-3$. Give every point $r$ velocity $\sigma Jr$ where $J(x,y,z)=(-y,x,0)$ and $\sigma=\pm1$. No body is held fixed.
+
+Every squared distance has zero initial rate. Reversing all velocities preserves the second derivatives as well. Since the force weights have zero derivative, each acceleration satisfies $a'=\sigma Ja$ at that instant. Consequently
+
+$$
+(AB^2)'''=4(v_B-v_A)\cdot(a_B-a_A)=8\sigma(5^{-3/2}-1/8).
+$$
+
+Only $C$ contributes to the difference of the two $y$ accelerations. Thus the histories differ for **every** $N$, including a noncoplanar tetrahedron at $N=4$. The [direct simulation](../scripts/many_body.py) evolves every mass by velocity Verlet. At $t=0.1$ for four bodies it gives $AB^2\approx0.985572$ and $0.985667$.
+
+### When is the missing bit needed?
+
+For a fixed set of positions **spanning 3D**, almost every choice of velocities gives a unique relative state. The exceptional pattern has a simple geometric description. Project onto a suitable plane. The projected relative velocities must be a common expansion plus a nonzero common rotation. Reversing just that rotation gives the second state. Velocities along the axis are unrestricted.
+
+To see necessity, align the positions of two solutions. Their velocity difference $E$ satisfies $X^\top E+E^\top X=0$. For any $h$ with $Xh=0$, we have $X^\top Eh=0$, hence $Eh=0$ since $X$ spans 3D. Thus $E=DX$ and $D$ is a nonzero skew matrix. It acts as a multiple of a quarter turn $J$ on a plane and vanishes on its normal.
+
+Let $z_i$ be each projected position and $w_i$ the corresponding projected **mean** velocity of the two states, relative to the reference body. Equality of the velocity Gram matrices gives
+
+$$
+w_i\cdot Jz_j + w_j\cdot Jz_i=0 .
+$$
+
+The diagonal equations force $w_i=\alpha_i z_i$ for nonzero $z_i$. Two independent projected positions force a common $\alpha$ by the off-diagonal equations. They also force $w_i=0$ for $z_i=0$. The two projected velocities are therefore $\alpha z_i\pm\omega Jz_i$. Conversely these choices preserve every relative speed and range rate, so they give identical snapshots.
+
+For fixed spanning positions the exceptional velocities are parametrized by two axis coordinates, two rates and $N-1$ axial velocities. These smooth families have at most $N+3<3(N-1)$ dimensions, hence measure zero in relative velocity space. Two different states can still have identical distance histories through symmetry. Step 3 gives an example where they differ.
+
+## Three bodies · Which measurement distinguishes them?
 
 Write $f(w)=w^{-3/2}$. For the edge $AB$, subtract the acceleration of $A$ from that of $B$ to get $p''=ap+cq$ with
 
@@ -99,10 +153,12 @@ From the repository root, with Python 3.11+ and no installed packages required, 
 
 ```sh
 python3 scripts/pair_motion.py
+python3 scripts/many_body.py 4
+python3 scripts/observation_time.py
 python3 -B -m unittest discover -s scripts -p 'test_pair*.py' -v
 ```
 
-The demo computes both endpoints from the first three rows of the table. The [independent Cartesian calculation](../scripts/test_pair_cartesian.py) differentiates the vector forces directly and advances a Taylor expansion. Tests check derivatives through order five, both trajectories at all 701 times against Cartesian motion and a half-step run (absolute tolerance $10^{-8}$ in squared distance), and the first distinguishable sample. Use `just pair-paper` with pdfLaTeX, Latin Modern and TikZ to regenerate the [one-page PDF](pair-motion.pdf) and plot.
+The three-body demo computes both endpoints from the first three rows of the table. The [independent Cartesian calculation](../scripts/test_pair_cartesian.py) differentiates the vector forces directly and advances a Taylor expansion. Tests check derivatives through order five, both trajectories at all 701 times against Cartesian motion and a half-step run (absolute tolerance $10^{-8}$ in squared distance), and the first distinguishable sample. The many-body demo is a forward example, with a small CLI range of 3–32 bodies. Use `just pair-paper` with pdfLaTeX, Latin Modern and TikZ to regenerate the [one-page PDF](pair-motion.pdf) and plot.
 
 ```python
 from scripts import pair_motion as pm
@@ -120,10 +176,12 @@ The numerical endpoint finder eliminates the position block of $H$ and locates t
 
 For known vectors use `python3 scripts/pair_motion.py --ic path/to/ic.json` with the Rust CLI's uncharged three-body initial conditions, positive masses and $G=1$. The output is squared distances. Translation and common velocity cancel. This fixed-step RK4 experiment has no softening, EM, collision handling or long-term accuracy guarantee. Check smaller steps near close encounters. The Rust simulator is unchanged.
 
-## Open questions
+## Further research
 
-- **How much history is enough when all nine inputs are uncertain?** A first experiment could vary sensor precision and sample cadence near equilateral shapes, fit both candidates to an initial time window, then score interval coverage and width on the same later times. The two-endpoint theorem assumes exact initial readings.
-- **What replaces one bit for four bodies?** The [general Gram reduction](https://arxiv.org/abs/1111.1334) has more unknown cross terms. Start with four labelled masses spanning 3D and ask for a sharp bound on distinct distance histories with identical first three rows. The one-parameter interval proof is specific to three bodies.
+- **What derivative order suffices for four bodies?** The proof bounds the number of candidates. The third-through-fifth rule uses the closed equations for a triangle. Whether an equally low order suffices for a tetrahedron is a separate project question.
+- **Which sensors can be dropped?** The proof uses every pair. For incomplete measurements, body positions, accelerations and the dimension of the remaining ambiguity all need rechecking.
 - **How common are orbits that travel arbitrarily far and return repeatedly in both time directions?** The [zero-measure conjecture, Conjecture 1.2](https://web.mat.upc.edu/tere.m-seara/articles/GuardiaLSCMP2025legal.pdf#page=3) is a broader open problem. A finite simulation can count returns before a deadline but cannot settle an infinite-time measure claim.
 
-The first two are project research directions. Their status as new questions is unverified. The foundation is Lagrange's reduction, presented in [Albouy, pp. 3–5, equation (5)](https://perso.imcce.fr/alain-albouy/Albouy_Nankai09_2004.pdf#page=5). [Tisserand, vol. I, chapter VIII, pp. 135–138](https://upload.wikimedia.org/wikipedia/commons/2/20/Trait%C3%A9_de_m%C3%A9canique_c%C3%A9leste_%28IA_gri_33125000752077%29.pdf#page=151) discusses the classical quartic for the missing scalar. We make no priority claim for the endpoint argument or the derivative bound.
+## Context and priority
+
+The foundation is Lagrange's reduction, presented in [Albouy, pp. 3–5, equation (5)](https://perso.imcce.fr/alain-albouy/Albouy_Nankai09_2004.pdf#page=5). [Tisserand, vol. I, chapter VIII, pp. 135–138](https://upload.wikimedia.org/wikipedia/commons/2/20/Trait%C3%A9_de_m%C3%A9canique_c%C3%A9leste_%28IA_gri_33125000752077%29.pdf#page=151) discusses the classical quartic for the missing scalar. [Chenciner's survey](https://arxiv.org/abs/1111.1334) treats the general $N$-body reduction. Closely related reconstruction work includes [kinetic Euclidean distance matrices](https://arxiv.org/abs/1811.03193) and [relative kinematics of mobile networks](https://arxiv.org/abs/1807.11296). The claims here are supported by the arguments above. Historical priority and novelty of the proposed research questions remain unverified.
