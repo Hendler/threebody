@@ -1,5 +1,23 @@
 # threebody
 
+## [Three bodies, one missing bit](docs/pair-motion.pdf)
+
+Newtonian gravity is deterministic. How much can we predict if we only see the triangle?
+For three known positive masses in 3D, the squared distances and their first two time
+derivatives at one instant leave **at most two** possible distance histories before collision.
+Two motions can even agree through the fourth derivative. The fifth resolves the example.
+
+```bash
+python3 scripts/pair_motion.py
+```
+
+The demo infers both possibilities from the same nine numbers and prints their predictions
+for one edge. It uses the Python 3.11+ standard library, one CPU thread and no data files.
+Read the [proof, limits and experiments](docs/pair-motion.md) or the
+[evidence check on the earlier paper](docs/paper-check.md).
+
+## Rust simulator and discovery
+
 `threebody` is a Rust workspace for simulating three-body systems and testing whether simple, interpretable models can predict their behavior.
 
 The project has two main parts:
@@ -68,4 +86,4 @@ Useful follow-ups:
 - Previous long-form README: [README_OLD.md](README_OLD.md)
 - Core crate notes: [threebody-core/README.md](threebody-core/README.md)
 - CLI usage details: [threebody-cli/README.md](threebody-cli/README.md)
-- Research writeup: [academic_paper.tex](academic_paper.tex)
+- Earlier exploratory draft: [academic_paper.tex](academic_paper.tex) · [evidence check](docs/paper-check.md)

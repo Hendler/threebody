@@ -82,3 +82,15 @@ bench:
 
 paper:
   if command -v pdflatex >/dev/null 2>&1; then PDFLATEX="pdflatex"; elif [ -x "/Library/TeX/texbin/pdflatex" ]; then PDFLATEX="/Library/TeX/texbin/pdflatex"; else echo "pdflatex not found. Install BasicTeX or TeX Live." >&2; echo "macOS: brew install --cask basictex" >&2; exit 1; fi; "$PDFLATEX" -interaction=nonstopmode academic_paper.tex
+
+# Compile the one-page note with fresh plot data. Keep build files under results/.
+pair-paper:
+  #!/usr/bin/env bash
+  set -euo pipefail
+  export PATH="$PATH:/Library/TeX/texbin"
+  mkdir -p results/pair-paper
+  python3 -B scripts/pair_motion.py --stride 25 > results/pair-paper/example.csv
+  cd results/pair-paper
+  pdflatex -halt-on-error -interaction=nonstopmode ../../docs/pair-motion.tex
+  grep -q '(1 page,' pair-motion.log || { echo 'Expected a single page' >&2; exit 1; }
+  cp pair-motion.pdf ../../docs/

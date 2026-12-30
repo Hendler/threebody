@@ -1,0 +1,104 @@
+% Build with "just pair-paper" at the repository root.
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[margin=0.68in,top=0.55in,bottom=0.52in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Three bodies, one missing bit},pdfsubject={Distance prediction under Newtonian gravity}}
+\definecolor{ink}{HTML}{152E42}
+\definecolor{sea}{HTML}{006E69}
+\definecolor{clay}{HTML}{B4431B}
+\definecolor{slate}{HTML}{435F72}
+\definecolor{line}{HTML}{C8D7DC}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{sea}#1}}
+\newcommand{\subhead}[1]{{\sffamily\bfseries\fontsize{15}{17}\selectfont #1\par}\vspace{4pt}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newread\csv
+\def\positive{}
+\def\negative{}
+\def\addpoint#1,#2,#3,#4\endrow{%
+  \xdef\positive{\positive (#1,#2)}\xdef\negative{\negative (#1,#3)}%
+  \xdef\pluslast{#2}\xdef\minuslast{#3}}
+\begin{document}
+\color{ink}
+\openin\csv=example.csv
+\read\csv to\row
+\loop
+  \read\csv to\row
+  \unless\ifeof\csv
+  \expandafter\addpoint\row\endrow
+\repeat
+\closein\csv
+\labeltext{CELESTIAL MECHANICS}\hfill\labeltext{RESEARCH NOTE  /  01}
+\par\vspace{5pt}{\color{ink}\hrule height 1pt}\vspace{10pt}
+{\fontsize{32}{35}\selectfont\bfseries Three bodies, one missing bit\par}
+\vspace{5pt}
+{\sffamily\fontsize{13}{16}\selectfont
+How many futures fit one snapshot of a moving triangle?\par}
+\vspace{11pt}
+Newtonian gravity is deterministic. For three labelled bodies of known positive mass in 3D, record the squared distances $s$ and their first two time derivatives. These nine exact numbers allow \textbf{at most two future distance histories} up to collision. One bit selects between them.\par
+\vspace{10pt}
+\begin{minipage}[t]{0.39\linewidth}
+\labeltext{THE SAME NINE READINGS}\par\vspace{5pt}
+Start with a unit equilateral triangle in the $xy$ plane. Give it opposite initial spins in two trials. In both, lift $C$ at unit speed.\par
+\vspace{3pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[ink,thick] (0,0)--(2.35,0)--(1.175,2.035)--cycle;
+\draw[sea,->,very thick] (0.52,0) arc[start angle=0,end angle=52,radius=0.52];
+\draw[clay,->,very thick] (0.52,0) arc[start angle=0,end angle=-52,radius=0.52];
+\node[sea] at (.60,.5) {$+$};
+\node[clay] at (.60,-.46) {$-$};
+\fill (0,0) circle (2.8pt) node[left=3pt] {$A$};
+\fill (2.35,0) circle (4pt) node[right=4pt] {$B$};
+\fill (1.175,2.035) circle (2.8pt) node[above=3pt] {$C$};
+\draw (1.175,2.035) circle (5pt);
+\draw[slate] (1.39,2.035)--(1.75,2.035) node[right,font=\sffamily\footnotesize]{out of plane};
+\end{tikzpicture}
+\end{center}
+\vspace{-8pt}
+{\small $G=1$, masses $(1,2,1)$ in $A,B,C$ order. Spin about $A$ at $\pm1$ radian per unit time.}\par
+\end{minipage}\hfill
+\begin{minipage}[t]{0.565\linewidth}
+\labeltext{TWO PREDICTIONS FOR THE SAME EDGE}\par\vspace{7pt}
+\begin{tikzpicture}[x=10cm,y=3.75cm,font=\sffamily\footnotesize]
+\foreach \y/\lab in {0/0,0.5/0.5,1/1.0}{
+  \draw[line] (0,\y)--(.7,\y);
+  \node[slate,left] at (0,\y) {\lab};}
+\foreach \x in {0,0.2,0.4,0.6,0.7}{
+  \draw[line] (\x,0)--(\x,-.025) node[slate,below]{\x};}
+\node[anchor=west] at (0,1.105) {$CA^2$};
+\node[slate,anchor=west] at (.715,-.115) {time};
+\draw[sea,line width=1.8pt] plot coordinates {\positive};
+\draw[clay,dash pattern=on 4pt off 3pt,line width=1.3pt] plot coordinates {\negative};
+\fill[sea] (.7,\pluslast) circle (2pt) node[anchor=west,font=\sffamily\bfseries\small] {0.2680 $(+)$};
+\fill[clay] (.7,\minuslast) circle (2pt) node[anchor=west,font=\sffamily\bfseries\small] {0.1339 $(-)$};
+\end{tikzpicture}\par
+\vspace{3pt}
+{\small At $t=0$ the trials agree through the \textbf{fourth} derivative on every edge. The fifth derivative of $CA^2$ is $\pm12\sqrt{3}$. By $t=0.7$, one value of $CA^2$ is about twice the other.}\par
+\end{minipage}
+\par\vspace{9pt}{\color{line}\hrule}\vspace{8pt}
+\subhead{Why only two?}
+Let $p=B-A$ and $q=C-A$. The readings fix the dot products of $p,q,\dot p,\dot q$ except for one difference, $b=p\cdot\dot q-q\cdot\dot p$. Gravity supplies the acceleration term in $s''$, so the three relative speeds are known. The resulting $4\times4$ matrix of dot products is linear in $b$ plus a constant.\par
+\vspace{5pt}
+The matrix is positive semidefinite on an interval of $b$. A singular interior point would imply a null vector shared by both ends, impossible since the coefficient of $b$ is invertible. Four vectors in 3D need a singular matrix. Only the endpoints work, each fixing the motion up to isometry and drift.\par
+\vspace{10pt}
+\subhead{When does a distance reveal the bit?}
+For two distinct endpoints, compare the three edges first by $s$, then $s'$, then $s''$. The first unequal row tells us which derivative distinguishes them, respectively the \textbf{third}, \textbf{fourth} or \textbf{fifth}. If all three rows tie, the triangle stays equilateral and the bit is unnecessary.\par
+\vspace{5pt}
+For $(x,y,z)=(AB^2,BC^2,CA^2)$, Newton's law gives $x'''=F(s,s')-2Gm_C(y^{-3/2}-z^{-3/2})b$.
+The known term $F$ is initially the same for both states. Choose an edge whose \emph{other two} edges differ first. Each order of equality there delays the effect of $b$ by one derivative.\par
+\vspace{9pt}
+\subhead{Could noise hide the difference?}
+Yes. Allow error up to $2\times10^{-6}$ per squared distance and sample every $0.001$. The two simulations admit identical noisy readings through $t=0.102$. The next sample separates them. This ambiguity comes from missing information. Chaos can separately amplify small errors.\par
+\vfill
+{\color{line}\hrule}\vspace{6pt}
+{\sffamily\fontsize{8.5}{10.4}\selectfont\color{slate}
+Built on Lagrange's reduction, \href{https://perso.imcce.fr/alain-albouy/Albouy_Nankai09_2004.pdf\#page=5}{Albouy, \emph{Mutual Distances in Celestial Mechanics}, eq. (5)}. Priority unverified.\\
+Numerical example, RK4 step $0.001$, checked against Cartesian motion. \quad
+\texttt{python3 scripts/pair\_motion.py}\par}
+\end{document}
