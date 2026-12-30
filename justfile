@@ -91,13 +91,17 @@ proof:
   cd formal
   export LEAN_PATH=../results/formal
   mkdir -p "$LEAN_PATH"
-  for unit in Dependence Separation Four OneBit Spin Mask Forecast; do
+  for unit in Dependence Separation Four OneBit Spin Mask Forecast Pulse FourReadings Moment Direction ShortPulse LongPulse Perfect; do
     lean -j1 -DwarningAsError=true -o "$LEAN_PATH/$unit.olean" "$unit.lean"
   done
   lean -j1 -DwarningAsError=true Check.lean
 
-# Compile fresh experiment values into the one-page note.
-paper:
+# Rebuild the single offline file with the same model as the Python experiment.
+demo:
+  python3 -B scripts/build_demo.py
+
+# Keep the paper and the interactive experiment in sync.
+paper: demo
   #!/usr/bin/env bash
   set -euo pipefail
   export PATH="$PATH:/Library/TeX/texbin"

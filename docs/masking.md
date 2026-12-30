@@ -1,6 +1,6 @@
 # How much force can hide a spin?
 
-[One-page paper](../academic_paper.pdf) · [Experiment](../scripts/mask_spin.py) · [Lean proofs](../formal/Check.lean) · [Forecasting in wind](forecast.md)
+[Earlier paper](archive/hiding-spin.pdf) · [Experiment](../scripts/mask_spin.py) · [Lean proofs](../formal/Check.lean) · [Forecasting in wind](forecast.md)
 
 Two triangles spin in opposite directions. Under gravity alone their side lengths eventually reveal which is which. Could two different sets of small, unmeasured forces make **every distance reading identical for the entire experiment**, even with perfect instruments?
 

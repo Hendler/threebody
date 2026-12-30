@@ -1,69 +1,78 @@
-# Three bodies · How far can we predict?
+# Three bodies, four angle readings
 
-[**Read the one-page paper**](academic_paper.pdf) · [Mathematical proof](docs/masking.md) · [Lean verification](formal/README.md) · [Earlier paper audit](docs/paper-check.md)
+[**One-page paper**](academic_paper.pdf) · [**Download the offline simulation**](https://github.com/Hendler/threebody/raw/refs/heads/research/pair-motion/index.html) · [Full proof](docs/four-readings.md) · [Lean verification](formal/README.md)
 
-Put three bodies at the corners of a triangle. Spin it clockwise in one trial and counterclockwise in another. Can you tell which way it started from the lengths of the three sides?
+Two triangles can spin in opposite directions while all three side lengths agree. How do you tell which way one is turning?
 
-With gravity alone, the lengths in our example eventually give the answer. **With small unknown forces, even perfect continuous measurements can give identical readings in both trials.** We calculate how much extra acceleration that takes, construct the two motions and check them by simulation.
+**Push B away from A. Measure angle BAC twice before the middle of the push and twice after.** With bounded measurement error and a limit on how fast the remaining angular acceleration changes, those four readings can match the best worst-case accuracy of a continuous angle recording.
 
-## Try a forecast in wind
+![Two gravity simulations rotate in opposite directions. At time zero B receives a radial velocity change. The angle at A opens in one trial and closes in the other.](docs/spin.webp)
 
-Use Python 3.11 or later. The examples use the standard library, one CPU thread and no GPU, training or network access.
+## Run the experiment
 
-```sh
-python3 -B scripts/forecast.py
-python3 -B scripts/forecast.py --horizon 0.05
-```
+Open [`index.html`](index.html) in a browser from your checkout, or save the download above as `index.html` and open it locally. The animation, physics, plots and CSV export work offline in one file. No server or build is required. The paper link in the header opens the PDF beside the HTML in a checkout. The footer also links to the PDF on GitHub.
 
-Suppose we know every starting position and velocity. The [example file](examples/windy.json) adds wind, wind shear, drag, a temperature gradient with a simple lift response, and a constant acceleration on each body. An extra unknown acceleration of up to 0.2 per body represents what we might have missed. We want the distance between bodies 0 and 1 to within **0.001** in the example's units.
+1. Select **No push** and replay. In a vacuum both angles stay at 60° while the triangles spin in opposite directions.
+2. Restore the push. The default estimates are about $+0.990$ and $-0.990$ rad per time unit. Their uncertainty is at most $0.567$. Neither interval contains zero, so both signs are clear.
+3. Change **Sampling** to 60 frames per time unit. The bound rises to $1.8108$ and no longer certifies the signs. At 240 it falls to $0.6228$. A fixed camera uses the best symmetric pair of frame offsets under this rule.
+4. Choose **Wind + lift** and **Try matched pulses**. Switch between a flat and a triangular push. The readings change, while the four sample times and the bound stay fixed.
+5. In **A perfect sensor**, play both controlled orbits. A shared controller cancels gravity and adds forces that keep every side length identical in both runs. Even perfect ranges can miss the sign in this wider class.
 
-| Time ahead | Nominal distance | Best possible worst-case error, approximately | Is the tolerance achievable? |
-|---:|---:|---:|---|
-| 0.10 | 3.979815 | 0.001939 to 0.002003 | No predictor can guarantee it |
-| 0.05 | 3.989953 | 0.000492 to 0.000500 | Yes, for the exact nominal solution |
+## The result in one line
 
-No amount of computing fixes the first row if those unknown accelerations really are possible. A shorter forecast works. Measuring the environment well enough to reduce the uncertainty to 0.05 also works at the original horizon.
-
-```sh
-python3 -B scripts/forecast.py --ic examples/windy.json --unknown-accel 0.05 --tolerance 0.001
-```
-
-These are short-time bounds on the model, excluding numerical error. Inputs can vary independently by body. In pure gravity a uniform extra acceleration shared by all bodies cancels out of their distances. The temperature field is prescribed and the response needs calibration. See [the equations, input format and proof](docs/forecast.md) before applying this to real data.
-
-## What does “one bit” mean?
-
-Under Newtonian gravity in a vacuum, suppose we know the masses and measure each labelled pair's squared distance, its rate of change and its second derivative exactly. For **any number of bodies in 3D**, at most two different distance histories fit while motion stays regular. If two fit, one yes-or-no answer chooses between them. In the triangle that answer is the direction of spin. The bit describes what is still missing **after** all the measurements.
-
-Newton's equations are deterministic away from singularities. Sensitivity to small errors can make a deterministic motion hard to predict. Brownian motion is a stochastic model with random increments. The experiments here require neither chaos nor a probability model. See [determinism, noise and the proof](docs/pair-motion.md).
-
-## How long can an unknown force hide the answer?
-
-```sh
-python3 -B scripts/mask_spin.py
-```
-
-For a unit triangle with masses 1, 4 and 1, the first difference in squared distances is proportional to $t^5$. The smallest per-body acceleration budget that could hide the spin over a short interval of length $T$ is
+For a short push of strength $k$, with timing variance $\sigma^2$, angular error at most $\epsilon$ radians and a bound $M$ on the slope of the residual angular acceleration,
 
 $$
-C(T)=\sqrt3\,T^3+O(T^4).
+h=(3\epsilon/M)^{1/3},\qquad c=\sqrt{3(h^2+\sigma^2)},\qquad
+\text{read at } \pm(c-h),\ \pm(c+h),\qquad
+|\widehat\omega-\omega|\le Mc/k.
 $$
 
-**Cut the acceleration uncertainty eightfold and the longest ambiguous time roughly halves** in the small-input limit. The script calculates inputs that hide all three side lengths at once. The last column shows the residual gap after applying them. The normalized acceleration approaches one as the interval shrinks.
+The pulse is centered at zero, fits between the inner readings and satisfies $3\sigma^2\le h^2$. Its **detailed shape drops out**. The guarantee is sharp for each even profile in this class. For an impulse, reducing sensor error by a factor of eight halves the uncertainty. For a longer flat push lasting $2\delta$, even a perfect continuous angle history can leave uncertainty $M\delta/k$.
 
-The [general argument](docs/masking.md) turns the leading cost for a noncollinear triangle or a configuration spanning 3D into a finite optimization at the initial positions. [Lean checks](formal/README.md) the two-candidate algebra, the derivative table, the triangle's optimal leading coefficient and the scalar forecast inequalities. The continuous-time estimates and numerical solver are outside those formal proofs.
+The target $\omega$ is the angular speed of the ray from A to B **toward the ray from A to C**, evaluated at the center of the push. Both rays can be moving. [The proof](docs/four-readings.md) gives the estimator, longer-pulse timing and the matching examples. The lower bound applies to unknown forces satisfying the residual limit. A known force law, additional sensors or a statistical noise model may give more information. [The physics note](docs/pulse-physics.md) derives the demo's limits and explains how to use measured distances.
 
-**Research status.** There is [prior work on the generic two-solution count](https://arxiv.org/pdf/1606.04387#page=14) and on [observability with unknown inputs](https://arxiv.org/abs/2201.07610). The sharp acceleration cost is the proposed contribution. Priority is unverified. The next physical question is how the cost changes when a single spatial wind field constrains the forces on all bodies.
+**If only the sign is missing**, a guaranteed answer exists exactly when the known magnitude exceeds $Mc/k$. For possible spins $+1$ and $-1$ and the default impulse, an angle error cap of 5 microradians suffices. At 5.5 microradians even a continuous recording can be ambiguous. [Lean checks the strict threshold](formal/Direction.lean).
 
-## More experiments
+**Research status.** Maneuvers for [angles-only navigation](https://doi.org/10.1109/TAES.2009.5259193) and [optimal differentiation with bounded noise](https://arxiv.org/abs/2111.12638) are established subjects. The proposed contribution is the four-reading result, its pulse timing rule and the physical examples showing why more readings need not help. Priority and real-world performance remain open.
 
-| Command | What to check |
+## Reproduce the numbers
+
+Use Python 3.11 or later. These calculations use the standard library and run locally on the CPU.
+
+```sh
+python3 -B scripts/spin_probe.py
+python3 -B scripts/spin_probe.py --air --duration .003
+python3 -B scripts/spin_probe.py --air --duration .004242640687119286 --profile tent
+python3 -B scripts/spin_probe.py --air --duration .020
+python3 -B scripts/perfect_spin.py
+```
+
+For your own short push, supply its full support width and timing variance about the centroid. This example assumes $k=1$, $M=144$ and $\epsilon=1$ microradian. Run it first to get the schedule, then append `--angles` followed by four readings in **radians**, in time order.
+
+```sh
+python3 -B scripts/spin_probe.py --duration .004243 --variance 7.5e-7 --jerk 144 --noise 1
+```
+
+The simulator uses equal point masses with Newtonian gravity. Wind mode adds shear, linear drag and lift from a prescribed temperature gradient. It models the mechanical effect of the field without solving fluid flow or heat transport. The settings are dimensionless. The guarantee assumes exact timing and actuation and excludes integration and rounding errors.
+
+## Where the missing bit comes from
+
+Newton's equations are deterministic while a regular solution exists. Chaos can amplify small initial errors. Brownian motion is a stochastic model with random increments. This experiment shows a third issue. Different motions can give the same observations even with no randomness.
+
+For known point masses under gravity in 3D, suppose every labelled pair's squared distance, rate and second derivative are known exactly. [At most two distance histories](docs/pair-motion.md) fit for any number of bodies. **One bit** means one yes-or-no answer can settle the remaining choice after those measurements. In the triangle, that question can be the direction of spin. Unknown external forces change the problem.
+
+| Run | Question |
 |---|---|
-| `python3 -B scripts/pair_motion.py` | Reconstruct two motions from nine exact readings in a [1, 2, 1 triangle](docs/pair-motion.md) |
-| `python3 -B scripts/many_body.py 4` | See the same ambiguity with a fourth body out of the plane |
-| `python3 -B scripts/range_snapshot.py` | Recover a missing edge from [four moving reference points](docs/range-snapshot.md). For 100 bodies this takes 390 measured links instead of 4,950 |
-| `python3 -B scripts/observation_time.py` | Test how [sensor error](docs/observation-time.md) delays identification under gravity alone |
+| `python3 -B scripts/pair_motion.py` | Which two motions fit nine exact measurements? |
+| `python3 -B scripts/many_body.py 4` | Can the ambiguity survive a fourth body outside the plane? |
+| `python3 -B scripts/range_snapshot.py` | How can [four moving anchors](docs/range-snapshot.md) replace a full distance table? |
+| `python3 -B scripts/anchor_probe.py 100` | Can [two pushes on four anchors](docs/pulse-physics.md#reconstruction-from-squared-distances) recover all 100 relative positions and velocities from 390 links and six exact curvature jumps? |
+| `python3 -B scripts/observation_time.py` | How long does [passive identification](docs/observation-time.md) take under noise? |
+| `python3 -B scripts/mask_spin.py` | [How much unknown acceleration](docs/masking.md) can hide a spin? See the [earlier one-page note](docs/archive/hiding-spin.pdf). |
+| `python3 -B scripts/forecast.py` | What [forecast accuracy](docs/forecast.md) is possible in wind with an uncertain force? Try `--horizon 0.05`. |
 
-## Verify and regenerate
+## Verify and rebuild
 
 ```sh
 python3 -B -m unittest discover -s scripts -p 'test_pair*.py'
@@ -71,11 +80,22 @@ just proof
 just paper
 ```
 
-`just proof` uses [Lean 4.37.1](formal/lean-toolchain) with one compiler thread. `just paper` runs both experiments and uses pdfLaTeX, Latin Modern and TikZ to regenerate [academic_paper.pdf](academic_paper.pdf) from [its source](academic_paper.tex). It checks that the result is one page. Intermediate files stay under `results/`.
+The tests compare the independent Python and browser solvers when Node is available. `just proof` runs [Lean 4.37.1](formal/lean-toolchain) on one thread with the standard library. It checks the normalized minimax argument, the moment rule and other algebraic results. [Formal scope](formal/README.md) lists the calculus, physical assumptions and numerical work that remain outside Lean.
+
+`just paper` regenerates [the offline lab](index.html), runs the table experiments and builds [the PDF](academic_paper.pdf) from [LaTeX](academic_paper.tex) with pdfLaTeX, Latin Modern and TikZ. It checks that the paper is one page. Use `just demo` to rebuild only the lab from [`web/`](web/) and the shared model parameters. Build products stay under `results/`.
+
+Optional browser tests require Playwright and a local browser installation. The preview also requires FFmpeg with animated WebP support.
+
+```sh
+python3 -B scripts/check_demo.py
+python3 -B scripts/check_demo.py --browser webkit
+python3 -B scripts/check_demo.py --browser firefox
+python3 -B scripts/check_demo.py --preview docs/spin.webp
+```
 
 ## Rust simulator and equation discovery
 
-The [Rust simulator](threebody-core/README.md) models three bodies with gravity and optional approximate electromagnetic forces. The [CLI](threebody-cli/README.md) writes trajectories and metadata. The discovery crate fits sparse equations to simulated accelerations and checks predictions by forward simulation. The external fields above live in the Python experiments.
+The [Rust simulator](threebody-core/README.md) models three bodies with gravity and optional approximate electromagnetic forces. The [CLI](threebody-cli/README.md) writes trajectories and metadata. The discovery crate fits sparse equations to simulated accelerations and checks predictions by forward simulation. The external fields above live in the Python and browser experiments.
 
 ```sh
 mkdir -p results/manual

@@ -115,21 +115,25 @@ def accelerations(model, positions, velocities):
     return _vectors(result, n, "acceleration")
 
 
-def simulate_state(model, horizon, steps=100, disturbance=None):
+def simulate_state(model, horizon, steps=100, disturbance=None, *, backward=False, feedback=None):
     """Return positions and velocities after fixed-step RK4 integration.
 
-    Optional disturbance(t) adds one acceleration per body.
+    Optional disturbance(t) and feedback(t, positions, velocities) supply
+    additional accelerations at every RK stage. With backward=True solve
+    from zero to -horizon, including negative stage times.
     """
     horizon = _number(horizon, "horizon")
     if horizon < 0 or type(steps) is not int or steps < 1:
         raise ValueError("expected a nonnegative horizon and a positive integer step count")
     if disturbance is not None and not callable(disturbance):
         raise ValueError("disturbance must be callable")
+    if feedback is not None and not callable(feedback):
+        raise ValueError("feedback must be callable")
     n = len(model.bodies)
     state = tuple(b.pos for b in model.bodies) + tuple(b.vel for b in model.bodies)
     if horizon == 0:
         return state[:n], state[n:]
-    dt = horizon / steps
+    dt = (-horizon if backward else horizon) / steps
 
     def shift(initial, slope, scale):
         return tuple(tuple(x + scale * v for x, v in zip(row, rate))
@@ -140,6 +144,8 @@ def simulate_state(model, horizon, steps=100, disturbance=None):
         a = accelerations(model, p, v)
         if disturbance is not None:
             a = shift(a, _vectors(disturbance(t), n, "disturbance"), 1)
+        if feedback is not None:
+            a = shift(a, _vectors(feedback(t, p, v), n, "feedback"), 1)
         return v + a
 
     for i in range(steps):

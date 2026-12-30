@@ -6,7 +6,7 @@
 
 **At most two** for any finite number $N\ge 3$ of Newtonian point masses in three dimensions. The measurements must be exact and physically possible, the masses positive and known, $G$ known, and positions distinct. A future means all labelled distances on the common interval of regular motion. We ignore a common translation, uniform drift, rotation or reflection.
 
-The bit answers one yes-or-no question **after** observing all those numbers. For the example below, did the triangle initially spin clockwise when viewed from above? Either answer fits the readings. A single extra sign can select the right motion. The theorem gives neither a universal sensor for that sign nor odds for the two answers.
+The bit answers one yes-or-no question **after** observing all those numbers. For the example below, did the triangle initially spin clockwise when viewed from above? Either answer fits the readings. A single extra sign can select the right motion. The theorem alone gives no odds for the two answers. A [radial push and four angle readings](four-readings.md) can test the sign, with a bound on uncertainty.
 
 The full snapshot contains $3N(N-1)/2$ numbers. If four bodies form a tetrahedron, [just $4N-10$ links](range-snapshot.md) suffice to reconstruct it, with three numbers per link. Unknown forces change the inference from that snapshot. They can even [keep the spin hidden from a perfect continuous record](masking.md).
 

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A three-body experiment. Watch two orbits, apply a radial push and measure signed angular speed with four readings.">
+  <title>Which way is it spinning? · Threebody</title>
+  <style>
+/*__STYLE__*/
+  </style>
+</head>
+<body>
+<a class="skip" href="#experiment">Skip to simulation</a>
+<div class="wrap">
+  <header class="masthead">
+    <a class="logo" href="#top" aria-label="Threebody home">
+      <svg viewBox="0 0 42 40" width="42" height="40" aria-hidden="true">
+        <path d="M19 6 6 30l28 1z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="19" cy="6" r="5.5" fill="#00776d"/>
+        <circle cx="6" cy="30" r="5.5" fill="currentColor"/>
+        <circle cx="34" cy="31" r="6.4" fill="#d65c2c"/>
+      </svg>
+      Threebody
+    </a>
+    <nav aria-label="Resources">
+      <a href="#readings">How it works</a>
+      <a class="repo" href="https://github.com/Hendler/threebody" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="paper" href="academic_paper.pdf">
+        <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 2h7l4 4v12H5z M11 2v5h5 M8 10h5m-5 4h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span><span class="paper-prefix">One-page </span>paper</span>
+      </a>
+    </nav>
+  </header>
+  <main id="top">
+    <h1>Which way is it <em>spinning?</em></h1>
+    <p class="intro">Two triangles spin in opposite directions. Their side lengths can look identical.<br class="wide">
+      Push B away from A and four readings of angle A can reveal the spin.</p>
+
+    <noscript>This simulation needs JavaScript. The <a href="academic_paper.pdf">one-page paper</a> describes the measurement and proof without it.</noscript>
+    <p id="error" role="alert" hidden></p>
+    <section class="lab" id="experiment" aria-label="Interactive three-body experiment">
+      <div class="stage">
+        <div class="worlds">
+          <div class="worldHead">
+            <span class="plus"><span class="arrow" aria-hidden="true">↺</span> Counterclockwise</span>
+            <span class="minus"><span class="arrow" aria-hidden="true">↻</span> Clockwise</span>
+          </div>
+          <canvas id="sky" aria-label="Two Newtonian simulations. A, B and C form a triangle in each. Both have unit side lengths at the start of the push." role="img"></canvas>
+          <div class="angleReadouts mono">
+            <span>∠A <span id="angleL">60.00°</span></span>
+            <span>∠A <span id="angleR">60.00°</span></span>
+          </div>
+          <span class="pulse-label" id="pulse-label" hidden>Push B</span>
+        </div>
+        <div class="transport">
+          <button id="play" class="play" aria-label="Play simulation" title="Play simulation">
+            <svg class="playIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4 20 12 7 20z"/></svg>
+            <svg class="pauseIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+          </button>
+          <button id="replay" aria-label="Replay from start" title="Replay from start">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3.5 10.5a8.6 8.6 0 1 1 1.8 7.2M3.5 4.5v6h6"/></svg>
+          </button>
+          <div class="timeline">
+            <button id="gotoPush" title="Pause at the impulse">Push</button>
+            <input type="range" min="-1.25" max="1.25" value="0" step=".001" id="seek" aria-label="Simulation time">
+          </div>
+          <output class="mono time" id="time" for="seek" aria-live="off">t 0.000</output>
+          <select id="speed" aria-label="Playback speed" title="Playback speed">
+            <option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option>
+          </select>
+        </div>
+      </div>
+
+      <aside class="controls" aria-label="Experiment settings and calculated spin">
+        <div class="bar">
+          <h2>Experiment</h2>
+          <button class="reset" id="reset">Reset</button>
+        </div>
+        <fieldset>
+          <legend>Environment</legend>
+          <div class="segment">
+            <label><input type="radio" name="env" value="vacuum" checked><span>Vacuum</span></label>
+            <label><input type="radio" name="env" value="air"><span>Wind + lift</span></label>
+          </div>
+        </fieldset>
+        <div class="force">
+          <div class="bar">
+            <label for="kick">Radial push <i>k</i></label>
+            <output class="mono" for="kick" id="pushValue">1.00</output>
+          </div>
+          <input id="kick" type="range" min="0" max="1.5" step=".05" value="1" aria-describedby="forceHint">
+          <div id="forceHint" class="ends"><button id="togglePush">No push</button><span>1.5 / time</span></div>
+        </div>
+        <label class="duration bar">Pulse shape &amp; width
+          <select id="duration">
+            <option value="0">Instant</option>
+            <option value=".003">Flat · 0.003</option>
+            <option value="twin" data-profile="tent">Taper · 0.003√2</option>
+            <option value=".004">Flat · 0.004</option>
+            <option value=".020">Flat · 0.020</option>
+            <option value="long" data-profile="tent">Taper · 0.020</option>
+          </select>
+        </label>
+        <div class="settings">
+          <label>Angle error
+            <select id="noise">
+              <option value=".1">0.1 µrad</option><option value="1" selected>1 µrad</option><option value="5">5 µrad</option>
+              <option value="5.5">5.5 µrad</option><option value="10">10 µrad</option><option value="100">100 µrad</option>
+            </select>
+          </label>
+          <label>Sampling
+            <select id="rate">
+              <option value="0">Optimal</option><option value="60">60 / time</option><option value="240">240 / time</option><option value="500">500 / time</option>
+            </select>
+          </label>
+        </div>
+        <div id="result" role="status" aria-live="polite" aria-atomic="true">
+          <div class="bar">
+            <h3>Estimated spin</h3>
+            <span id="verdict"></span>
+          </div>
+          <div class="estimates mono">
+            <span class="plus" id="estL"></span>
+            <span class="minus" id="estR"></span>
+          </div>
+          <p id="bound"></p>
+        </div>
+      </aside>
+    </section>
+    <div class="caption"><span id="conditions"></span><a href="#readings">Inspect the four readings ↓</a></div>
+
+    <section class="analysis" id="readings">
+      <div>
+        <p class="kicker">The measurement</p>
+        <h2>Read one angle four times</h2>
+        <p id="pushNote"></p>
+        <p>Measure the interior angle at A twice on each side of time zero. A positive estimate means AB was turning toward the ray AC at time zero. A negative estimate means it was turning away.</p>
+        <p id="samplingNote"></p>
+        <p id="matchNote"></p>
+        <div class="actions">
+        <button class="action" id="compare">Try matched pulses</button>
+        <button class="action" id="download">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12v5h14v-5M10 2v11l-4-4m4 4 4-4"/></svg>
+          Download CSV
+        </button>
+        </div>
+      </div>
+      <div class="data">
+        <div class="bar"><h3>Angle change from 60°</h3><span class="unit">µrad</span></div>
+        <svg id="chart" viewBox="0 0 500 190" role="img" aria-label="Magnified angle changes near the impulse, with four sampling times"></svg>
+        <table>
+          <caption class="sr">Four simulated angle changes in microradians</caption>
+          <thead><tr><th scope="col">Time</th><th class="plus" scope="col">↺ Counterclockwise</th><th class="minus" scope="col">↻ Clockwise</th></tr></thead>
+          <tbody id="samples"></tbody>
+        </table>
+        <p class="fine">The table uses simulated angles before sensor error. The interval allows any error up to the selected cap. One microradian is one millionth of a radian.</p>
+      </div>
+    </section>
+    <section class="limit">
+      <div>
+        <p class="kicker">The limit</p>
+        <h2>Would a longer recording help?</h2>
+        <p>Imagine two possible spins. Each produces a slightly different angle at A. If the sensor can be wrong by a bounded amount at every instant, both can look exactly like a constant 90°.</p>
+        <p>With bounded angle error and a limit on how fast the remaining angular acceleration changes, four well-timed readings give the same worst-case accuracy as a continuous angle recording. Knowing more about the forces or noise can help.</p>
+        <h3>What if we know the speed?</h3>
+        <p id="binaryNote" aria-live="polite"></p>
+        <a class="textlink" href="__REPO__/docs/four-readings.md" target="_blank" rel="noopener">Read the proof and assumptions ↗</a>
+      </div>
+      <div class="data">
+        <div class="bar">
+          <h3>Two possible angle traces</h3>
+          <button id="hide" class="reset" aria-pressed="false">Apply errors</button>
+        </div>
+        <svg id="limitChart" viewBox="0 0 500 210" role="img" aria-label="Two true angles lie inside the same sensor error band at every time."></svg>
+        <p id="limitNote" class="fine" aria-live="polite"></p>
+        <div class="actions bitTest" aria-label="Compare two sensors with an instantaneous unit push">
+          <button class="action" id="below">Impulse · 5 µrad</button>
+          <button class="action" id="above">Impulse · 5.5 µrad</button>
+        </div>
+      </div>
+    </section>
+    <section class="limit" id="perfect">
+      <div>
+        <p class="kicker">A perfect sensor</p>
+        <h2>Can three exact distances still hide a spin?</h2>
+        <p>Play these orbits together. B moves outward while C stays one unit from A. Every side length agrees in the two trials, even during the push. A sensor that sees only the distances cannot tell which way they turn.</p>
+        <p>Here a controller cancels gravity and supplies extra forces to keep the angular speed constant. Both trials use the same control law. This is a separate experiment with a push lasting __WIDTH__ time units and <i>k</i> = 1.</p>
+        <p>In the allowed class of forces, even perfect measurements can leave an uncertainty of <strong>±__SPEED__ rad/time</strong>. Shorten the push to lower this limit.</p>
+        <a class="textlink" href="__REPO__/docs/pulse-physics.md" target="_blank" rel="noopener">Inspect the forces and test cases ↗</a>
+      </div>
+      <div class="stage controlled">
+        <div class="worlds">
+          <div class="worldHead mono">
+            <span class="plus">↺ +__SPEED__</span><span class="minus">↻ −__SPEED__</span>
+          </div>
+          <canvas id="orbits" aria-label="Two controlled orbits with opposite spins and a shared set of three side lengths. Angle A stays at 90 degrees." role="img"></canvas>
+          <div class="common mono" aria-label="Shared lengths">
+            <span>AB <b id="distanceB"></b></span><span>AC <b>1.000</b></span><span>BC <b id="distanceBC"></b></span>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="playPair" class="pairPlay">Play both</button>
+          <div class="timeline">
+            <button id="gotoMid" title="Pause at the center of this push">Push</button>
+            <input type="range" min="-.75" max=".75" value="-.45" step=".001" id="seekPair" aria-label="Controlled orbit time">
+          </div>
+          <output class="mono time" id="pairTime" for="seekPair" aria-live="off"></output>
+        </div>
+      </div>
+    </section>
+    <details id="method">
+      <summary>Equations, units and limits</summary>
+      <div class="technical">
+        <div>
+          <h3>Motion</h3>
+          <p>At the start of the push, three equal point masses, each ⅓, form a unit equilateral triangle with G = 1 and signed angular speeds +1 and −1. In vacuum, the unpushed orbits keep a constant shape. Wind adds horizontal shear, linear drag and vertical lift from a prescribed temperature gradient. These fields can deform the triangle even before the push.</p>
+          <p>Positions follow Newtonian gravity in a vertical plane. Both trials use the same scale and moving camera. The long view uses a 240-step grid per time unit. Separate short Runge–Kutta integrations resolve the push and sample times. Units are dimensionless.</p>
+          <p>In 3D, two different radial pushes on a group of four moving reference points can recover relative velocities for many bodies from exact measurements. <a href="__REPO__/docs/pulse-physics.md#reconstruction-from-squared-distances">See the 100-body example ↗</a></p>
+        </div>
+        <div>
+          <h3>Measurement</h3>
+          <p>Write θ for angle BAC. For an instantaneous radial push with no jump in other transverse accelerations, the change in θ″ equals 2<i>kω</i>. For a longer push, subtract 2<i>kω</i> times the fraction of the push delivered so far. The formula corrects for this profile.</p>
+          <p>The angle error cap ε is in radians. Within ±0.05, the maximum allowed rate of change of the remaining angular acceleration is M = __JERK__ for an impulse and __FINITE_JERK__ for a finite push. Fixed clocks select the symmetric frame pair with the smallest four-reading bound. Numerical integration, rounding, clock and actuator errors are excluded.</p>
+        </div>
+      </div>
+    </details>
+  </main>
+  <footer><span>Threebody · Research simulation</span><div><a href="__REPO__/formal/README.md">Lean proofs ↗</a><a href="__REPO__/academic_paper.pdf">Paper on GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</div>
+<script>
+/*__PHYSICS__*/
+</script>
+<script>
+/*__APP__*/
+boot(/*__CONFIG__*/);
+</script>
+</body>
+</html>

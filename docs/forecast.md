@@ -1,6 +1,6 @@
 # How accurate can a distance forecast be?
 
-[Run the forecast](../scripts/forecast.py) · [Example input](../examples/windy.json) · [One-page paper](../academic_paper.pdf) · [Can forces hide a spin?](masking.md)
+[Run the forecast](../scripts/forecast.py) · [Example input](../examples/windy.json) · [Earlier paper](archive/hiding-spin.pdf) · [Can forces hide a spin?](masking.md)
 
 Assume we know the full initial positions and velocities. We want **one number**, the distance between bodies 0 and 1 at time $T$. No future observations arrive before the prediction. We know the force law and a bound $A$ on any extra acceleration of each body. The unknowns can differ across bodies and vary with time.
 

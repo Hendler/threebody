@@ -1,91 +1,119 @@
-% Run "just paper" at the repository root to generate the measurements and PDF.
+% Run "just paper" at the repository root to regenerate the page and data.
 \documentclass[11pt,letterpaper]{article}
 \pdfinfoomitdate=1
 \pdftrailerid{}
-\usepackage[margin=0.69in,top=0.53in,bottom=0.49in]{geometry}
+\usepackage[margin=0.68in,top=0.49in,bottom=0.47in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,tikz}
 \usepackage[hidelinks,bookmarks=false]{hyperref}
-\hypersetup{pdftitle={How long can a spin stay hidden?},pdfsubject={Limits on three-body prediction with unknown accelerations}}
-\definecolor{ink}{HTML}{152E42}
-\definecolor{sea}{HTML}{006B67}
-\definecolor{clay}{HTML}{B4431B}
-\definecolor{slate}{HTML}{3C586A}
-\definecolor{line}{HTML}{C3D4D9}
+\hypersetup{pdftitle={Four angle readings and one push},pdfsubject={Sharp recovery of signed angular speed in a forced three-body system}}
+\definecolor{ink}{HTML}{142E36}
+\definecolor{sea}{HTML}{006C62}
+\definecolor{clay}{HTML}{AC431D}
+\definecolor{slate}{HTML}{425F62}
+\definecolor{line}{HTML}{C0D1CE}
+\definecolor{mint}{HTML}{E4F2ED}
 \newcommand{\labeltext}[1]{{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{sea}#1}}
-\newcommand{\subhead}[1]{{\sffamily\bfseries\fontsize{15}{17}\selectfont #1\par}\vspace{4pt}}
-\newcommand{\divider}{\par\vspace{9pt}{\color{line}\hrule}\vspace{8pt}}
+\newcommand{\subhead}[1]{{\sffamily\bfseries\fontsize{14}{16}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\divider}{\par\vspace{8pt}{\color{line}\hrule}\vspace{7pt}}
+\newcommand{\repo}[2]{\href{https://github.com/Hendler/threebody/blob/research/pair-motion/#1}{\textbf{#2}}}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \input{results/pair-paper/values.tex}
 \begin{document}
 \color{ink}
-\labeltext{THREE-BODY MOTION \enspace / \enspace OBSERVABILITY}\hfill\labeltext{RESEARCH NOTE \enspace / \enspace PREPRINT}
-\par\vspace{5pt}{\color{ink}\hrule height 1pt}\vspace{10pt}
-{\fontsize{31}{33}\selectfont\bfseries How long can a spin stay hidden?\par}
-\vspace{5pt}
-{\sffamily\fontsize{12.5}{15.5}\selectfont
-Even perfect, continuous distance readings can miss the direction of rotation.\par}
+\labeltext{THREE-BODY MOTION \enspace / \enspace MEASUREMENT}\hfill\labeltext{RESEARCH NOTE \enspace / \enspace PREPRINT}
+\par\vspace{5pt}{\color{ink}\hrule height 1pt}\vspace{9pt}
+{\fontsize{29}{32}\selectfont\bfseries Four angle readings and one push\par}
+\vspace{4pt}
+{\sffamily\fontsize{12}{15}\selectfont
+Two triangles can spin in opposite directions with all three sides identical. Give one body a radial push. Four readings of a single angle can then match the best worst-case accuracy of a continuous recording.\par}
 \vspace{9pt}
-Start two identical triangles spinning in opposite directions. Under gravity alone, their distances soon differ. Allow each body an unknown extra acceleration of magnitude at most $\eta$, chosen separately in each trial. For the triangle below, the longest time all three sides can match exactly is
-\par\vspace{7pt}
-\begin{minipage}{0.49\linewidth}
-\centering{\color{sea}\large $\displaystyle T_{\rm hide}\sim(\eta/\sqrt3)^{1/3}$ \quad as $\eta\downarrow0$.}
-\end{minipage}\hfill
-\begin{minipage}{0.48\linewidth}
-\sffamily\small Cutting acceleration uncertainty \textbf{eightfold} halves the worst delay to leading order.
-\end{minipage}
-\divider
-\begin{minipage}[t]{0.43\linewidth}
-\labeltext{ONE YES-OR-NO QUESTION}\par\vspace{3pt}
+\begin{minipage}[c]{0.265\linewidth}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
-\draw[ink,line width=1pt] (0,0)--(2.4,0)--(1.2,2.0785)--cycle;
-\draw[sea,->,very thick] (.66,0) arc[start angle=0,end angle=50,radius=.66];
-\draw[clay,->,very thick] (.66,0) arc[start angle=0,end angle=-50,radius=.66];
-\node[sea] at (.69,.45) {$+$};
-\node[clay] at (.69,-.43) {$-$};
-\fill (0,0) circle (2.8pt) node[left=3pt] {$A$};
-\fill (2.4,0) circle (4.4pt) node[right=4pt] {$B$};
-\fill (1.2,2.0785) circle (2.8pt) node[above=3pt] {$C$};
-\draw (1.2,2.0785) circle (5pt);
-\draw[slate] (1.4,2.0785)--(1.72,2.0785) node[right,font=\sffamily\footnotesize]{out of plane};
-\end{tikzpicture}\par
-\raggedright\small
-Unit equilateral triangle, $G=1$, masses $(1,4,1)$. Spin about $A$ at $\sigma=\pm1$. Give $C$ unit vertical speed. The missing bit is the spin direction.\par
+\fill[mint] (0,0)--(.72,0) arc (0:60:.72)--cycle;
+\draw[sea,thick] (.72,0) arc (0:60:.72);
+\draw[ink,line width=.9pt] (0,0)--(2.43,0)--(1.215,2.105)--cycle;
+\draw[sea,->,line width=1.2pt] (1.82,0) arc (0:29:1.82);
+\node[sea] at (2.06,.73) {$\omega$};
+\node at (.41,.24) {$\theta$};
+\draw[clay,->,line width=1.4pt] (2.5,0)--(3.55,0);
+\node[clay,font=\sffamily\footnotesize] at (3.06,.27) {push};
+\fill (0,0) circle (2.9pt) node[below] {$A$};
+\fill[clay] (2.43,0) circle (3.4pt) node[below,ink] {$B$};
+\fill (1.215,2.105) circle (2.9pt) node[above] {$C$};
+\end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.525\linewidth}
-\labeltext{A CONSTRUCTION THAT HIDES THE SIGN}\par\vspace{7pt}
-\small
-\renewcommand{\arraystretch}{1.13}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrr@{}}
-\textsf{Time $t$}&\textsf{Unforced gap}&\textsf{Input $/(\sqrt3\,t^3)$}\\
-\hline
-\measurements
-\end{tabular*}\par
-\vspace{7pt}
-The largest gap in squared lengths falls below $10^{-14}$ with the inputs applied. The last column uses the largest input norm across both trials at $t$. The ratio approaches one.\par
+\begin{minipage}[c]{0.707\linewidth}
+\textbf{What to measure.} Let $\omega$ be the signed angular speed of ray $AB$ toward ray $AC$ at time zero. Either ray may turn. Read $\theta=\angle BAC$ with absolute error $\epsilon$ radians. Accelerate B by $kp(t)(B-A)$, with $k>0$ and an even nonnegative pulse $p$ of unit area and timing variance $\sigma^2$.\par
+\vspace{4pt}
+Let $H$ be the fraction delivered so far. Assume $\theta''-2k\omega H$ changes by at most $M$ per unit time. For an impulse $\Delta v_B=k(B-A)$, the polar product rule gives a jump $[\theta'']=2k\omega$ if other transverse accelerations are continuous.\par
 \end{minipage}
 \divider
-\subhead{Why the cube root?}
-Let $s$ list squared distances in $AB,BC,CA$ order. In the unforced trials, $s$ and its first four derivatives agree initially. Newton's equations give
-\[
-s_+(t)-s_-(t)=a\,t^5+O(t^6),\qquad a=(0,-\sqrt3,4\sqrt3)/10 .
-\]
-\textbf{Necessary.} To hide the gap up to $T$, the second derivatives must match. On $CA$ the unforced gap in these derivatives is $8\sqrt3\,t^3+O(t^4)$. For inputs of size $O(T^3)$ the velocity and position changes are $O(T^4)$ and $O(T^5)$. The four endpoint accelerations across the two trials can change the gap by at most $8\eta+O(T^4)$ since the edge starts at unit length. Taking $t$ up to $T$ gives $\eta\ge\sqrt3\,T^3-O(T^4)$.\par
-\vspace{5pt}
-\textbf{Sufficient.} Put $r=\sqrt3$ and take $20w_i=(-r,-3,0),(-r,3,0),(r,3,0)$ in label order. Shift each path by $-\sigma w_i t^5/2$. Since $2(x_j-x_i)\cdot(w_j-w_i)=a_{ij}$ initially, the shifted squared lengths are within $O(t^6)$ of the mean unforced values. Impose these means exactly in each moving frame by the cosine rule. This analytic correction costs $O(t^4)$ in acceleration. The leading shift costs $10\|w_i\|t^3=\sqrt3\,t^3$.\par
+\subhead{When to look}
+Set $h=(3\epsilon/M)^{1/3}$ and $c=\sqrt{3(h^2+\sigma^2)}$. Take readings $y$ at $\pm a,\pm b$ with $a=c-h$ and $b=c+h$. Suppose the push fits between the inner readings and $3\sigma^2\le h^2$. Only its timing variance and strength enter the rule. With $D(t)=[y(t)-y(-t)]/(2t)$, the sharp guarantee is
+\par\vspace{6pt}
+{\centering\color{sea}\large
+$\displaystyle \widehat\omega=\frac{2[D(b)-D(a)]}{k(b-a)(1-\sigma^2/(ab))}\,,\qquad
+|\widehat\omega-\omega|\le\frac{M}{k}\sqrt{3(h^2+\sigma^2)}\,.$\par}
+\vspace{6pt}
+\textbf{One missing bit.} If only the sign of a known speed $\Omega$ is missing, a guaranteed decision is possible exactly when $\Omega>Mc/k$. For unknown speed, report the sign if the error interval excludes zero. For an impulse, $b/a=2+\sqrt3$ and cutting sensor error eightfold halves the uncertainty.
 \divider
-\subhead{What changes with more bodies?}
-Start both trials at the same noncollinear triangle or configuration spanning 3D. If the unforced gap starts as $a t^n$, $n\ge3$, minimize $q=\max_i\|w_i\|$ subject to the edge equations above for all pairs. The least acceleration budget is $\tfrac12 n(n-1)q\,T^{n-2}+O(T^{n-1})$.\par
-\vspace{9pt}
-\subhead{What if we already know the spin?}
-In a separate example with a fully known start, wind, drag and temperature-dependent lift, the nominal distance at $T=0.1$ is $\nominal$. With $\eta=0.2$, the best worst-case absolute error lies between $\floorval$ and $\ceilval$. A tolerance of $0.001$ is impossible. At $T=0.05$ the upper bound falls to $\shortval$. These bounds concern exact dynamics and exclude numerical error.\par
+\begin{minipage}[t]{0.48\linewidth}
+\labeltext{DIFFERENT PUSHES, SAME FOUR TIMES}\par\vspace{4pt}
+\centering
+\begin{tikzpicture}[x=1.26cm,y=.86cm,font=\small]
+\draw[slate,->] (-3,0)--(3.15,0);
+\fill[mint] (-\halfwidth,0) rectangle (\halfwidth,1.13);
+\draw[sea,thick] (-\halfwidth,0)--(-\halfwidth,1.13)--(\halfwidth,1.13)--(\halfwidth,0);
+\draw[clay,very thick] ({-sqrt(2)*\halfwidth},0)--(0,1.598)--({sqrt(2)*\halfwidth},0);
+\foreach \x/\n in {-\outeroffset/-b,-\inneroffset/-a,\inneroffset/a,\outeroffset/b}{
+  \draw[line,dashed] (\x,0)--(\x,1.56);
+  \fill[ink] (\x,0) circle (2pt) node[below=1pt] {$\n$};}
+\node[below=1pt] at (0,0) {$0$};
+\node[sea,font=\sffamily\footnotesize] at (-1.9,.93) {flat};
+\node[clay,font=\sffamily\footnotesize] at (1.83,.93) {triangular};
+\end{tikzpicture}\par
+\raggedright\small
+\textbf{Upper bound.} Integrate the odd part of $\theta''$ twice. In $D(b)-D(a)$ the initial slope cancels. The pulse contributes $k\omega(b-a)(1-\sigma^2/(ab))/2$. The residual contributes at most $M(b^2-a^2)/6$ and noise at most $\epsilon(1/a+1/b)$. Substitution gives the bound. On this shortest symmetric window every optimal finite sampling rule needs all four times on a flat record.\par
+\end{minipage}\hfill
+\begin{minipage}[t]{0.483\linewidth}
+\labeltext{OPPOSITE SPINS, SAME POSSIBLE RECORD}\par\vspace{4pt}
+\centering
+\begin{tikzpicture}[x=1.21cm,y=.60cm,font=\small]
+\fill[mint] (-\outeroffset,-1) rectangle (\outeroffset,1);
+\draw[slate,dashed] (-\outeroffset,0)--(\outeroffset,0);
+\foreach \x in {-\outeroffset,-\inneroffset,\inneroffset,\outeroffset}{
+  \draw[line] (\x,-1)--(\x,1);}
+\draw[sea,thick] plot coordinates {\wavepoints};
+\draw[clay,thick,dashed,yscale=-1] plot coordinates {\wavepoints};
+\node[left,slate] at (-\outeroffset,1) {$+\epsilon$};
+\node[left,slate] at (-\outeroffset,-1) {$-\epsilon$};
+\node[below,font=\sffamily\footnotesize,slate] at (0,-1.03) {deviation from $90^\circ$};
+\end{tikzpicture}\par
+\raggedright\small
+\textbf{Why this is sharp.} Put $s=c/h$, $x=t/h$ and $Y=|T|/h$ for push time $T$ with density $p$. For $x\ge0$ take the odd extension of
+$\big((s-x)^3-3(s-x)-3s\,\mathbb E(Y-x)_+^2\big)/2$ through $x=s+1$. It stays in $[-1,1]$ and touches both edges. Adding or subtracting it times $\epsilon$ from $90^\circ$ realizes opposite limiting rates. Both can report a flat line.\par
+\end{minipage}
+\divider
+\subhead{A test with gravity, wind, drag and thermal lift}
+{\small Three equal masses, unit equilateral start, initial spins $\pm1$, $k=1$, $M=\residualcap$, $\epsilon=1$ microradian. The short pushes have equal variance. The longer push uses the general timing rule, with inner readings during the push. Rates are in radians per time unit. Estimates use simulated angles before sensor error.\par}
+\vspace{4pt}
+{\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\textsf{Shape, full width} & \textsf{Inner $a$} & \textsf{Outer $b$} & \textsf{Estimate $+$} & \textsf{Estimate $-$} & \textsf{Error cap}\\
+\hline
+\spinrows
+\end{tabular*}\par}
+\vspace{5pt}
+{\small\textbf{Reading the table.} Both short pushes resolve the spin. The long one leaves it uncertain. For a flat push of width $2\delta$, perfect continuous angles give sharp error $M\delta/k$, here $\floorval$ even with zero noise. A separate controller can hold a right angle at either limiting spin with all three lengths identical.\par}
 \vfill
-{\color{line}\hrule}\vspace{5pt}
-{\sffamily\fontsize{8.7}{10.8}\selectfont\color{slate}
-\textbf{Lean 4} checks the derivative algebra and optimal leading coefficient (\texttt{spinSplit}, \texttt{maskCost}). The time estimates use analysis.\\
-\href{https://github.com/Hendler/threebody/pull/2}{\textbf{Proofs, code and data} \enspace github.com/Hendler/threebody \enspace PR 2}
-\hfill \href{https://arxiv.org/abs/2201.07610}{Related work \enspace Martinelli, \emph{Unknown Input Observability}}\par}
+{\color{line}\hrule}\vspace{4pt}
+{\sffamily\fontsize{8.7}{10.6}\selectfont\color{slate}
+\textbf{Scope.} Exact timing, $M>0$, $0<\epsilon<\pi/2$, noncollinear rays and bounded errors. Numerical errors are separate.
+\repo{formal/README.md}{Lean 4} checks the normalized minimax and moment arguments. The \repo{docs/four-readings.md}{full proof} adds calculus, longer pulses and the physical constructions.\\
+\href{https://github.com/Hendler/threebody/pull/2}{\textbf{Simulation and sources} \enspace github.com/Hendler/threebody \enspace PR 2}\hfill
+\href{https://arxiv.org/abs/2111.12638}{Related work \enspace Seeber \& Haimovich, arXiv 2111.12638}\par}
 \end{document}

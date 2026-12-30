@@ -1,32 +1,50 @@
-"""Run the experiments quoted in the one-page paper. Write LaTeX to stdout."""
+"""Generate the one-page paper's numbers and plotted data from the simulator."""
 
-import json
 import math
 
-import forecast
-import forced_motion
-import mask_spin
-
-
-def scientific(x):
-    num, exp = f"{x:.2e}".split("e")
-    return rf"{num}\times 10^{{{int(exp)}}}"
+import perfect_spin
+import spin_probe as probe
 
 
 def main():
-    sample = forced_motion.parse(json.loads(forecast.SAMPLE.read_text()))
-    nominal, lower, upper = forecast.forecast(sample)
-    _, short_upper = forecast.bounds(sample, 0.05, 0.2)
-    print(rf"\def\nominal{{{nominal:.6f}}}")
-    print(rf"\def\floorval{{{math.floor(lower * 1e6) / 1e6:.6f}}}")
-    print(rf"\def\ceilval{{{math.ceil(upper * 1e6) / 1e6:.6f}}}")
-    print(rf"\def\shortval{{{math.ceil(short_upper * 1e6) / 1e6:.6f}}}")
-    print(r"\def\measurements{%")
-    for t in (0.04, 0.02, 0.01, 0.005):
-        ratio, before, after = mask_spin.summary(t)
-        if not (before > 0 and 0 <= after < 1e-14 and math.isfinite(ratio)):
-            raise ValueError("spin experiment failed to match the squared distances")
-        print(rf"{t:.3f} & \({scientific(before)}\) & {ratio:.4f} \\")
+    epsilon, k, m = 1e-6, 1.0, probe.FINITE_JERK
+    print(rf"\def\residualcap{{{m:g}}}")
+    print(rf"\def\floorval{{{perfect_spin.SPEED:g}}}")
+    print(r"\def\spinrows{%")
+    cases = [(r"Flat, $0.003$", "box", .003),
+             (r"Triangle, $0.003\sqrt2$", "tent", .003*math.sqrt(2)),
+             (r"Flat, $0.020$", "box", perfect_spin.DURATION)]
+    for n, (label, shape, width) in enumerate(cases):
+        plan = probe.schedule(k, epsilon, m, width, shape)
+        if n < 2:
+            blind = probe.moment_schedule(k, epsilon, m, .003**2/12, width/2)
+            if math.dist(plan.times, blind.times) > 1e-14 or abs(plan.error-blind.error) > 1e-12:
+                raise ValueError("short-pulse rule and full-profile schedules disagree")
+        values = []
+        for sign in (1, -1):
+            true = probe.actual_rate(sign, k, True, width, shape)
+            values.append(plan.estimate(probe.readings(plan, sign, air=True)))
+            if abs(values[-1]-true) > plan.error or (abs(values[-1]) > plan.error) != (n < 2):
+                raise ValueError("unexpected result in the paper experiment")
+        # Outward rounding for the guarantee. The estimates and times are approximate.
+        bound = math.ceil(plan.error*10000)/10000
+        print(rf"{label} & {plan.near:.6f} & {plan.far:.6f} & "
+              rf"${values[0]:+.4f}$ & ${values[1]:+.4f}$ & {bound:.4f} \\")
+    print("}")
+
+    # Dimensionless lower-bound curve for the flat member of the matched pair.
+    plan = probe.schedule(k, epsilon, m, cases[0][2])
+    h = plan.scale
+    a, b, d = plan.near/h, plan.far/h, plan.duration/(2*h)
+    print(rf"\def\inneroffset{{{a:.8f}}}\def\outeroffset{{{b:.8f}}}")
+    print(rf"\def\halfwidth{{{d:.8f}}}")
+    print(r"\def\wavepoints{%")
+    for i in range(-80, 81):
+        x = b*i/80
+        g = probe.extremal(x, d)[0]
+        if abs(g) > 1+1e-12:
+            raise ValueError("curve exceeds the sensor envelope")
+        print(f"({x:.7f},{g:.7f})")
     print("}")
 
 

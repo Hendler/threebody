@@ -4,6 +4,42 @@ Run `just proof` at the repository root using `just` and Lean 4.37.1 (pinned in 
 
 [Check.lean](Check.lean) prints the kernel axiom dependencies of each main theorem. Expected output contains only `propext`, `Classical.choice` and `Quot.sound`. The proofs are generic over algebraic structures, including linearly ordered fields with the indicated instances. They apply in particular to real coordinates.
 
+## Four readings and one push
+
+[Proof with calculus](../docs/four-readings.md) · [Physical assumptions](../docs/pulse-physics.md)
+
+| Theorem in `PairMotion` | Checked statement | Inputs supplied separately |
+|---|---|---|
+| [`pulseLaw`](Pulse.lean) | A radial velocity kick gives a projected jump $2k\omega$. | The one-sided product rules and continuity of the other transverse accelerations. |
+| [`twoRates`](Pulse.lean) | Two distinct fractional kick rates separate both unknown projections uniquely. | The measured angular derivative and curvature jump give the two linear equations. |
+| [`mixedJump`](Pulse.lean) | The diagonal and off-diagonal jumps determine the unknown radial acceleration changes and a mixed position-velocity dot product. | [The product rule and anchor reconstruction](../docs/pulse-physics.md#reconstruction-from-squared-distances) supply the equations and invert the spatial basis. |
+| [`FourReadings.minimax`](FourReadings.lean) | Given a bounded extremal with two contacts, the four-reading estimator achieves the specified error and every estimator on the entire normalized record has at least that worst-case error. | The normalized observation inequality below. |
+| [`FourReadings.tailBound` and `momentPulse`](Moment.lean) | A pointwise tail inequality, the matching minimax certificate for any response in the short-push moment envelope, and equality of its estimator to the one using only the second moment. | Integrating the pointwise inequality with the pulse weights gives `MomentShape`. |
+| [`FourReadings.momentDirection`](Direction.lean) | A rule that always distinguishes the two specified opposite rates from the full normalized record exists if and only if their magnitude strictly exceeds the sharp radius. Equality is ambiguous. | The independent magnitude information and the same moment-envelope hypothesis. |
+| [`FourReadings.shortPulse`](ShortPulse.lean) | The impulse and every rectangle of normalized half-width $0\le d\le1$ fit the envelope and have sharp error $s$ at offsets $s\pm1$. | Supply the positive root $s^2=3+d^2$. |
+| [`FourReadings.longPulse`](LongPulse.lean) | The algebraic equations for a long rectangular pulse imply the minimax result, including the bound between sample times. | The existence of the scalar root follows by continuity and monotonicity in the proof. |
+| [`Perfect.minimax`](Perfect.lean) | The sharp error for the complete exact curvature record during a flat pulse is $M\delta/k$. | Recovering curvature from a perfect continuous angle record, and realizing the constant-angle histories by physical forces. |
+
+### How the data enter Lean
+
+Write $h=(3\epsilon/M)^{1/3}$, $x=t/h$, $s=k\omega/(Mh)$ and $Y=|T|/h$ for the normalized absolute push time. The function `Record` supplies a pair of observations at $\pm x$, in units of $\epsilon$, for each $x$ on the window. A common baseline cancels. The normalized contrast is the positive-time reading minus the negative-time reading. The Lean predicate `compatible` requires that it differ by at most 2 from
+
+$$
+sQ(x)+m x+x^2 q(x),\qquad Q(x)=3x^2+3\mathbb E Y^2-3\mathbb E(Y-x)_+^2.
+$$
+
+Here $m$ is free, $q(0)=0$ and $q$ is 1-Lipschitz. Each angle error is at most 1 after scaling. Integrating the odd part twice gives $Q=6Z+6x\mathbb E Y$ in the normalized notation of the proof. The extra linear term is absorbed into $m$. With $r_o$ the odd part of the physical residual,
+
+$$
+q(x)=\frac{2h^2}{\epsilon}\int_0^1(1-z)r_o(hxz)\,dz.
+$$
+
+Its Lipschitz constant is at most $2Mh^3\int_0^1(1-z)z\,dz/\epsilon=1$. For $u=s-1$ and $Y\le u$, apply `tailBound` when $x\le Y$ and the zero tail otherwise. Averaging gives `MomentShape` with $D=3\mathbb E Y^2$.
+
+The theorem `Sharp` pairs an upper bound for the specified estimator with a lower bound against **every function of the full record** on the central window. Its lower example uses $q(x)=\pm x$ and the same zero record. The proof note realizes those examples by actual angles with errors bounded individually and supplies the extension beyond that window. The integral reduction, sample necessity, general unimodal profile argument, continuous dynamics, floating-point computations and browser are outside the Lean proof.
+
+## Passive motion and forecast bounds
+
 | Theorem in `PairMotion` | Checked statement | Inputs supplied by the mathematical argument |
 |---|---|---|
 | [`oneBit`](OneBit.lean) | Among three families of 3D positions and velocities with identical position and velocity Gram matrices and symmetric mixed data, two entire mixed matrices coincide. Arbitrary labels, including degenerate configurations. | [Newton's law and the cosine rule](../docs/pair-motion.md) convert exact distance data into these dot products. Orthogonal equivalence and uniqueness give the statement about future distances. |
