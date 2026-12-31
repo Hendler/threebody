@@ -69,7 +69,9 @@ One mas is a milliarcsecond. These [PHEMU15 observations](docs/jupiter.md) come 
 
 **The rule.** Draw a ball around a group. Let $r<1$ be its radius divided by the distance from its center to a point source. Divide the source's pull at the center by $1+r^2$. This is the unique constant acceleration with the smallest worst relative error over the ball. That error is $2r/(1+r^2)$.
 
-The [one-page proof](shared-gravity.pdf) and [Lean formalization](formal/Shared.lean) concern a single source at an instant. Copying the unscaled pull also scores 51.47 mas here. Neither the theorem nor the observed scores bound accumulated orbital drift. Run `python3 -B scripts/jupiter_check.py` to reproduce the forecasts.
+**Why it works.** For any multiple of the central pull, the worst relative error occurs at the nearest or farthest point. [Pólya's 1950 rule](https://doi.org/10.2307/2305170) for a positive interval then picks the harmonic mean of those two pulls. The [historical review](docs/shared-gravity-history.md) explains the classical result and the geometric step. We present the gravity formula as a corollary.
+
+The [one-page proof](shared-gravity.pdf) and [Lean formalization](formal/Shared.lean) concern a single source at an instant. At Jupiter's widest start, scaling the pull reduced the worst error from 0.4771% to 0.4765%. Both versions scored 51.47 mas. The big improvement came from keeping the Sun's pull. The proof gives no bound on orbital drift. Run `python3 -B scripts/jupiter_check.py` to reproduce the forecasts.
 
 ## Can three frames reveal the masses?
 

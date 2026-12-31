@@ -18,6 +18,8 @@ import Shared
 #print axioms PairMotion.Omission.pairContribution
 #print axioms PairMotion.Omission.shortArc
 #print axioms PairMotion.Shared.scoreIdentity
+#print axioms PairMotion.Shared.axialIff
+#print axioms PairMotion.Shared.centerIff
 #print axioms PairMotion.Shared.upper
 #print axioms PairMotion.Shared.lower
 #print axioms PairMotion.Shared.minimax

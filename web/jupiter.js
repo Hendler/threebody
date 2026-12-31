@@ -115,6 +115,7 @@ function jupiterLab(data) {
     el("radiusValue").textContent=pct(r,4);
     slider.setAttribute("aria-valuetext",pct(r,4));
     el("sharedFraction").textContent=pct(1/(1+r*r),5);
+    el("centerWorst").textContent=pct(r*(2+r),4);
     el("sharedWorst").textContent=pct(2*r/(1+r*r),4);
   }
   slider.addEventListener("input",()=>update(slider.valueAsNumber));

@@ -51,36 +51,45 @@ $$
 
 If the group is wider, one can split it or calculate individual accelerations. This is a test for a **single source**. Several large accelerations can nearly cancel. Even a small relative error in each can matter for their difference.
 
-### Proof
+### Why only two points matter
 
-Choose distance units with $D=1$ and acceleration units with $\|g_0\|=1$. Choose axes so the source is at zero and the center is $e_1=(1,0,0)$. Reverse both vectors so the true field points outwards. Write $x$ for a point in the ball, $t=\|x\|>0$, $u=\|x-e_1\|\le r$, and $b=1+r^2$. The field is $x/t^3$. For any constant $w$, write $v=bw$. Its squared relative error multiplied by $b^2$ is
+Put the source at the origin and the center at a unit vector $e$. Measure distances in units of $D$ and accelerations in units of $\|g_0\|$. Reverse both arrows so the true field is $g(x)=x/t^3$ for $t=\|x\|$. Write $p=1-r$ and $q=1+r$. Since $\|x-e\|\le r$, we have $0<p\le t\le q$.
 
-$$
-S(x,v) = \left\|b\frac{x}{t}-t^2v\right\|^2
-       = b^2+t^4\|v\|^2-2bt\,x\cdot v.
-$$
-
-**Lower bound from two points.** Put $p=1-r$ and $q=1+r$. The weighted average of the two endpoint errors satisfies
+First try **any** multiple $ke$ of the central pull. For every point in the ball,
 
 $$
-\frac{q^2 S(pe_1,v)+p^2 S(qe_1,v)}{p^2+q^2}
-=4r^2+(1-r^2)^2\|v-e_1\|^2.
+\begin{aligned}
+\frac{\|ke-g(x)\|}{\|g(x)\|}
+&=\|x/t-kt^2e\|=\|e-ktx\|\\
+&\le |1-kt|+|k|tr\\
+&=\max_{d\in\{p,q\}}|1-ktd|\\
+&\le \max\{|1-kp^2|,|1-kq^2|\}.
+\end{aligned}
 $$
 
-At least one error is at least this average. Only $v=e_1$ can attain a maximum as low as $4r^2$.
+Both squared norms in the first line expand to $1+k^2t^4-2kt\,e\cdot x$. The second line uses the triangle inequality on $(1-kt)e-kt(x-e)$. The third uses $\max(|A+B|,|A-B|)=|A|+|B|$. In the last line $td$ is between $p^2$ and $q^2$, and the absolute value of a linear expression takes its maximum at an endpoint.
 
-**Upper bound everywhere.** Take $v=e_1$. Substitute $2x\cdot e_1=1+t^2-u^2$. Factoring the difference gives
+The near and far points $pe$ and $qe$ attain the two candidate errors. This proves **exact equality** for the worst error, including when $k$ is negative. Adding any nonzero sideways component increases both endpoint errors by the Pythagorean theorem, so a best vector must lie on the axis.
+
+### A classical scalar problem
+
+The endpoint magnitudes are $q^{-2}$ and $p^{-2}$. [Pólya's rule (1950)](https://doi.org/10.2307/2305170) chooses their harmonic mean to minimize the largest relative error. Equivalently, solve $1-kp^2=kq^2-1$. Below this crossing the first expression is larger, and above it the second is larger. This gives the unique optimum
 
 $$
-4r^2-S(x,e_1)=
-\left[r^2-(t-1)^2\right]\left[t^2+(1-r^2)(t+1)\right]+bt(r^2-u^2).
+k_*=\frac{2}{p^2+q^2}=\frac{1}{1+r^2},\qquad
+E_*=\frac{q^2-p^2}{q^2+p^2}=\frac{2r}{1+r^2}.
 $$
 
-Since $|t-1|\le u\le r<1$, both terms are nonnegative. The two endpoints give equality. Divide by $b^2$ and take square roots to recover the stated optimum and the unique sharing rule.
+Copying the center sets $k=1$ and gives $E_{\rm copy}=q^2-1=2r+r^2$. The improvement is $r^2(1+r)^2/(1+r^2)$. At $r=1/4$ the worst error falls from 56.25% to 47.06%. At the widest of our seven starts it falls from 0.4771% to 0.4765% (rounded). This helps explain why the two solar corrections give similar scores. Neither error bounds drift over time.
 
-[Lean](../formal/Shared.lean) proves the normalized score identity, the two bounds, the minimax equivalence and uniqueness over a linearly ordered field. The normalization and interpretation as the physical force are given here. No orbit, fitting or probability assumption enters the proof.
+[Lean](../formal/Shared.lean) checks this in three dimensions using squared errors multiplied by $(1+r^2)^2$ to avoid division. In `axialIff` the argument `a` is $(1+r^2)k$. The separate `lower` theorem also quantifies the cost of changing the optimal vector. With $b=1+r^2$, $v=bw$ and $S(x,v)=b^2\|w-g(x)\|^2/\|g(x)\|^2$, the identity behind that bound is
 
-Grouping forces and approximating smooth fields across a region have a substantial history. See [Dehnen (2014)](https://doi.org/10.1186/s40668-014-0001-7) for fast multipole methods in gravity. Our question is specifically about a single constant vector and **relative** error over a ball. Priority for this exact formulation is unverified.
+$$
+\frac{q^2 S(pe,v)+p^2 S(qe,v)}{p^2+q^2}
+=4r^2+(1-r^2)^2\|v-e\|^2.
+$$
+
+The larger squared error is at least this weighted average. The [historical review](shared-gravity-history.md) explains why we present the result as an application of classical approximation theory.
 
 ## What we calculated
 

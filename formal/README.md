@@ -40,8 +40,11 @@ The calculus and the argument that both solutions stay in their enclosures are i
 
 [Shared.lean](Shared.lean) treats every point in a closed three-dimensional ball and every choice of a single acceleration vector. It normalizes the source distance and the field magnitude at the center to one. The radius $r$ is between zero and one, excluding one. The vector and squared relative error are scaled by $1+r^2$ and $(1+r^2)^2$, respectively.
 
-- `Shared.scoreIdentity` checks the Euclidean expression for the scaled squared error. `Shared.upper` proves the bound over all points of the ball, including points off the central axis.
+- `Shared.scoreIdentity` checks the Euclidean expression for the scaled squared error.
+- `Shared.axialIff` reduces the whole ball to two endpoints for **every** multiple of the central field. `Shared.centerIff` gives the exact worst error $2r+r^2$ for the unscaled center. `Shared.upper` gives the bound for the optimal multiple. These statements use squared errors scaled by $(1+r^2)^2$.
 - `Shared.lower` uses both axial endpoints to prove a lower bound with a penalty for every different vector. `Shared.minimax` and `Shared.unique` prove the sharp threshold and uniqueness.
+
+The [historical review](../docs/shared-gravity-history.md) connects the endpoint problem to Pólya's scalar minimax rule. Lean checks the mathematics. Attribution comes from the cited literature.
 
 The [derivation and observation test](../docs/jupiter.md) explain the physical units and the application to Jupiter's moons. The result controls instantaneous relative error in the field of one point source. The catalogue selection, light travel, dynamics and replay are separate calculations.
 

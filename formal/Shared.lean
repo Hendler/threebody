@@ -42,19 +42,77 @@ private theorem radial {x y z t : K} (ht : 0 < t) (len : x*x+y*y+z*z = t*t) :
     grind
   grind
 
+private theorem strip {r w : K} (hr : 0 ≤ r) (hw : (w-1)^2 ≤ r*r) :
+    1-r ≤ w ∧ w ≤ 1+r := by
+  constructor
+  · apply Classical.byContradiction
+    intro bad
+    have := mul_pos (show 0 < 1-r-w by grind) (show 0 < 1+r-w by grind)
+    grind
+  · apply Classical.byContradiction
+    intro bad
+    have := mul_pos (show 0 < w-1-r by grind) (show 0 < w-1+r by grind)
+    grind
+
+-- A squared affine function on an interval is bounded by its endpoint values.
+private theorem between {l u v k a s : K} (lo : l ≤ v) (hi : v ≤ u)
+    (left : (k-a*l)^2 ≤ s) (right : (k-a*u)^2 ≤ s) : (k-a*v)^2 ≤ s := by
+  by_cases same : l = u
+  · have : v = l := by grind
+    grind
+  have h₁ := mul_le_mul_of_nonneg_left left (show 0 ≤ u-v by grind)
+  have h₂ := mul_le_mul_of_nonneg_left right (show 0 ≤ v-l by grind)
+  have gap := mul_nonneg (sq_nonneg (a:=a))
+    (mul_nonneg (show 0 ≤ v-l by grind) (show 0 ≤ u-v by grind))
+  have h₃ := mul_nonneg (show 0 ≤ u-l by grind) gap
+  apply Classical.byContradiction
+  intro bad
+  have := mul_pos (show 0 < u-l by grind) (show 0 < (k-a*v)^2-s by grind)
+  grind
+
+/-- For every axial vector, testing the two endpoints is equivalent to
+testing every point of the ball. The scalar parameter a can have either sign. -/
+theorem axialIff {r a s : K} (hr : 0 ≤ r) (small : r < 1) :
+    Covers r a 0 0 s ↔
+      (1+r*r-a*(1-r)^2)^2 ≤ s ∧ (1+r*r-a*(1+r)^2)^2 ≤ s := by
+  constructor
+  · intro h
+    have near := h (1-r) 0 0 (1-r) (by grind) (by grind) (by grind)
+    have far := h (1+r) 0 0 (1+r) (by grind) (by grind) (by grind)
+    unfold score at near far
+    grind
+  · rintro ⟨near,far⟩ x y z t ht len ball
+    obtain ⟨tl,tu⟩ := strip hr (le_trans (radial ht len) ball)
+    have hy := sq_nonneg (a:=y)
+    have hz := sq_nonneg (a:=z)
+    obtain ⟨xl,xu⟩ := strip hr (show (x-1)^2 ≤ r*r by grind)
+    -- For fixed t, enclose the scaled ball using its two axial ends t(1±r).
+    have h₁ := mul_le_mul_of_nonneg_left tl (show 0 ≤ 1-r by grind)
+    have h₂ := mul_le_mul_of_nonneg_left tu (show 0 ≤ 1+r by grind)
+    have h₃ := mul_nonneg hr (show 0 ≤ t by grind)
+    have h₄ := mul_le_mul_of_nonneg_left (show 1+t*t-2*x ≤ r*r by grind)
+      (sq_nonneg (a:=a*t))
+    unfold score
+    by_cases h : 0 ≤ a*t*(1+r*r-a*t)
+    · have := mul_nonneg h (show 0 ≤ x-(1-r) by grind)
+      have edge := between (v:=t*(1-r)) (by grind) (by grind) near far
+      grind
+    · have := mul_nonneg (show 0 ≤ -(a*t*(1+r*r-a*t)) by grind)
+        (show 0 ≤ 1+r-x by grind)
+      have edge := between (v:=t*(1+r)) (by grind) (by grind) near far
+      grind
+
+/-- The unmodified central field has exact worst relative error 2r+r².
+The score includes a scale factor (1+r²)². -/
+theorem centerIff {r s : K} (hr : 0 ≤ r) (small : r < 1) :
+    Covers r (1+r*r) 0 0 s ↔ ((1+r*r)*(2*r+r*r))^2 ≤ s := by
+  rw [axialIff hr small]
+  have diff := mul_nonneg (sq_nonneg (a:=(1+r*r)*r)) hr
+  grind
+
 /-- The scaled central field works at every point of the ball. -/
 theorem upper {r : K} (hr : 0 ≤ r) (small : r < 1) : Covers r 1 0 0 (4*r*r) := by
-  intro x y z t ht len ball
-  have r2 := sq_nonneg (a:=r)
-  have t2 := sq_nonneg (a:=t)
-  have bound := radial ht len
-  have inner := mul_pos (show 0 < 1-r by grind) (show 0 < 1+r by grind)
-  have factor := mul_nonneg (show 0 ≤ 1-r*r by grind) (show 0 ≤ t+1 by grind)
-  have h₁ := mul_nonneg (show 0 ≤ r*r-(t-1)^2 by grind)
-      (show 0 ≤ t*t+(1-r*r)*(t+1) by grind)
-  have h₂ := mul_nonneg (mul_nonneg (show 0 ≤ 1+r*r by grind) (show 0 ≤ t by grind))
-      (show 0 ≤ r*r-(1+t*t-2*x) by grind)
-  unfold score
+  rw [axialIff hr small]
   grind
 
 /-- The near and far points suffice for a converse for every vector.

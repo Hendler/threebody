@@ -60,15 +60,18 @@ w_*=\frac{g_0}{1+r^2},\qquad
 \]
 \end{minipage}
 \divider
-\subhead{Two points force the answer}
-Measure lengths in units of $D$ and accelerations in units of $\|g_0\|$. Set $b=1+r^2$. For any constant vector with component $a$ toward the source, the relative error at the ends of the diameter is at least $|1-a(1\pm r)^2|$. The larger of these two numbers is minimized at $a=1/b$, where both equal $2r/b$. A sideways component increases both errors.\par
-\vspace{6pt}
-\textbf{Can an off-axis point do worse?} Let $t$ and $u$ be its distances from the source and center. The cosine rule gives the following identity for the relative error $e$ of $w_*$,
+\subhead{Why two points suffice}
+Put the source at zero and the center at a unit vector $e$. Reverse both pulls and set $\|g_0\|=1$.
+At a point $x$ with $\|x-e\|\le r$, put $t=\|x\|$, $p=1-r$, $q=1+r$. Then $p\le t\le q$ and $g=x/t^3$.
+For any multiple $ke$ of the central pull, expanding the squares and using the triangle inequality gives
 \[
-4r^2-b^2e^2 =
-\big[r^2-(t-1)^2\big]\big[t^2+(1-r^2)(t+1)\big] + bt(r^2-u^2).
+\frac{\|ke-g\|}{\|g\|}=\left\|\frac{x}{t}-kt^2e\right\|
+=\|e-ktx\|\le |1-kt|+|k|tr
+=\max_{d\in\{p,q\}}|1-ktd|.
 \]
-Every term on the right is nonnegative since $|t-1|\le u\le r<1$. This proves optimality over the whole ball. The \repo{formal/Shared.lean}{Lean proof} checks the normalized three-dimensional result, including uniqueness.
+Since $p^2\le td\le q^2$, the last expression is at most $\max\{|1-kp^2|,|1-kq^2|\}$. The near and far points attain those errors. A sideways component strictly increases both.\par
+\vspace{5pt}
+\textbf{The scalar rule is classical.} \href{https://doi.org/10.2307/2305170}{P\'olya (1950)} gives the harmonic mean for a positive interval. Here the endpoints are $q^{-2}$ and $p^{-2}$. Balancing $1-kp^2=kq^2-1$ gives $k=2/(p^2+q^2)$ and the result above. Simply copying the central pull ($k=1$) gives worst error $2r+r^2$.
 \divider
 \subhead{A test with Io and Europa}
 We predicted where the two moons would appear relative to one another using Jupiter, its four largest moons and the Sun. Keep the 12 pairs touching Jupiter, Io or Europa. Dropping the other three removes the Sun's pull on Ganymede and Callisto. We restored a single solar acceleration for them using a ball centered on Jupiter. Their mutual pull stayed off.\par
@@ -85,13 +88,14 @@ Model & Median miss & Median by date & Largest gap to all 15\\
 \vspace{6pt}
 {\small Both medians compare with positions inferred from light curves. The second gives each date equal weight. The last column compares predictions. We used monthly JPL starts and common viewing geometry for our models and JPL. Lainey scores use the catalogue's published residuals.\par
 \vspace{5pt}
-\textbf{Limits.} The theorem bounds one source's acceleration at one instant. At the seven starts the bound was below \jupiterlimit\%. The two ways to share the pull score almost identically here. The test cannot establish equal orbit accuracy, a speed advantage or a bound on accumulated drift.\par}
+\textbf{Limits.} At the widest of seven starts the worst instantaneous error in the Sun's pull falls from \centererror\% to \scalederror\% (rounded). Both choices give the same median to two decimals. This test cannot establish equal orbit accuracy, a speed advantage or a bound on drift.\par}
 \divider
 {\sffamily\footnotesize\color{sea}
 \href{https://hendler.github.io/threebody/\#jupiter}{\textbf{Replay the crossings}}\enspace / \enspace
 \repo{docs/jupiter.md}{Method and data}\enspace / \enspace
-\repo{formal/Shared.lean}{Lean}\hfill
+\repo{formal/Shared.lean}{Lean}\enspace / \enspace
+\repo{docs/shared-gravity-history.md}{Prior work}\hfill
 \href{https://nsdb.imcce.fr/obsphe/obsphe-en/Jmu/phemu15-astrom.html}{PHEMU15}\enspace / \enspace
 \href{https://ssd.jpl.nasa.gov/horizons/}{JPL Horizons}\enspace / \enspace
-\href{https://doi.org/10.1186/s40668-014-0001-7}{Dehnen (2014)}\par}
+\href{https://nvlpubs.nist.gov/nistpubs/jres/72B/jresv72Bn1p1_A1b.pdf}{Aissen (1968)}\par}
 \end{document}

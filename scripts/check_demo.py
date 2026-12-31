@@ -190,11 +190,19 @@ def orbit(page):
     at("#skyEvent").select_option("99")
     assert at("#skyNext").is_disabled()
     at("#sharedRule summary").click()
+    assert at('#jupiter a[href$="/docs/shared-gravity-history.md"]').is_visible()
+    assert at("#centerWorst").text_content() == "56.25%"
     assert at("#sharedWorst").text_content() == "47.0588%"
     at("#jupiterSize").click()
     assert at("#radiusValue").text_content() == "0.2383%"
+    assert at("#centerWorst").text_content() == "0.4771%"
     assert at("#sharedWorst").text_content() == "0.4765%"
+    assert at("#sharedFraction").text_content() == "99.99943%"
+    at("#skyRadius").press("End")
+    assert at("#centerWorst").text_content() == "261%"
+    assert at("#sharedWorst").text_content() == "99.4475%"
     at("#skyRadius").press("Home")
+    assert at("#centerWorst").text_content() == "0%"
     assert at("#sharedWorst").text_content() == "0%" and at("#sharedFraction").text_content() == "100%"
     at("#sharedRule summary").click()
     at("#skyEvent").select_option("82")

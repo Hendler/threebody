@@ -83,8 +83,8 @@ def jovian_table():
         print(" & ".join(cells) + r"\\")
     print("}")
     ratio = data["maxInitialRatio"]
-    bound = 200*ratio/(1+ratio**2)
-    print(rf"\def\jupiterlimit{{{math.ceil(bound*1000)/1000:.3f}}}")
+    print(rf"\def\centererror{{{100*ratio*(2+ratio):.4f}}}")
+    print(rf"\def\scalederror{{{200*ratio/(1+ratio**2):.4f}}}")
 
 
 def main():

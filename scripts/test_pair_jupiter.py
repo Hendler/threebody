@@ -69,6 +69,27 @@ class Measurements(unittest.TestCase):
                              math.dist(e["forecasts"]["twelve"],e["xy"]) for e in events), 66)
         self.assertEqual(self.archive["span"], jc.SPAN)
 
+    def test_worst_error_on_axis_for_every_scale(self):
+        # Use the force components themselves, including sideways directions.
+        for r in (0, self.archive["maxInitialRatio"], .25, .9, .999):
+            p, q = 1-r, 1+r
+            optimal = 1/(1+r*r)
+            for k in (-1.2, 0, .25, optimal, 1, 1.75):
+                worst = max(abs(1-k*p*p), abs(1-k*q*q))
+                if k == 1:
+                    self.assertAlmostEqual(worst, r*(2+r))
+                if k == optimal:
+                    self.assertAlmostEqual(worst, 2*r/(1+r*r))
+                measured = []
+                for offset in (0, r/2, r):
+                    for j in range(-20, 21):
+                        x = 1+offset*j/20
+                        y = offset*math.sqrt(1-(j/20)**2)
+                        t = math.hypot(x, y)
+                        g = (x/t**3, y/t**3)
+                        measured.append(math.dist((k, 0), g)/math.hypot(*g))
+                self.assertAlmostEqual(max(measured), worst, places=12)
+
 
 @unittest.skipUnless(shutil.which("node"), "Node needed to check the dynamics")
 class Jupiter(unittest.TestCase):
