@@ -331,6 +331,13 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
 .sideLegend b{font-weight:400}
 .how .data{padding:26px;border:1px solid #dce1da;border-radius:14px;background:#fcfdf9}
 .how .inset{background:#e6f0e9;border-color:#d4e0d9}
+.estimate{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(32px,7.2vw,114px);align-items:start;padding-bottom:30px}
+.estimate a.action{text-decoration:none}
+.estimate table{margin-top:12px}
+.estimate tbody th{color:var(--teal)}
+.estimate td{overflow-wrap:anywhere}
+.movingObserver{display:flex;align-items:center;gap:10px;font-weight:550;font-size:15px;cursor:pointer;margin:18px 0}
+.movingObserver input{margin:0;width:18px;height:18px;accent-color:var(--teal);flex:none}
 .simpleRule{display:flex;gap:18px;justify-content:center;align-items:center;color:var(--teal);
   font:clamp(18px,1.8vw,26px)/1.45 var(--serif);margin:18px 0 23px}
 .simpleRule>span:last-child>span{display:block;text-align:center;padding:3px 7px}
@@ -347,6 +354,7 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
   .simpleRule{font-size:17px}
 }
 @media(max-width:900px){
+  .estimate{grid-template-columns:1fr;gap:20px}
   .orbitLab{grid-template-columns:1fr}
   .space{min-height:clamp(340px,58vw,468px)}
   .orbitPanel{display:grid;grid-template-columns:1fr 1fr;gap:16px 23px}
@@ -551,6 +559,29 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
           <p class="fine">The arrows carry direction as well as length. Knowing only the lengths can leave two opposite spins looking identical.</p>
         </div>
       </section>
+      <details id="weigh">
+        <summary>Can three frames reveal the masses?</summary>
+        <div class="how estimate">
+          <div>
+            <p>Hide the masses and velocities. Use just the first three sets of 3D positions and their times. How much does each path bend?</p>
+            <p><strong>Sides</strong> uses the changing arrows between bodies. <strong>Paths</strong> uses the motion of each body and assumes the camera never accelerates.</p>
+            <label class="movingObserver"><input type="checkbox" id="accelerating"> Simulate an accelerating camera for these readings</label>
+            <div class="actions">
+              <button id="weighSwap" class="action">Try the equilateral orbit</button>
+              <a href="#simulation" class="action">View this orbit ↑</a>
+            </div>
+          </div>
+          <div class="data" aria-live="polite">
+            <h3 id="weighName">Mass estimates</h3>
+            <table aria-labelledby="weighName">
+              <thead><tr><th scope="col">Body</th><th scope="col">Input</th><th scope="col">Sides</th><th scope="col">Paths</th></tr></thead>
+              <tbody id="estimates"></tbody>
+            </table>
+            <p class="fine" id="weighStory"></p>
+            <p class="fine">These are estimates from a noiseless simulation. Small position errors can swamp the result. <a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/weighing.md">Check the limits&nbsp;↗</a></p>
+          </div>
+        </div>
+      </details>
       <section class="limit how" id="turning">
         <div>
           <p class="kicker">A prediction you can check</p>
@@ -1223,7 +1254,39 @@ function triangleModel() {
     const origin=add(result.origin,mul(result.velocity,frame.t));
     return {x:frame.q.map(q=>add(q,origin)),v:frame.v.map(v=>add(v,result.velocity))};
   }
-  return {add,sub,mul,dot,cross,norm,unit,solve,absolute,acceleration,restore,geometry,momentum,january};
+
+  // Three equally spaced position samples only. The moving camera is irrelevant.
+  // Compare the information in the sides to the full inertial paths.
+  function weigh([left,middle,right]) {
+    if (!right) throw Error("This run stopped before it could record three frames.");
+    const h=middle.t-left.t;
+    if (!(h>0 && Math.abs(right.t-middle.t-h)<1e-9*h)) throw Error("Use equally spaced frames.");
+    const acc=middle.x.map((p,i)=>mul(add(sub(left.x[i],p),sub(right.x[i],p)),1/(h*h)));
+    const f=close(two(middle.x)).map(x=>mul(x,1/norm(x)**3));
+    const a=close(two(acc)), s=sum(f), ss=dot(s,s);
+    const product=(x,y)=>total(x.map((v,i)=>dot(v,y[i])));
+    const energy=product(f,f);
+    const positive=m=>m.every(x=>Number.isFinite(x) && x>0) ? m : null;
+
+    // Crossing each body's acceleration with one of its pull directions
+    // removes the corresponding unknown. The other coefficient is a mass.
+    const paths=positive(f.map((v,i)=>{
+      const j=(i+1)%3,k=(i+2)%3;
+      const u=cross(f[k],v), w=cross(v,f[j]), den=dot(u,u)+dot(w,w);
+      return den<=1e-18*energy*energy ? NaN :
+        (dot(u,cross(v,acc[j]))+dot(w,cross(v,acc[k])))/den;
+    }));
+    if (ss<=1e-18*energy) {
+      return {paths,sides:null,equilateral:true,mass:-product(f,a)/energy};
+    }
+    const beta=f.map(x=>dot(x,s)/ss);
+    const p=f.map((x,i)=>sub(x,mul(s,beta[i]))), size=product(p,p);
+    if (size<=1e-18*energy) return {paths,sides:null,collinear:true};
+    const mass=-product(p,a)/size;
+    const sides=positive(a.map((x,i)=>beta[i]*mass+dot(x,s)/ss));
+    return {paths,sides,mass};
+  }
+  return {add,sub,mul,dot,cross,norm,unit,solve,absolute,acceleration,restore,geometry,momentum,january,weigh};
 }
 
 if (typeof module!=="undefined") module.exports=triangleModel;
@@ -2264,7 +2327,7 @@ function startLab(config) {
       }
     }
     if (destination) {
-      if (destination===el("initial")) destination.open=true;
+      if (destination.matches("details")) destination.open=true;
       if (destination===el("top") || destination===el("spin")) window.scrollTo(0,0);
       else destination.scrollIntoView({block:"start"});
     }
@@ -2286,7 +2349,7 @@ function motionLab(cases) {
   const choice=el("scenario");
   const degrees=angle=>(angle*180/Math.PI).toFixed(1)+"°";
   const current=()=>run.frames[index];
-  let run,index=0,dirty=0,options;
+  let run,runName,index=0,dirty=0,options;
   function selectView(name) {
     for (const button of buttons) button.setAttribute("aria-pressed",String(button.dataset.view===name));
   }
@@ -2372,6 +2435,41 @@ function motionLab(cases) {
     }
     return data;
   }
+  function weigh() {
+    const moving=el("accelerating").checked;
+    const data=run.frames.slice(0,3).map(frame=>{
+      // The observer accelerates at 0.05 along x. Only its readings change.
+      const offset=[moving ? .025*frame.t**2 : 0,0,0];
+      return {t:frame.t,x:math.absolute(run,frame).x.map(p=>math.sub(p,offset))};
+    });
+    const table=el("estimates");
+    table.replaceChildren();
+    set("weighName",runName);
+    set("weighSwap",choice.value==="ring" ? "Try the tumbling triangle" : "Try the equilateral orbit");
+    if (data.length<3) {
+      set("weighStory","This orbit stopped before it could record three frames.");
+      return;
+    }
+    const {sides,paths,equilateral,collinear,mass}=math.weigh(data);
+    for (let i=0;i<3;i++) {
+      const row=table.insertRow(), header=document.createElement("th");
+      header.scope="row";
+      header.textContent="ABC"[i];
+      row.append(header);
+      row.insertCell().textContent=Number(run.m[i].toPrecision(6)).toString();
+      for (const value of [sides,paths]) {
+        row.insertCell().textContent=value ? value[i].toFixed(6) : "—";
+      }
+    }
+    let story="Small differences come from the time between frames.";
+    if (equilateral) story="The sides give a total near "+mass.toFixed(4)+
+      ". Every split of that total gives the same relative accelerations in an equilateral triangle.";
+    else if (collinear) story="At a straight lineup one snapshot of accelerations leaves the masses ambiguous.";
+    else if (!sides || !paths) story="A dash means these readings could not resolve three positive masses.";
+    else if (moving) story="The side estimates stay the same because a shared acceleration cancels.";
+    if (moving) story+=" The camera accelerates by 0.05 along x. The path calculation mistakes this for gravity.";
+    set("weighStory",story);
+  }
   function load(input,autoplay,custom=false) {
     run=math.solve(input);
     const last=run.frames.at(-1);
@@ -2383,6 +2481,8 @@ function motionLab(cases) {
     el("orbitWarning").hidden=!run.warning;
     set("formNote",run.warning || "The CSV includes position and velocity in the original frame for each body.");
     set("orbitName",custom ? "Custom" : "Orbit");
+    runName=custom ? "Custom orbit" : cases[choice.value].name;
+    if (el("weigh").open) weigh();
     writeInputs(input);
     updateOptions();
     plot();
@@ -2453,6 +2553,7 @@ function motionLab(cases) {
   el("undo3d").addEventListener("click",()=>preset(false));
   el("restore3d").addEventListener("click",()=>{
     choice.value="tilt";
+    el("accelerating").checked=false;
     el("speed3d").value="1";
     for (const input of [...layers,...follows]) input.checked=input.defaultChecked;
     preset(!reduced.matches);
@@ -2464,6 +2565,12 @@ function motionLab(cases) {
   el("closer").addEventListener("click",()=>scene.magnify(1.22));
   el("farther").addEventListener("click",()=>scene.magnify(1/1.22));
   el("trackCsv").addEventListener("click",csv);
+  el("weigh").addEventListener("toggle",()=>{if (el("weigh").open) weigh();});
+  el("accelerating").addEventListener("change",weigh);
+  el("weighSwap").addEventListener("click",()=>{
+    choice.value=choice.value==="ring" ? "tilt" : "ring";
+    preset(!reduced.matches);
+  });
   document.querySelector(".orbitCaption a").addEventListener("click",()=>{el("initial").open=true;});
   el("above3d").addEventListener("click",()=>featured("tilt"));
   el("pass3d").addEventListener("click",()=>featured("pass"));
