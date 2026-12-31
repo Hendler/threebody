@@ -155,8 +155,10 @@ def presets():
     """Fixed inputs shared by tests, the paper and the standalone 3D lab."""
     a = (-.97000436, .24308753, 0)
     v = (.93240737, .86473146, 0)
-    ring = [(math.cos(k*math.tau/3), math.sin(k*math.tau/3), 0) for k in range(3)]
-    rate = 3**(-.25)
+    # Symmetry is exact. No platform-dependent sin/cos last bits in index.html.
+    height = math.sqrt(3)/2
+    ring = [(1, 0, 0), (-.5, height, 0), (-.5, -height, 0)]
+    rate = 1/math.sqrt(math.sqrt(3))
     return {
         "tilt": dict(name="Tumbling triangle", duration=9, m=[1, 1.25, .75],
                      x=[[-1, -.55, 0], [.96, -.48, 0], [.18, 1, 0]],

@@ -89,6 +89,15 @@ class MovingPlane(unittest.TestCase):
             self.assertIsNone(state.plane())
             self.assertIsNone(state.step(.01).plane())
 
+    def test_flat_ring_starts_with_exact_reflection_symmetry(self):
+        case = tr.presets()["ring"]
+        a, b, c = case["x"]
+        self.assertEqual(b[0], c[0])
+        self.assertEqual(b[1], -c[1])
+        self.assertEqual(tr.center(case["m"], case["x"]), tr.ZERO)
+        self.assertEqual(tr.center(case["m"], case["v"]), tr.ZERO)
+        self.assertAlmostEqual(math.dist(a, b), math.sqrt(3))
+
     def test_sharpness_for_different_mass_ratios(self):
         for masses in [(2,1,1), (1,1,1), (4,1,2), (.75,1.25,1)]:
             i = max(range(3), key=lambda i: masses[i]*(sum(masses)-masses[i]))
