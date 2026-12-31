@@ -106,7 +106,7 @@ function triangleModel() {
       if (!(shortest>0 && dt**2*total(m)<=.0025*shortest**3 &&
             dt*Math.max(...close(u).map(norm))<=.05*shortest)) {
         warning="Stopped before a close encounter. This step size can’t resolve the next pass.";
-        if (frames.length<2) throw Error("The bodies start too close for this time step.");
+        if (frames.length<2) throw new RangeError("The bodies start too close for this time step.");
         break;
       }
       const speed=restore(m,u), plane=geometry(m,r,u,speed,J);

@@ -10,6 +10,7 @@ import laser_check as laser
 import perfect_spin as perfect
 import spin_probe as probe
 import triangle
+import triangle_wave
 import lunar_check
 import planet_check
 import jupiter_check
@@ -32,8 +33,8 @@ def configuration():
     jupiter = json.loads(jupiter_check.RESULTS.read_text(encoding="utf-8"))
     for event in jupiter["events"]:
         event["forecasts"] = {k: event["forecasts"][k] for k in jupiter_check.PLAYBACK}
-    return {"orbits": triangle.presets(), "january": {"initial": initial, "check": check,
-                                                      "residuals": solar["january"]},
+    return {"orbits": triangle.presets(), "wave": triangle_wave.configuration(),
+            "january": {"initial": initial, "check": check, "residuals": solar["january"]},
             "stations": solar["stations"],
             "jupiter": jupiter,
             "grasse": grasse,
@@ -49,14 +50,16 @@ def render():
     data = configuration()
     parts = {
         "<!--__ORBIT__-->": (WEB / "orbit.html").read_text(encoding="utf-8"),
+        "<!--__PUSH__-->": (WEB / "response.html").read_text(encoding="utf-8"),
+        "<!--__WAVE__-->": (WEB / "wave.html").read_text(encoding="utf-8"),
         "/*__STYLE__*/": "\n".join((WEB / name).read_text(encoding="utf-8")
-                                  for name in ("style.css", "orbit.css")),
+                                  for name in ("style.css", "orbit.css", "wave.css")),
         "/*__PHYSICS__*/": "\n".join((WEB / name).read_text(encoding="utf-8")
-                                    for name in ("physics.js", "triangle.js")),
+                                    for name in ("physics.js", "triangle.js", "triangleWave.js", "springs.js")),
         "/*__APP__*/": "\n".join((WEB / script).read_text(encoding="utf-8")
                                 for script in ("view.js", "charts.js", "playback.js", "camera.js",
                                                "app.js", "scene.js", "moon.js", "laser.js", "planets.js",
-                                               "jupiter.js", "orbit.js")),
+                                               "jupiter.js", "wave.js", "response.js", "orbit.js")),
         "/*__CONFIG__*/": json.dumps(data, separators=(",", ":"), allow_nan=False),
         "__JERK__": f"{data['jerk']:g}",
         "__FINITE_JERK__": f"{data['finiteJerk']:g}",

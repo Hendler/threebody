@@ -1,5 +1,6 @@
 """Keep the standalone browser simulation consistent with the Python model."""
 
+from html.parser import HTMLParser
 import json
 from itertools import product
 import math
@@ -21,6 +22,25 @@ class OfflineDemo(unittest.TestCase):
         self.assertNotIn("<script src=", html)
         self.assertNotIn("<link rel=", html)
         self.assertNotIn("fetch(", html)
+
+        # An experiment must never silently bind to another one's control.
+        ids, references = [], set()
+
+        class Page(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                values = dict(attrs)
+                if "id" in values:
+                    ids.append(values["id"])
+                for key in ("aria-labelledby", "aria-describedby", "for"):
+                    references.update(values.get(key, "").split())
+                if tag == "a" and values.get("href", "").startswith("#"):
+                    references.add(values["href"][1:])
+
+        page = Page()
+        page.feed(html)
+        page.close()
+        self.assertCountEqual(ids, set(ids))
+        self.assertFalse(references.difference(ids), references.difference(ids))
 
     @unittest.skipUnless(shutil.which("node"), "Node needed for comparison of the two integrators")
     def test_browser_and_reference_implementations_agree(self):

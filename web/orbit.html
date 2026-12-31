@@ -1,11 +1,11 @@
     <section id="motion" aria-labelledby="title3d">
-      <h1 id="title3d">Three bodies, <em>one moving plane.</em></h1>
+      <h1 id="title3d">Three bodies, <em>two arrows.</em></h1>
       <div class="orbitIntro">
-        <p class="intro">Each body pulls on the other two. Join the dots and watch the triangle tilt.<br class="wide">
-          Drag to look around. Choose <strong>Down the axis</strong> to see the gold line turn one way.</p>
-        <div class="tryLinks" role="navigation" aria-label="Try three experiments">
-          <span class="kicker">Try three experiments</span>
-          <div><a href="#laser">The Moon ↓</a><a href="#jupiter">Jupiter ↓</a><a href="#weigh">Weigh bodies ↓</a></div>
+        <p class="intro">Start at C. Draw one arrow to A and one to B. That gives the whole triangle.<br class="wide">
+          Drag to turn the 3D view, then see what happens when a wave replaces the orbit.</p>
+        <div class="tryLinks" role="navigation" aria-label="Explore the model">
+          <span class="kicker">One energy, two ways to evolve</span>
+          <div><a href="#idea">Equation ↓</a><a href="#response">First push ↓</a><a href="#quantum">Quantum ↓</a></div>
         </div>
       </div>
       <div class="lab orbitLab" id="simulation">
@@ -76,6 +76,7 @@
       </div>
       <p id="orbitWarning" role="alert" hidden></p>
       <div class="caption orbitCaption"><span id="viewHelp">The cross marks the center of mass. Use the arrow keys to orbit and + or − to zoom when the scene has focus.</span><a href="#initial">Change masses &amp; motion ↓</a></div>
+      <p id="pushReturn" hidden><span id="pushOrigin"></span> <a id="pushBack" href="#response" class="textlink">Go back to the cloud ↓</a></p>
 
       <details id="initial">
         <summary>Starting positions, velocities and masses</summary>
@@ -90,6 +91,86 @@
           <p id="formNote" role="status">The CSV includes position and velocity in the original frame for each body.</p>
         </form>
       </details>
+      <section class="analysis how" id="idea">
+        <div>
+          <p class="kicker">The common equation</p>
+          <h2>One energy for both models</h2>
+          <p>The lengths of the arrows give AC and BC. Subtract the arrows and take the length to get AB. With each mass and the gravitational constant set to one, the internal energy is</p>
+          <div class="hamiltonian" role="math" aria-label="H equals p squared plus q squared plus p dot q minus the sum of the three inverse distances">
+            <span>H = p² + q² + p · q</span> <span>− (1/AC + 1/BC + 1/AB)</span>
+          </div>
+          <p>Here <b>p</b> and <b>q</b> are the momenta of A and B in the center-of-mass frame. Their squares are squared lengths. C moves too, with momentum <b>−p − q</b>. That gives the dot product.</p>
+          <p>Classically, this energy gives velocities and forces. In quantum mechanics, each momentum becomes <b>−iℏ∇</b>, a derivative acting on a wave over the same two arrows.</p>
+          <a class="textlink" href="__REPO__/docs/triangle-wave.md">Derivation for any three masses ↗</a>
+        </div>
+        <div class="data shape">
+          <div class="bar"><h3>Side lengths</h3><span class="unit">Live · model units</span></div>
+          <svg id="sides" role="img" aria-label="Three side lengths over the simulated time. The vertical marker follows the player." viewBox="0 0 470 184"></svg>
+          <div class="sideLegend mono"><span>AB <b id="lenAB"></b></span><span>BC <b id="lenBC"></b></span><span>CA <b id="lenCA"></b></span></div>
+          <p class="fine">The arrows carry direction as well as length. Knowing only the lengths can leave two opposite spins looking identical.</p>
+        </div>
+      </section>
+      <!--__PUSH__-->
+      <!--__WAVE__-->
+      <section class="limit how" id="turning">
+        <div>
+          <p class="kicker">A prediction you can check</p>
+          <h2>The line turns one way.</h2>
+          <p>Imagine a level table through the center of mass. Its upright axis is the total angular momentum, which stays fixed under gravity. The moving plane cuts this table along the gold line.</p>
+          <p>Look down the axis. In a genuinely 3D orbit, the line turns counterclockwise. It can speed up and slow down, but it cannot reverse. The stronger the spin and the tighter the group, the higher its minimum speed.</p>
+          <div class="actions">
+            <button id="above3d" class="action primary">Watch from above</button>
+            <button id="pass3d" class="action">See a lineup</button>
+          </div>
+        </div>
+        <div class="data inset">
+          <h3>How fast must it turn?</h3>
+          <div class="simpleRule"><span>Speed ≥</span><span><span>4 × angular momentum</span><span>total mass × longest side²</span></span></div>
+          <p>Speed means radians per time unit. The rule uses the magnitude of angular momentum about the center of mass. It applies between collisions, with no outside forces.</p>
+          <p id="example3d"></p>
+          <a href="moving-plane.pdf" class="textlink">See the one-page argument ↗</a>
+        </div>
+      </section>
+      <section class="limit how estimate" id="weigh" aria-labelledby="weighTitle">
+        <div>
+          <p class="kicker">Classical motion · Infer the masses</p>
+          <h2 id="weighTitle">What can three frames tell us?</h2>
+          <p>Hide the masses and velocities. Use only the first three sets of 3D positions and their times to estimate the masses, then predict the rest of the simulation.</p>
+          <p><strong>Sides</strong> tracks the arrows between bodies. <strong>Paths</strong> tracks each body and assumes the camera never accelerates.</p>
+          <label class="movingObserver"><input type="checkbox" id="accelerating"> Accelerate the camera</label>
+          <div class="actions">
+            <button id="weighSwap" class="action">Try the equilateral orbit</button>
+            <a href="#simulation" class="action">View this orbit ↑</a>
+          </div>
+          <p class="fine">This test uses simulated positions without measurement noise. Small position errors can distort the estimates. <a href="__REPO__/docs/weighing.md">Check the limits&nbsp;↗</a></p>
+        </div>
+        <div class="data" aria-live="polite">
+          <h3 id="weighName">Mass estimates</h3>
+          <table aria-label="Input masses and the two estimated mass triples">
+            <thead><tr><th scope="col">Body</th><th scope="col">Input</th><th scope="col">Sides</th><th scope="col">Paths</th></tr></thead>
+            <tbody id="estimates"></tbody>
+          </table>
+          <p class="fine" id="weighStory"></p>
+          <div id="forecastCheck" hidden>
+            <h3 id="forecastCount"></h3>
+            <div class="errors">
+              <span>Body position <b id="positionMiss"></b></span>
+              <span>Side length <b id="lengthMiss"></b></span>
+            </div>
+            <p class="fine">Maximum errors in model units using the masses from the sides. The later frames only score the prediction.</p>
+          </div>
+        </div>
+      </section>
+      <div class="nextLab">
+        <div><p class="kicker">A separate experiment</p><h2>What if you can only measure distances?</h2></div>
+        <a class="action" href="#spin">Try the spin experiment →</a>
+      </div>
+      <div class="tryLinks archivalLinks" role="navigation" aria-label="Other experiments">
+        <span class="kicker">Other experiments</span>
+        <div><a href="#weigh">Weigh bodies ↑</a><a href="#laser">The Moon ↓</a><a href="#jupiter">Jupiter ↓</a></div>
+      </div>
+      <details id="applications">
+        <summary>Earlier comparisons with astronomical observations</summary>
       <section class="limit how" id="laser" aria-labelledby="laserTitle">
         <div>
           <p class="kicker">Experiment 1 · Predict the Moon</p>
@@ -366,73 +447,5 @@
           </details>
         </div>
       </section>
-      <section class="limit how estimate" id="weigh" aria-labelledby="weighTitle">
-        <div>
-          <p class="kicker">Experiment 3 · Weigh the bodies</p>
-          <h2 id="weighTitle">What can three frames tell us?</h2>
-          <p>Hide the masses and velocities. Use only the first three sets of 3D positions and their times to estimate the masses, then predict the rest of the simulation.</p>
-          <p><strong>Sides</strong> tracks the arrows between bodies. <strong>Paths</strong> tracks each body and assumes the camera never accelerates.</p>
-          <label class="movingObserver"><input type="checkbox" id="accelerating"> Accelerate the camera</label>
-          <div class="actions">
-            <button id="weighSwap" class="action">Try the equilateral orbit</button>
-            <a href="#simulation" class="action">View this orbit ↑</a>
-          </div>
-          <p class="fine">This test uses simulated positions without measurement noise. Small position errors can distort the estimates. <a href="__REPO__/docs/weighing.md">Check the limits&nbsp;↗</a></p>
-        </div>
-        <div class="data" aria-live="polite">
-          <h3 id="weighName">Mass estimates</h3>
-          <table aria-label="Input masses and the two estimated mass triples">
-            <thead><tr><th scope="col">Body</th><th scope="col">Input</th><th scope="col">Sides</th><th scope="col">Paths</th></tr></thead>
-            <tbody id="estimates"></tbody>
-          </table>
-          <p class="fine" id="weighStory"></p>
-          <div id="forecastCheck" hidden>
-            <h3 id="forecastCount"></h3>
-            <div class="errors">
-              <span>Body position <b id="positionMiss"></b></span>
-              <span>Side length <b id="lengthMiss"></b></span>
-            </div>
-            <p class="fine">Maximum errors in model units using the masses from the sides. The later frames only score the prediction.</p>
-          </div>
-        </div>
-      </section>
-      <section class="analysis how" id="idea">
-        <div>
-          <p class="kicker">The whole system</p>
-          <h2>Two arrows are enough.</h2>
-          <p>Walk from A to B, then from B to C. The way home is already fixed. Keep the first two arrows and how fast they change. With the three masses, gravity tells you what happens next.</p>
-          <p>The center of mass coasts in a straight line. Add that motion back to the arrows and you have every position and velocity in ordinary 3D space.</p>
-          <p>Try following A, then B. The trails look different, but the distances stay the same. No body has a special place in the equations.</p>
-          <a class="textlink" href="__REPO__/docs/turning-plane.md">Read the equations and proof ↗</a>
-        </div>
-        <div class="data shape">
-          <div class="bar"><h3>Side lengths</h3><span class="unit">Live · model units</span></div>
-          <svg id="sides" role="img" aria-label="Three side lengths over the simulated time. The vertical marker follows the player." viewBox="0 0 470 184"></svg>
-          <div class="sideLegend mono"><span>AB <b id="lenAB"></b></span><span>BC <b id="lenBC"></b></span><span>CA <b id="lenCA"></b></span></div>
-          <p class="fine">The arrows carry direction as well as length. Knowing only the lengths can leave two opposite spins looking identical.</p>
-        </div>
-      </section>
-      <section class="limit how" id="turning">
-        <div>
-          <p class="kicker">A prediction you can check</p>
-          <h2>The line turns one way.</h2>
-          <p>Imagine a level table through the center of mass. Its upright axis is the total angular momentum, which stays fixed under gravity. The moving plane cuts this table along the gold line.</p>
-          <p>Look down the axis. In a genuinely 3D orbit, the line turns counterclockwise. It can speed up and slow down, but it cannot reverse. The stronger the spin and the tighter the group, the higher its minimum speed.</p>
-          <div class="actions">
-            <button id="above3d" class="action primary">Watch from above</button>
-            <button id="pass3d" class="action">See a lineup</button>
-          </div>
-        </div>
-        <div class="data inset">
-          <h3>How fast must it turn?</h3>
-          <div class="simpleRule"><span>Speed ≥</span><span><span>4 × angular momentum</span><span>total mass × longest side²</span></span></div>
-          <p>Speed means radians per time unit. The rule uses the magnitude of angular momentum about the center of mass. It applies between collisions, with no outside forces.</p>
-          <p id="example3d"></p>
-          <a href="academic_paper.pdf" class="textlink">See the one-page argument ↗</a>
-        </div>
-      </section>
-      <div class="nextLab">
-        <div><p class="kicker">A separate experiment</p><h2>What if you can only measure distances?</h2></div>
-        <a class="action" href="#spin">Try the spin experiment →</a>
-      </div>
+      </details>
     </section>

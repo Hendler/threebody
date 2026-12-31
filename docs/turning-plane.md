@@ -1,6 +1,6 @@
 # The moving plane of three gravitating bodies
 
-[3D experiment](https://hendler.github.io/threebody/) · [One page](../academic_paper.pdf) · [Python](../scripts/triangle.py) · [Lean](../formal/Plane.lean)
+[3D experiment](https://hendler.github.io/threebody/) · [One page](../moving-plane.pdf) · [Python](../scripts/triangle.py) · [Lean](../formal/Plane.lean)
 
 Draw a triangle between three bodies. Make the table through their center of mass perpendicular to their total angular momentum. Watch where the triangle's plane cuts the table.
 

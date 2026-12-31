@@ -1,6 +1,6 @@
 # Many bodies, one missing bit
 
-[One-page paper](../academic_paper.pdf) · [Lean proof](../formal/OneBit.lean) · [Unknown forces](masking.md) · [Noisy measurements](observation-time.md)
+[Current three-body model](../README.md) · [Lean proof](../formal/OneBit.lean) · [Unknown forces](masking.md) · [Noisy measurements](observation-time.md)
 
 **How many futures fit one snapshot?** At a single instant, measure every labelled pair's squared distance, how fast it is changing, and how fast that rate is changing.
 

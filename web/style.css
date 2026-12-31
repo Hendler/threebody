@@ -21,6 +21,7 @@ button svg{flex-shrink:0}
 :focus-visible{outline:3px solid #1471b5;outline-offset:4px}
 .skip{position:fixed;left:10px;top:-10rem;padding:12px;background:white;z-index:10}
 .skip:focus{top:10px}
+.skip:not(:focus){clip-path:inset(50%);pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mono,table td,.time,#bound{font-variant-numeric:tabular-nums}
 .mono,table td{font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}

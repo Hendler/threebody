@@ -1,6 +1,6 @@
 # How long can bounded errors hide the missing bit?
 
-[One-page note](../academic_paper.pdf) · [Two-state proof](pair-motion.md) · [Experiment](../scripts/observation_time.py)
+[Current three-body model](../README.md) · [Two-state proof](pair-motion.md) · [Experiment](../scripts/observation_time.py)
 
 In the triangle example, making every sensor **32 times more precise** only halves the worst time needed to distinguish the two groups of motions, to leading order. The reason is that the signal starts at the fifth power of time.
 

@@ -1,77 +1,89 @@
-# Three bodies, one moving plane
+# Three bodies, two arrows
 
-[**Run the 3D simulation**](https://hendler.github.io/threebody/) · [Predict the Moon](https://hendler.github.io/threebody/#planets) · [Jupiter's moons](https://hendler.github.io/threebody/#jupiter) · [Weigh the bodies](https://hendler.github.io/threebody/#weigh)
+[**Open the 3D lab**](https://hendler.github.io/threebody/) · [**One-page paper**](academic_paper.pdf) · [Steer a cloud](https://hendler.github.io/threebody/#response) · [Change quantum phase](https://hendler.github.io/threebody/#quantum) · [Lean proofs](formal/README.md)
 
-**One-page papers** · [The moving plane](academic_paper.pdf) · [Lunar forecasts](lunar-forecast.pdf) · [One pull for many moons](shared-gravity.pdf) · [Lean proofs](formal/README.md)
+Draw an arrow from C to A and one from C to B. Subtract them to get the third side. C can move. Keep both arrows, their velocities and the center of mass, and you can recover the complete classical state of three known masses in 3D.
 
-Three points make a triangle. Two arrows give you the whole triangle. Keep the arrows, how fast they change, and the motion of the center of mass. With the three masses, that's enough to follow every body in 3D.
+[![Two arrows form a moving triangle. The gold line shows its plane turning in space.](docs/plane.webp)](https://hendler.github.io/threebody/)
 
-[![A simulated triangle tumbles in 3D. Its plane cuts a fixed reference plane along the turning gold line.](docs/plane.webp)](https://hendler.github.io/threebody/)
+Open [index.html](index.html) directly for the offline lab. Drag to orbit, toggle the triangle and its plane, or follow a body. Change the masses, positions and velocities under **Starting positions, velocities and masses**. You can download the trajectory as CSV.
 
-## Try it
+## One energy, two kinds of motion
 
-Open the [live page](https://hendler.github.io/threebody/) or open [`index.html`](index.html) locally. It runs offline. No server, build, account or external script is needed.
-
-1. Drag to look around. Toggle **Triangle**, **Plane** and **Past triangles** separately. At a straight lineup, the three positions alone no longer pick out a unique plane.
-2. Choose **Down the axis**. The gold line marks where the triangle's plane cuts the fixed plane perpendicular to total angular momentum. In a genuinely 3D orbit, it only turns counterclockwise from this view.
-3. Follow A, B or C. The paths look different, but the three lengths stay the same. Changing the camera leaves the prediction untouched.
-4. Try **Straight through** to see a lineup. Then try **Figure eight**. That orbit stays in one plane, so there is no unique gold line.
-5. Open **Starting positions, velocities and masses** to run your own system and download a CSV. The arrow keys orbit the camera and + or − zoom when the scene has focus.
-
-## The entire model
-
-Let $e_A=C-B$, $e_B=A-C$ and $e_C=-e_A-e_B$. These are directed sides in ordinary space. Write $f_i=e_i/|e_i|^3$ and $M=m_A+m_B+m_C$. The same equation works for every side,
+Let $u=A-C$ and $v=B-C$. With unit masses and $G=1$, the internal energy is
 
 $$
-\ddot e_i=G\big[m_i(f_A+f_B+f_C)-M f_i\big].
+\boxed{H=|p|^2+|q|^2+p\cdot q-\left(\frac{1}{|u|}+\frac{1}{|v|}+\frac{1}{|u-v|}\right).}
 $$
 
-This follows by subtracting the Newtonian accelerations of two bodies. The center of mass $R$ coasts in a straight line. Recover A by adding $(m_Ce_B-m_Be_C)/M$ to $R$, then follow the sides to B and C. The same formula recovers their velocities.
+Here $p,q$ are the momenta of A and B in the center-of-mass frame. C has momentum $-p-q$. Its motion produces the cross term. [Derive it for unequal masses](docs/triangle-wave.md#one-hamiltonian).
 
-Newton's equations determine the motion from exact initial data between collisions. Chaos can amplify small errors. Brownian motion introduces random increments. The 3D experiment uses deterministic gravity alone, with no privileged body or extra spatial dimension.
+- **One orbit.** Hamilton's equations give velocities and forces. Exact starting data determine a trajectory up to a singularity. Chaos can amplify small errors.
+- **One wave.** Replace $p,q$ with $-i\hbar\nabla_u,-i\hbar\nabla_v$ in $i\hbar\partial_t\psi=H\psi$. The wave evolves deterministically. A position measurement samples its probability density. The six coordinates belong to two arrows in ordinary 3D.
 
-## How close can a small model get to the Moon?
+The lab uses distinguishable particles, Newtonian attraction or ideal springs, and nonrelativistic quantum mechanics. It quantizes the motion of matter. The gravitational field remains a prescribed pair interaction.
 
-[Try one planet at a time in 3D](https://hendler.github.io/threebody/#moon). After 30 days in January 2025 the predicted Earth-to-Moon position differed from JPL Horizons by **19,815 km** with two bodies and **902 m** with the Sun. Adding seven more point masses made it **1,049 m**. Adding Earth's bulge, relativity and the Moon's rotating, uneven gravity brought it to **6.3 cm** with 24 pairs. That measures agreement with a [published orbit](docs/moon.md) from a shared start.
+## How fast can a push change the odds?
 
-### Compare predictions with real measurements
+Start with a cloud of triangles. Draw each shape as a point on a disk. The center is equilateral, the rim is a lineup, and the right half means **C is nearer A**. The [paper](academic_paper.pdf) uses two scaled combinations of the same arrows, $X=(A-B)/\sqrt2$ and $Y=(2C-A-B)/\sqrt6$. Write $z=(X,Y)$.
 
-[Replay a laser pulse](https://hendler.github.io/threebody/#laser). At Grasse in 2024, JPL DE440 came closer than the three-body model on **952 of 963** readings with monthly restarts. The median absolute range miss fell from **2,722 km** with Earth and Moon to **70.85 m** with the Sun. The [uncertainty slider](docs/laser.md) shows how many comparisons survive a chosen allowance for errors.
+A quadratic phase $\Phi=z^\top S z/2$ has 21 independent coefficients. It adds velocity $Sz$ classically, or multiplies the wave by $e^{i\Phi}$ when $\hbar=1$. For a cloud with uniformly random orientation, **two numbers determine its entire initial change in shape probabilities**. The [proof](docs/shape-response.md) gives the two numbers, the cheapest push producing them and the extension to more bodies.
 
-[Switch between two telescopes and two published orbits](https://hendler.github.io/threebody/#planets). We restarted each month with the named source's positions, velocities and gravity constants. These are median absolute errors in **metres** against the same 2024 laser data for each station.
+For a round starting cloud in all six coordinates with no current, set $k^2=\mathbb E|Sz|^2/\mathbb E|z|^2$. For the probability $P$ of any fixed set of shapes, the sharp bound and the push that attains it for AC shorter than BC are
 
-| Station | Readings | Source | Ten point masses | With corrections, 24 pairs | Published orbit |
-|---|---:|---|---:|---:|---:|
-| Grasse | 963 | JPL DE440 | 60.769 | **0.445** | 0.443 |
-| Apache Point | 131 | JPL DE440 | 89.587 | **0.476** | 0.477 |
-| Grasse | 963 | INPOP21a | 60.690 | **0.418** | 0.422 |
-| Apache Point | 131 | INPOP21a | 89.671 | **0.535** | 0.541 |
+$$
+|P'(0)|\le \frac{4k}{\pi},
+\qquad
+\Phi_*=\frac{k}{2\sqrt3}(BC^2-AC^2).
+$$
 
-**Why 24 pairs?** Keep the triangle and connect each of seven planets to its three corners. All ten bodies move. Going from 45 pairs to 24 and keeping the detailed corrections within the trio changed every monthly range prediction by **less than 1 mm**. For pure Newtonian gravity the [first-day proof](docs/omission.md) bounds the effect of skipping those 21 interactions on the Earth-to-Moon vector by **less than 4 µm** at all 24 starts.
+Pull A toward C, push B away from C and let C recoil. This is an instantaneous limit for the stated family of pushes. The later evolution depends on the force and on the state.
 
-**What the scores mean.** The 24-pair forecast stayed within **27 mm in range** and **10 cm in 3D** of the source at all 1,094 observation times with monthly restarts. Starting just once in January grew the largest 3D gap to **3.54 m**. A laser measures one direction. Shared errors in our approximate telescope and timing model can hide orbit differences. Similar scores here cannot establish equal accuracy.
+**One triangle has an even simpler rule.** Let $x$ run horizontally from $-1$ to $1$ on the shape disk. The optimal push adds $\Delta\dot x=2k(1-x^2)$ to its rightward speed at that instant, whatever its size or incoming velocity. Pick a point on the [shape map](https://hendler.github.io/threebody/#quantum) and choose **Try in 3D** to launch that shape under gravity.
 
-See the [one-page lunar note](lunar-forecast.pdf), [data and methods](docs/planets.md) and [Lean checks](formal/README.md). Run `python3 -B scripts/planet_check.py --show` to inspect the table, `python3 -B scripts/planet_check.py --all` to recompute the comparisons with Node.js, and `python3 -B scripts/omission.py` for the first-day bound.
+[**Aim the push**](https://hendler.github.io/threebody/#response) in the exact spring example. Change its direction. Match the momentum spreads to make the classical and quantum shape distributions coincide. Then try the same push on one triangle under gravity.
 
-## Can two moons share one pull?
+## Can identical starting pictures give different futures?
 
-[Replay Io and Europa crossing](https://hendler.github.io/threebody/#jupiter). There are 15 pairs between Jupiter, its four largest moons and the Sun. Keeping only the 12 that touch Jupiter, Io or Europa leaves Ganymede and Callisto behind as Jupiter falls toward the Sun. Giving both moons a shared solar acceleration fixes most of the resulting error in the sky.
+[![The quantum wave moves probability between opposite halves of the triangle shape disk over one cycle.](docs/wave.webp)](https://hendler.github.io/threebody/#quantum)
 
-| Model | Median miss against 100 measured sky offsets | Largest change from all 15 pairs |
-|---|---:|---:|
-| Drop three pairs | 84.91 mas | 610.26 mas |
-| Share one solar pull | **51.47 mas** | **2.62 mas** |
-| All 15 pairs | 51.31 mas | — |
-| JPL JUP365 | 51.80 mas | 3.00 mas |
-| Lainey V2.0 | 49.66 mas | 27.57 mas |
+[**Jump to the first peak**](https://hendler.github.io/threebody/#quantum) in the gravitational wave experiment and switch from **+i** to **−i**. Two specific waves start with the same probability density everywhere. Their different relative phases make the probabilities of AC shorter than BC separate by **over 27 percentage points** near $t=2.538$.
 
-One mas is a milliarcsecond. These [PHEMU15 observations](docs/jupiter.md) come from light curves on 39 dates. The computed orbits start from JPL states each month.
+$$
+P_\pm(t)\approx\tfrac12\pm0.1364\sin(0.619t).
+$$
 
-**The rule.** Draw a ball around a group. Let $r<1$ be its radius divided by the distance from its center to a point source. Divide the source's pull at the center by $1+r^2$. This is the unique constant acceleration with the smallest worst relative error over the ball. That error is $2r/(1+r^2)$.
+For these [two preparations](examples/triangle-wave.json), the error is below **0.5 percentage points** over $0\le t\le10.2$. A 50/50 mixture gives equal chances at every time. [Read the derivation and error argument](docs/triangle-wave.md) or [check the arithmetic](formal/WaveCheck.lean).
 
-**Why it works.** For any multiple of the central pull, the worst relative error occurs at the nearest or farthest point. [Pólya's 1950 rule](https://doi.org/10.2307/2305170) for a positive interval then picks the harmonic mean of those two pulls. The [historical review](docs/shared-gravity-history.md) explains the classical result and the geometric step. We present the gravity formula as a corollary.
+**Research status.** The coordinates, spring correspondence and interference principle are established. We present the initial-rate bound and the checked gravitational example as specific mathematical results. [The literature comparison](docs/three-body-history.md) explains what the search could establish and where priority remains open.
 
-The [one-page proof](shared-gravity.pdf) and [Lean formalization](formal/Shared.lean) concern a single source at an instant. At Jupiter's widest start, scaling the pull reduced the worst error from 0.4771% to 0.4765%. Both versions scored 51.47 mas. The big improvement came from keeping the Sun's pull. The proof gives no bound on orbital drift. Run `python3 -B scripts/jupiter_check.py` to reproduce the forecasts.
+## Reproduce and verify
+
+The main Python scripts run on 3.11+ with the standard library. Install Node.js to include the JavaScript integrations in the tests. The [two-arrow solver](scripts/triangle.py) integrates the two sides with velocity Verlet. Tests compare it to an independent [Cartesian solver](scripts/forced_motion.py) and the [browser implementation](web/triangle.js). The fixed-step solvers stop before close encounters they detect as too fast to resolve. Numerical error can still accumulate.
+
+```sh
+python3 -B scripts/shape_response.py --push 1 0 --time 0.5
+python3 -B scripts/triangle_wave.py
+python3 -B scripts/design_wave.py --check
+python3 -B scripts/triangle.py --case tilt --steps 4320
+python3 -B scripts/triangle.py --case pass --csv > orbit.csv
+python3 -B -m unittest discover -s scripts -p 'test_pair*.py'
+just proof
+just paper
+```
+
+- `just demo` rebuilds the standalone HTML from [web/](web/). `just paper` also regenerates the figures and all four one-page PDFs with pdfLaTeX, Latin Modern and TikZ.
+- `just proof` runs Lean 4.37.1 on one thread without Mathlib. The [formal scope](formal/README.md) lists the algebraic statements and their assumptions. Calculus, physical interpretation and numerical integration are separate.
+- An optional [independent quadrature check](scripts/check_wave_quadrature.py) uses NumPy. The lab and the rational checks need no scientific Python packages.
+- Browser tests use Playwright. Run `python3 -B scripts/check_demo.py` with optional `--browser webkit` or `--browser firefox`. Add `--orbit-preview docs/plane.webp --wave-preview docs/wave.webp` to regenerate both animations with FFmpeg.
+- After committing the generated files, `just publish` publishes only the HTML, the four PDFs and an empty `.nojekyll` to `origin/gh-pages`. GitHub Pages serves that branch from its root.
+
+## Related experiments
+
+The [observation tests](docs/observational-tests.md) compare earlier solar-system models with measurements. They are separate from the mathematical results above.
+
+<details>
+<summary>Weighing the bodies, the turning plane and what distances can hide</summary>
 
 ## Can three frames reveal the masses?
 
@@ -79,7 +91,9 @@ The [one-page proof](shared-gravity.pdf) and [Lean formalization](formal/Shared.
 
 This experiment uses synthetic positions without measurement noise. Run `python3 -B scripts/weigh_triangle.py` or give it an orbit CSV downloaded from the lab. The [derivation](docs/weighing.md) explains the ambiguous shapes and gives a sharp bound for exact geometry and bounded acceleration errors.
 
-## A speed limit you can test
+## How fast must the plane turn?
+
+Choose **Down the axis** in the 3D view. The gold line is the intersection of the triangle's plane with a fixed plane perpendicular to angular momentum. [One-page argument](moving-plane.pdf).
 
 Let $D$ be the longest side right now and $J$ the magnitude of angular momentum about the center of mass. In a nonplanar orbit with positive masses, the gold line turns at least
 
@@ -93,28 +107,13 @@ In the default orbit, the line sweeps **582.6°** in nine time units. Integratin
 
 **Research status.** Relative coordinates and the direction of precession are established results. See [Drory](https://arxiv.org/abs/2410.14737) and [Hsiang and Straume, equation 54](https://arxiv.org/pdf/math-ph/0608060#page=17). This note develops a direct proof, the sharp diameter bounds and the crossing formula. Priority for these refinements remains unverified.
 
-## Reproduce and verify
-
-The Python scripts run on 3.11+ with the standard library. Install Node.js to include the JavaScript integrations in the tests. The [two-arrow solver](scripts/triangle.py) integrates the two sides with velocity Verlet. Tests compare it to an independent [Cartesian solver](scripts/forced_motion.py) and the [browser implementation](web/triangle.js). The fixed-step solvers stop before close encounters they detect as too fast to resolve. Numerical error can still accumulate.
-
-```sh
-python3 -B scripts/triangle.py --case tilt --steps 4320
-python3 -B scripts/triangle.py --case pass --csv > orbit.csv
-python3 -B -m unittest discover -s scripts -p 'test_pair*.py'
-just proof
-just paper
-```
-
-- `just demo` rebuilds the standalone HTML from [web/](web/). `just paper` also regenerates the figures and all three one-page PDFs with pdfLaTeX, Latin Modern and TikZ.
-- `just proof` runs Lean 4.37.1 on one thread without Mathlib. The [formal scope](formal/README.md) lists the algebraic statements and their assumptions. Calculus, physical interpretation and numerical integration are separate.
-- Browser tests use Playwright. Run `python3 -B scripts/check_demo.py` with optional `--browser webkit` or `--browser firefox`. Add `--orbit-preview docs/plane.webp` to regenerate the animation with FFmpeg.
-- After committing the generated files, `just publish` publishes only the HTML, the three PDFs and an empty `.nojekyll` to `origin/gh-pages`. GitHub Pages serves that branch from its root.
-
 ## If you can only measure distances
 
 The [spin experiment](https://hendler.github.io/threebody/#spin) studies observations, including prescribed wind, drag and thermal lift. Two motions can have the same distances even if the underlying equations are deterministic. Under specified force and sensor bounds, a radial push and four angle readings can recover the missing direction. See the [experiment guide](docs/spin-lab.md), [earlier paper](docs/archive/four-readings.pdf) and [fixed-clock proof](docs/camera.md). Run `just spin-paper` to regenerate that paper.
 
 For known point masses under gravity, exact labelled squared distances, first derivatives and second derivatives leave [at most two possible distance histories](docs/pair-motion.md). “One bit” means a single yes-or-no answer can settle which history applies. Other experiments cover [100-body reconstruction](docs/pulse-physics.md#reconstruction-from-squared-distances), [measurement time](docs/observation-time.md), [hidden spin](docs/masking.md) and [forecast accuracy under uncertain forces](docs/forecast.md).
+
+</details>
 
 ## Rust simulator and equation discovery
 

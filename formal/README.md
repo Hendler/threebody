@@ -4,9 +4,29 @@ Run `just proof` at the repository root using `just` and Lean 4.37.1 (pinned in 
 
 [Check.lean](Check.lean) prints the kernel axiom dependencies of each main theorem. Expected output contains only `propext`, `Classical.choice` and `Quot.sound`. The proofs are generic over algebraic structures, including linearly ordered fields with the indicated instances. They apply in particular to real coordinates.
 
+## Three bodies, two arrows
+
+[One page](../academic_paper.pdf) · [Initial shape response](../docs/shape-response.md) · [Matter waves under gravity](../docs/triangle-wave.md)
+
+[Shape.lean](Shape.lean) proves eleven algebraic statements for the shape experiment.
+
+| Theorems | Scope |
+| --- | --- |
+| `disk`, `pairPhase` | The Gram determinant gives the disk constraint. The linear combination of squared distances gives the stated phase. |
+| `kick`, `response`, `rightKick` | Derivatives of size and the two unnormalized shape components for the averaged push. Given the quotient rule, dilation cancels. The rightward push increases horizontal shape velocity at every interior point. |
+| `identify`, `determinant` | Recover the two coefficients by solving for the two mean rates. The matrix has positive determinant under the stated second-moment inequalities. |
+| `crossBlock`, `leastCost`, `speedLimit` | The trace inequality, the minimum cost and its equality conditions. Given the integrated rate for the right half of the disk, the speed limit is sharp. |
+| `springs` | The covariance identity and determinant for the spring flow, before division by the scale. |
+
+The proof of the bound for arbitrary measurable regions uses spatial averaging and the continuity equation in [the written argument](../docs/shape-response.md#proof-for-the-entire-distribution). The calculus, uniformity of the shape disk, integral over a half-disk, treatment of collisions and quantum correspondence for the oscillator are external to Lean.
+
+[Wave.lean](Wave.lean) proves seven statements. `kineticSplit` checks the center and relative energy decomposition, `sideIdentities` covers the geometry, and `interference` expands the squared amplitude. `eventError` controls a probability difference from component norms. `roundBound`, `oneCycle` and `firstPeak` propagate the stated bounds to the rounded sine and the separation at its first peak.
+
+[WaveCheck.lean](WaveCheck.lean) separately executes exact arithmetic on [the coefficient file](../examples/triangle-wave.json). It builds integer residual numerators using the cosine law, integrates the half-domain using a binomial tail, and applies rational bounds on the remaining integrals. Its executable `#guard` checks verify the overlap interval and residual budget for these particular states. The [independent Python implementation](../scripts/triangle_wave.py) uses a different half-domain formula and cosine identity. The operator domain, integration formulas, series tail and unitarity argument are in [the written proof](../docs/triangle-wave.md). The executable checks and the analytic arguments are distinct from the kernel-checked algebraic theorems.
+
 ## Three bodies, one moving plane
 
-[Mathematical proof](../docs/turning-plane.md) · [Plane.lean](Plane.lean) · [One page](../academic_paper.pdf)
+[Mathematical proof](../docs/turning-plane.md) · [Plane.lean](Plane.lean) · [One page](../moving-plane.pdf)
 
 | Theorems in `PairMotion.Plane` | What the kernel checks |
 |---|---|

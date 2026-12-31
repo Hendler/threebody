@@ -186,9 +186,14 @@ function orbitScene(canvas, math, changed) {
       }
     }
     if (options.triangle) {
-      path(q,"#e1faf7",1.55,.9,"#a9e7ed24");
-      for (let k=0;k<3;k++) {
-        const start=q[k], end=q[(k+1)%3];
+      // Draw the independent arrows C → A and C → B. Their difference closes AB.
+      path(q,null,1,1,"#a9e7ed24");
+      ctx.setLineDash([5,4]);
+      path([q[0],q[1]],"#dbf6fd",1.4,.8);
+      ctx.setLineDash([]);
+      for (let k=0;k<2;k++) {
+        const start=q[2], end=q[k];
+        path([start,end],"#e1faf7",1.8,.94);
         const tip=add(mul(start,.45),mul(end,.55));
         const [x,y]=project(tip), [u,v]=project(start);
         if (Math.hypot(x-u,y-v)<25) continue;

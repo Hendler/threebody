@@ -9,7 +9,17 @@ function saveTable(name,rows) {
 function startLab(config) {
   "use strict";
   const el=id=>document.getElementById(id);
-  let spinReady=false, orbitReady=false;
+  let spinReady=false, orbitReady=false, checksReady=false;
+  const applications=el("applications");
+  function openChecks() {
+    if (checksReady || !applications.open) return;
+    laserLab(config.grasse);
+    planetLab(config.stations);
+    moonLab(config.january);
+    jupiterLab(config.jupiter);
+    checksReady=true;
+  }
+  applications.addEventListener("toggle",openChecks);
   function route() {
     const destination=el(location.hash.slice(1));
     const spin=destination && el("spin").contains(destination);
@@ -22,11 +32,10 @@ function startLab(config) {
     if (spin && !spinReady) {boot(config);spinReady=true;}
     if (!spin && !orbitReady) {
       try {
-        motionLab(config.orbits);
-        laserLab(config.grasse);
-        planetLab(config.stations);
-        moonLab(config.january);
-        jupiterLab(config.jupiter);
+        const wave=waveLab(config.wave);
+        const tryPush=motionLab(config.orbits,wave);
+        wave.connect(tryPush);
+        responseLab(tryPush);
         orbitReady=true;
       }
       catch(error) {
@@ -36,6 +45,10 @@ function startLab(config) {
       }
     }
     if (destination) {
+      if (applications.contains(destination)) {
+        applications.open=true;
+        openChecks();
+      }
       if (destination.matches("details")) destination.open=true;
       if (destination===el("top") || destination===el("spin")) window.scrollTo(0,0);
       else destination.scrollIntoView({block:"start"});
@@ -45,7 +58,7 @@ function startLab(config) {
   route();
 }
 
-function motionLab(cases) {
+function motionLab(cases,wave) {
   "use strict";
   const el=id=>document.getElementById(id);
   const set=(id,text)=>{if (el(id).textContent!==text) el(id).textContent=text;};
@@ -100,6 +113,7 @@ function motionLab(cases) {
     if (!run) return;
     index=Math.max(0,Math.min(run.frames.length-1,Math.round(t/run.end*(run.frames.length-1))));
     const {angle,plane}=current();
+    wave.mark(plane);
     const snap=buttons.find(b=>b.getAttribute("aria-pressed")==="true");
     if (snap && ["face","edge"].includes(snap.dataset.view)) {
       scene.view(snap.dataset.view,current(),run.J);
@@ -190,8 +204,8 @@ function motionLab(cases) {
     }
     set("weighStory",story);
   }
-  function load(input,autoplay,custom=false) {
-    run=math.solve(input);
+  function load(input,autoplay,custom=false,solution=math.solve(input)) {
+    run=solution;
     const last=run.frames.at(-1);
     set("example3d",last.angle===null ?
       "This run has no reliable sweep total. Try the tumbling triangle to see the bound in action." :
@@ -201,7 +215,14 @@ function motionLab(cases) {
     el("orbitWarning").hidden=!run.warning;
     set("formNote",run.warning || "The CSV includes position and velocity in the original frame for each body.");
     set("orbitName",custom ? "Custom" : "Orbit");
+    el("pushReturn").hidden=custom || choice.value!=="push";
+    set("pushOrigin",input.fromDisk ?
+      "Classical orbit of the selected shape with a unit rightward push. The wave is unchanged." :
+      "One equilateral triangle starts with your push and evolves under gravity.");
+    set("pushBack",input.fromDisk ? "Return to the shape map ↓" : "Go back to the cloud ↓");
+    el("pushBack").href=input.fromDisk ? "#quantum" : "#response";
     runName=custom ? "Custom orbit" : cases[choice.value].name;
+    wave.path(run.frames,runName);
     weigh();
     writeInputs(input);
     updateOptions();
@@ -292,4 +313,25 @@ function motionLab(cases) {
   new ResizeObserver(()=>{scene.resize();queue(false);}).observe(canvas);
   window.addEventListener("pagehide",()=>{cancelAnimationFrame(dirty);dirty=0;});
   preset(!reduced.matches);
+  return (u,v,vertices)=>{
+    // Check a near-collision selection before replacing the current run.
+    const input=pushOrbit(u,v,vertices);
+    let next;
+    try { next=math.solve(input); }
+    catch (err) {
+      if (vertices && err instanceof RangeError) return false;
+      throw err;
+    }
+    if (!cases.push) choice.add(new Option(input.name,"push"));
+    cases.push=input;
+    choice.value="push";
+    choice.selectedOptions[0].textContent=input.name;
+    for (const layer of layers) layer.checked=layer.id!=="past";
+    follows[0].checked=true;
+    load(input,!reduced.matches,false,next);
+    if (reduced.matches) clock.scrub(run.end);
+    view("face");
+    el("simulation").scrollIntoView({block:"center"});
+    return true;
+  };
 }

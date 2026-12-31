@@ -1,4 +1,4 @@
-"""Regenerate the moving-plane plot, lunar table and first-day bounds."""
+"""Regenerate the figures and check the numerical examples in all four notes."""
 
 import json
 import math
@@ -8,7 +8,9 @@ import jupiter_check
 import laser_check
 import omission
 import planet_check
+import shape_response as shape
 import triangle as tr
+import triangle_wave as wave
 
 
 def track(case, steps):
@@ -87,7 +89,28 @@ def jovian_table():
     print(rf"\def\scalederror{{{200*ratio/(1+ratio**2):.4f}}}")
 
 
+def shape_figure():
+    check = wave.certify(wave.load())
+    print(rf"\def\beatamp{{{float(wave.AMP):.4f}}}")
+    print(rf"\def\beatfreq{{{float(wave.OMEGA):.3f}}}")
+    print(rf"\def\beatend{{{float(wave.HORIZON):.1f}}}")
+    peak, error = wave.predict(math.pi/(2*float(wave.OMEGA)), 1, check)
+    if not peak-error > .635:
+        raise ValueError("check the first peak before publishing")
+    for spread, key in [(.5, "narrow"), (1, "matched")]:
+        def probability(t):
+            return 100*shape.nearer_a(shape.spring(t, (1., 0.), spread))
+
+        print(rf"\def\{key}chance{{{probability(.5):.2f}}}")
+        print(rf"\def\{key}curve{{%")
+        for i in range(161):
+            t = math.pi*i/160
+            print(f"({t:.5f},{probability(t):.5f})")
+        print("}")
+
+
 def main():
+    shape_figure()
     case = tr.presets()["tilt"]
     steps = math.ceil(case["duration"]*60)*8
     rows, last = track(case, steps)

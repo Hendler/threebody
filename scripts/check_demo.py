@@ -3,11 +3,13 @@
 import argparse
 import csv
 from itertools import combinations
+import math
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
 from build_demo import FILE, render
+from triangle_wave import OMEGA
 
 
 def load(page):
@@ -16,6 +18,149 @@ def load(page):
         page.set_content(FILE.read_text(encoding="utf-8"))
     else:
         page.goto(FILE.as_uri())
+
+
+def push(page):
+    at = page.locator
+    at(".tryLinks a[href='#response']").click()
+    assert page.url.endswith("#response")
+
+    def counts():
+        return [at("#"+key+"Chance").text_content() for key in ("classical", "quantum")]
+
+    def frames():
+        return [at("#"+key+"Disk").evaluate("e=>e.toDataURL()") for key in ("classical", "quantum")]
+
+    assert counts() == ["94.63%", "89.87%"]
+    assert "+127.3" in at("#pushReport").text_content()
+    assert len(set(frames())) == 2
+    at("#matchSpread").check()
+    assert len(set(frames())) == 1 and counts() == ["89.87%"]*2
+    assert at("#quantumCurve").get_attribute("d") == at("#classicCurve").get_attribute("d")
+    at("#matchSpread").uncheck()
+    at("#pushMagnitude").press("Home")
+    assert counts() == ["50.00%"]*2
+    at("#pushMagnitude").press("End")
+    at("#pushAngle").press("Home")
+    assert counts() == ["5.37%", "10.13%"]
+    dial = at("#aimPad")
+    box = dial.bounding_box()
+    dial.click(position={"x": box["width"]*.5, "y": box["height"]*.25})
+    assert abs(float(at("#pushAngle").input_value())-90) <= 2
+    assert .5 < float(at("#pushMagnitude").input_value()) < .65
+    at("#pushZero").click()
+    assert counts() == ["50.00%"]*2
+    at("#pushPlay").click()
+    page.wait_for_function("Number(document.querySelector('#pushSeek').value) > .04")
+    at("#pushPlay").click()
+    at("#restorePush").click()
+    assert counts() == ["94.63%", "89.87%"]
+    at("#pushOrbit").click()
+    assert at("#scenario").input_value() == "push"
+    assert at("#pushReturn").is_visible() and at("#orbitWarning").is_hidden()
+    at("#seek3d").press("Home")
+    assert [at("#len"+k).text_content() for k in ("AB", "BC", "CA")] == ["4.000"]*3
+    at("#seek3d").press("End")
+    assert at("#lenBC").text_content() == "6.713"
+    assert at("#lenCA").text_content() == "2.000"
+    at("#restore3d").click()
+    assert at("#pushReturn").is_hidden()
+
+
+def wave(page):
+    at = page.locator
+    assert at("#title3d").text_content() == "Three bodies, two arrows."
+    assert at("#turning a").get_attribute("href") == "moving-plane.pdf"
+    assert at("#applications").get_attribute("open") is None
+    at(".tryLinks a[href='#quantum']").click()
+    assert page.url.endswith("#quantum")
+    panel = at("#waveMap")
+    panel.scroll_into_view_if_needed()
+    page.wait_for_function("""() => document.querySelector('#waveMap').getContext('2d')
+        .getImageData(210,210,1,1).data[3] === 255""")
+
+    def pixels():
+        return panel.evaluate("e=>e.toDataURL()")
+
+    def readings():
+        return [at("#wave"+i).text_content() for i in "AB"]
+
+    start = pixels()
+    assert readings() == ["50.00%", "50.00%"]
+    for name in ("Minus", "Mix", "Plus"):
+        at("#wave"+name).check()
+        assert pixels() == start
+    at("#wavePeak").click()
+    assert readings() == ["63.64%", "36.36%"]
+    assert "0.13 percentage points" in at("#waveBound").text_content()
+    assert "2.538" in at("#waveTime").text_content()
+    first = pixels()
+    assert first != start
+    at("#waveMinus").check()
+    assert readings() == ["36.36%", "63.64%"]
+    assert pixels() not in (start, first)
+    at("#waveOpposite").click()
+    assert readings() == ["63.64%", "36.36%"] and pixels() == first
+    at("#waveMix").check()
+    assert pixels() == start
+    at("#waveSeek").press("End")
+    assert readings() == ["50.00%", "50.00%"] and pixels() == start
+    at("#wavePlus").check()
+    assert "0.48 percentage points" in at("#waveBound").text_content()
+    at("#waveZero").click()
+    at("#wavePlay").click()
+    page.wait_for_function("Number(document.querySelector('#waveSeek').value) > .04")
+    at("#wavePlay").click()
+    assert at("#wavePlay").get_attribute("title") == "Play wave"
+    assert pixels() != start
+    at("#waveZero").click()
+
+    pick = at("#waveCursor")
+    pick.scroll_into_view_if_needed()
+    box = pick.bounding_box()
+    pick.click(position={"x": box["width"]*.72, "y": box["height"]*.8})
+    assert at("#shapeReport").text_content() == "C nearer A."
+    # The top of the map has A=B. The last valid 3D run must survive.
+    pick.press("Home")
+    for _ in range(17):
+        pick.press("ArrowUp")
+    at("#launchShape").click()
+    assert at("#shapeWarning").is_visible()
+    assert at("#scenario").input_value() == "tilt" and at("#orbitWarning").is_hidden()
+    for key, report in (("Home", "Same distance."), ("ArrowLeft", "C nearer B.")):
+        pick.press(key)
+        assert at("#shapeReport").text_content() == report
+    assert "1.99" in at("#shapeGain").text_content() and at("#shapeWarning").is_hidden()
+    at("#launchShape").click()
+    assert at("#scenario").input_value() == "push"
+    assert at("#waveTrace").is_checked() and at("#pushBack").get_attribute("href") == "#quantum"
+    at("#seek3d").press("Home")
+    assert abs(float(at("#orbitMarker").get_attribute("cx"))-188) < .01
+    assert abs(float(at("#orbitMarker").get_attribute("cy"))-200) < .01
+    assert float(at("#lenCA").text_content()) > float(at("#lenBC").text_content())
+    at("#restore3d").click()
+    at("#waveTrace").uncheck()
+    at("#waveTrace").check()
+    trace = at("#orbitOutline").get_attribute("d")
+    assert len(trace) > 400 and at("#orbitMarker").is_visible()
+    at("#scenario").select_option("ring")
+    assert trace != at("#orbitOutline").get_attribute("d")
+    assert abs(float(at("#orbitMarker").get_attribute("cx"))-200) < .01
+    assert "Equilateral" in at("#traceNote").text_content()
+    assert pixels() == start
+    at("#restore3d").click()
+    at("#waveTrace").uncheck()
+    assert at("#orbitMarker").is_hidden() and not at("#orbitOutline").get_attribute("d")
+    with page.expect_download() as save:
+        at("#waveCsv").click()
+    with save.value.path().open(newline="", encoding="utf8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 511 and float(rows[-1]["t"]) == 10.2
+    assert round(float(rows[127]["P_AC_shorter_plus_i"]), 4) == .6364
+    for row in rows:
+        assert abs(float(row["P_AC_shorter_plus_i"])+float(row["P_AC_shorter_minus_i"])-1) < 1e-14
+        assert float(row["P_mixture"]) == .5 and float(row["error_radius"]) < .005
+    assert at("#applications").get_attribute("open") is None
 
 
 def orbit(page):
@@ -76,6 +221,8 @@ def orbit(page):
     assert "line up" in at("#lineStory").text_content()
     assert "0.93" in at("#turnSpeed").text_content()
     at("#restore3d").click()
+    push(page)
+    wave(page)
     at(".tryLinks a[href='#laser']").click()
     assert page.url.endswith("#laser")
     assert "952 of 963" in at("#laserVerdict").text_content()
@@ -298,6 +445,10 @@ def orbit(page):
         page.set_viewport_size({"width":w,"height":900})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), w
         assert scene.bounding_box()["height"] >= 300
+        assert at("#waveMap").bounding_box()["height"] >= 170
+        assert at("#wavePlay").bounding_box()["width"] >= 30
+        assert at("#quantumDisk").bounding_box()["width"] >= 108
+        assert at("#aimPad").bounding_box()["width"] >= 75
     page.set_viewport_size({"width":1360,"height":900})
     at("#otherLab").click()
     at("#spin").wait_for(state="visible")
@@ -311,6 +462,10 @@ def check(page):
     load(page)
     orbit(page)
     at = page.locator
+    ids = page.locator("[id]").evaluate_all("nodes=>nodes.map(n=>n.id)")
+    assert len(ids) == len(set(ids)), "The experiments must have distinct element IDs."
+    assert at("#readings #pushNote").text_content().strip()
+    assert "equilateral" in at("#springKey").text_content()
     assert at("#error").is_hidden() and at("#play").get_attribute("title") == "Play simulation"
     assert at("#verdict").text_content() == "Signs resolved"
     assert at("#samples tr").count() == 4
@@ -432,31 +587,41 @@ def check(page):
     assert not errors and not network, (errors, network)
 
 
-def record(page, target, *, motion=False):
+def record(page, target, *, view="spin"):
     # Stream directly to ffmpeg. Never write individual frames to disk.
     page.set_viewport_size({"width": 1250, "height": 880})
     page.goto("about:blank")
     load(page)
-    if motion:
+    if view == "orbit":
         stage = page.locator("#simulation .stage")
         control = page.locator("#seek3d")
+        times = [.55+i*.06 for i in range(81)]
+    elif view == "wave":
+        stage = page.locator("#quantum .waveLab")
+        control = page.locator("#waveSeek")
+        stage.scroll_into_view_if_needed()
+        page.wait_for_function("""() => document.querySelector('#waveMap').getContext('2d')
+            .getImageData(192,192,1,1).data[3] === 255""")
+        times = [i*math.tau/(81*float(OMEGA)) for i in range(81)]
     else:
         page.locator("#otherLab").click()
         stage = page.locator("#experiment .stage")
         control = page.locator("#seek")
+        times = [(i-40)/32 for i in range(81)]
     stage.scroll_into_view_if_needed()
     bounds = stage.bounding_box()
     with TemporaryDirectory(dir=target.parent) as temp:
-        result = Path(temp) / "spin.webp"
+        result = Path(temp) / (view+".webp")
         cmd = ["ffmpeg", "-loglevel", "error", "-threads", "1", "-filter_threads", "1",
                "-f", "image2pipe", "-framerate", "12", "-i", "pipe:0", "-vf", "scale=760:-2",
-               "-threads", "1", "-c:v", "libwebp_anim", "-quality", "60" if motion else "78", "-loop", "0", str(result)]
+               "-threads", "1", "-c:v", "libwebp_anim", "-quality", "60" if view == "orbit" else "78",
+               "-loop", "0", str(result)]
         with subprocess.Popen(cmd, stdin=subprocess.PIPE) as process:
-            for i in range(81):
+            for time in times:
                 control.evaluate("""(input,t)=>{
                     input.value=t;
                     input.dispatchEvent(new Event('input'));
-                }""", .55+i*.06 if motion else (i-40)/32)
+                }""", time)
                 process.stdin.write(page.screenshot(clip=bounds, type="png"))
         if process.returncode:
             raise RuntimeError("ffmpeg failed")
@@ -473,8 +638,9 @@ def main():
     parser.add_argument("--browser", choices=["chromium", "webkit", "firefox"], default="chromium")
     parser.add_argument("--preview", type=Path, help="Write the README animation to a .webp file")
     parser.add_argument("--orbit-preview", type=Path, help="Record the moving 3D triangle")
+    parser.add_argument("--wave-preview", type=Path, help="Record the evolving probability density")
     args = parser.parse_args()
-    if any(p and p.suffix.lower() != ".webp" for p in [args.preview, args.orbit_preview]):
+    if any(p and p.suffix.lower() != ".webp" for p in [args.preview, args.orbit_preview, args.wave_preview]):
         parser.error("choose a .webp file")
     if render().encode("utf-8") != FILE.read_bytes():
         parser.error("run just demo to rebuild the page")
@@ -487,7 +653,9 @@ def main():
         if args.preview:
             record(page, args.preview)
         if args.orbit_preview:
-            record(page, args.orbit_preview, motion=True)
+            record(page, args.orbit_preview, view="orbit")
+        if args.wave_preview:
+            record(page, args.wave_preview, view="wave")
         browser.close()
 
 

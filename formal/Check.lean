@@ -12,7 +12,27 @@ import Mass
 import Range
 import Omission
 import Shared
+import Wave
+import Shape
 
+#print axioms PairMotion.Shape.disk
+#print axioms PairMotion.Shape.pairPhase
+#print axioms PairMotion.Shape.kick
+#print axioms PairMotion.Shape.response
+#print axioms PairMotion.Shape.rightKick
+#print axioms PairMotion.Shape.identify
+#print axioms PairMotion.Shape.springs
+#print axioms PairMotion.Shape.determinant
+#print axioms PairMotion.Shape.crossBlock
+#print axioms PairMotion.Shape.leastCost
+#print axioms PairMotion.Shape.speedLimit
+#print axioms PairMotion.Wave.kineticSplit
+#print axioms PairMotion.Wave.sideIdentities
+#print axioms PairMotion.Wave.interference
+#print axioms PairMotion.Wave.eventError
+#print axioms PairMotion.Wave.roundBound
+#print axioms PairMotion.Wave.oneCycle
+#print axioms PairMotion.Wave.firstPeak
 #print axioms PairMotion.Range.worstCount
 #print axioms PairMotion.Range.rangeSwap
 #print axioms PairMotion.Omission.pairContribution
