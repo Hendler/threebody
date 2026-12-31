@@ -400,6 +400,28 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
   .simpleRule{font-size:15px}
   .sideLegend{font-size:11.5px}
 }
+#moon{scroll-margin-top:12px;align-items:center}
+.errors{display:flex;gap:clamp(20px,3.1vw,50px);margin:12px 0 14px;font-size:14px}
+.errors span:first-child{color:var(--rust)}
+.errors span+span{color:var(--teal)}
+.errors b{display:block;font:600 clamp(22px,2.1vw,29px)/1.35 ui-monospace,monospace;letter-spacing:-1px}
+#moon .fine{font-size:14px}
+.lunar{min-height:clamp(345px,31vw,450px)}
+#moonSky{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#moonSky:active{cursor:grabbing}
+#moonSky:focus-visible{outline-offset:-4px}
+.moonLegend{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:19px;font-size:13px;font-weight:550;pointer-events:none;padding:15px 0 13px;background:linear-gradient(transparent,#0d202be8 33%)}
+.moonLegend span:first-child{color:var(--foam)}
+.moonLegend span:nth-child(2){color:var(--sun)}
+#lunarSeek{--fill:#77e4cb;--rest:#49606a}
+#lunarSeek::-webkit-slider-thumb{box-shadow:none;width:14px;height:14px}
+#lunarSeek::-moz-range-thumb{width:12px;height:12px}
+@media(max-width:900px){.lunar{min-height:clamp(325px,77vw,425px)}}
+@media(max-width:450px){
+  .moonLegend{font-size:11px;gap:12px}
+  .errors b{font-size:20px}
+  #lunarPlay{min-width:85px}
+}
   </style>
 </head>
 <body>
@@ -546,6 +568,38 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
           <p>Speed means radians per time unit. The rule uses the magnitude of angular momentum about the center of mass. It applies between collisions, with no outside forces.</p>
           <p id="example3d"></p>
           <a href="academic_paper.pdf" class="textlink">See the one-page argument ↗</a>
+        </div>
+      </section>
+      <section class="limit how" id="moon">
+        <div>
+          <p class="kicker">A test against JPL · January 2025</p>
+          <h2>Where will the Moon be?</h2>
+          <p>Start with the positions and velocities on January 1. Predict the next 30 days with Earth and Moon alone, then include the Sun. Neither run gets a correction.</p>
+          <p>Here the camera follows Earth. Earth still moves. The Sun pulls Earth and the Moon by slightly different amounts, and that difference changes the forecast.</p>
+          <h3 id="moonDate">Position error on January 31</h3>
+          <div class="errors">
+            <span>Earth + Moon <b id="twoError"></b></span>
+            <span>With the Sun <b id="threeError"></b></span>
+          </div>
+          <p class="fine">The error is the 3D distance from JPL’s predicted Moon position relative to Earth. JPL Horizons is a reference model. This month alone cannot establish general accuracy.</p>
+          <a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/moon.md">Check the inputs and results ↗</a>
+        </div>
+        <div class="stage controlled">
+          <div class="space lunar">
+            <canvas id="moonSky" tabindex="0" role="img" aria-label="Predicted lunar orbits with and without solar gravity. Drag to rotate or use the arrow keys."></canvas>
+            <div class="viewBar">
+              <div class="views" role="group" aria-label="Moon camera">
+                <button id="earthView" aria-pressed="true">Earth view</button>
+                <button id="moonView" aria-pressed="false">Moon close-up</button>
+              </div>
+            </div>
+            <div class="moonLegend"><span>● With Sun</span><span>○ Without Sun</span><span>· JPL daily</span></div>
+          </div>
+          <div class="transport">
+            <button id="lunarPlay" class="pairPlay">Play month</button>
+            <div class="timeline"><input type="range" min="0" max="30" step="1" value="30" id="lunarSeek" aria-label="Days since January 1, 2025"></div>
+            <output id="lunarDay" class="mono time" for="lunarSeek" aria-live="off">Jan 31</output>
+          </div>
         </div>
       </section>
       <div class="nextLab">
@@ -1056,8 +1110,39 @@ function triangleModel() {
 
   function acceleration(m,r) {
     const f=close(r).map(x=>mul(x,1/(dot(x,x)*norm(x))));
-    const common=sum(f);
-    return r.map((_,i)=>sub(mul(common,m[i]),mul(f[i],total(m))));
+    // Cancel the shared term before evaluating very unequal masses.
+    return r.map((_,i)=>{
+      const j=(i+1)%3,k=(i+2)%3;
+      return sub(mul(add(f[j],f[k]),m[i]),mul(f[i],m[j]+m[k]));
+    });
+  }
+
+  function step(m,r,u,h,accel) {
+    const mid=drift(u,accel || acceleration(m,r),h/2);
+    const next=drift(r,mid,h), force=acceleration(m,next);
+    return [next,drift(mid,force,h/2),force];
+  }
+
+  // Only the initial state enters the prediction. Distances are km,
+  // velocities km/s and m contains each body's gravitational parameter.
+  function january({m,x,v}) {
+    const dt=900, weight=1/(2-Math.cbrt(2));
+    const pieces=[weight,1-2*weight,weight].map(k=>k*dt);
+    let r=two(x), u=two(v), accel, moon=r[0], speed=u[0];
+    const frames=[];
+    const halfKick=h=>mul(moon,-.5*h*(m[1]+m[2])/norm(moon)**3);
+    for (let i=0;i<=30*96;i++) {
+      frames.push({three:r[0],two:moon,sun:add(r[0],r[1])});
+      if (i===30*96) break;
+      // Same fourth-order composition of Verlet for both models.
+      for (const h of pieces) {
+        [r,u,accel]=step(m,r,u,h,accel);
+        speed=add(speed,halfKick(h));
+        moon=add(moon,mul(speed,h));
+        speed=add(speed,halfKick(h));
+      }
+    }
+    return frames;
   }
 
   function momentum(m,x,v) {
@@ -1129,10 +1214,7 @@ function triangleModel() {
       }
       if (i===count*substeps) break;
       // Velocity Verlet, two half kicks around one drift.
-      const mid=drift(u,accel || acceleration(m,r),dt/2);
-      r=drift(r,mid,dt);
-      accel=acceleration(m,r);
-      u=drift(mid,accel,dt/2);
+      [r,u,accel]=step(m,r,u,dt,accel);
     }
     return {frames,m,J,origin,velocity,scale,dt,warning,end:frames.at(-1).t};
   }
@@ -1141,7 +1223,7 @@ function triangleModel() {
     const origin=add(result.origin,mul(result.velocity,frame.t));
     return {x:frame.q.map(q=>add(q,origin)),v:frame.v.map(v=>add(v,result.velocity))};
   }
-  return {add,sub,mul,dot,cross,norm,unit,solve,absolute,acceleration,restore,geometry,momentum};
+  return {add,sub,mul,dot,cross,norm,unit,solve,absolute,acceleration,restore,geometry,momentum,january};
 }
 
 if (typeof module!=="undefined") module.exports=triangleModel;
@@ -1912,26 +1994,30 @@ function orbitScene(canvas, math, changed) {
     e.preventDefault();
   });
 
+  function projection(target,span) {
+    const focal=.385*Math.min(width,height)*zoom/span;
+    const distance=span*5.4;
+    const center=[width/2,height*.51];
+    ctx.drawImage(sky,0,0,width,height);
+    ctx.lineCap="round";
+    ctx.lineJoin="round";
+    return p=>{
+      const delta=sub(p,target), z=dot(delta,eye);
+      const k=focal/(1-z/distance);
+      return [center[0]+k*dot(delta,right),center[1]-k*dot(delta,up),z,k];
+    };
+  }
+
   function draw(run,index,options) {
     if (!sky || !width) return;
     const {frames,J,scale,m}=run, frame=frames[index], {q,plane}=frame;
     const target=q[options.follow] || zero;
     const span=scale*(options.follow<0 ? 1 : 1.85);
-    const focal=.385*Math.min(width,height)*zoom/span;
-    const distance=span*5.4;
-    const center=[width/2,height*.51];
+    const project=projection(target,span), focal=project(target)[3];
     // Translate every trail sample by the reference body's position at
     // that sample. In A's frame, A should leave a single stationary dot.
     const pastPoint=(sample,k)=>options.follow<0 ? sample.q[k] :
       add(target,sub(sample.q[k],sample.q[options.follow]));
-    const project=p=>{
-      const delta=sub(p,target), z=dot(delta,eye);
-      const k=focal/(1-z/distance);
-      return [center[0]+k*dot(delta,right),center[1]-k*dot(delta,up),z,k];
-    };
-    ctx.drawImage(sky,0,0,width,height);
-    ctx.lineCap="round";
-    ctx.lineJoin="round";
     function path(points,stroke,weight=1,alpha=1,fill=null) {
       ctx.beginPath();
       points.forEach((p,i)=>{ const [x,y]=project(p); if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y); });
@@ -2049,7 +2135,106 @@ function orbitScene(canvas, math, changed) {
       ctx.fillStyle="#d0e5e9";ctx.fillText("xyz"[i],cx+x*(size+9),cy+y*(size+9)+3);
     });
   }
-  return {resize,draw,view,magnify};
+  return {resize,draw,view,magnify,projection};
+}
+
+/* An independent check. Both predictions run to completion before we
+ * read a single one of the 30 later Horizons positions. */
+function moonLab(config) {
+  "use strict";
+  const {initial,check}=config;
+  const math=triangleModel(), {add,sub,mul,norm,cross}=math;
+  const frames=math.january(initial), references=[frames[0].three,...check];
+  const axis=cross(frames[0].three,sub(initial.v[2],initial.v[1]));
+  const el=id=>document.getElementById(id);
+  const canvas=el("moonSky"),ctx=canvas.getContext("2d");
+  const scene=orbitScene(canvas,math,()=>{if (!pending) pending=requestAnimationFrame(render);});
+  const colors={three:"#76edd0",two:"#ffab74"};
+  let close=false,index=frames.length-1,pending=0,day=-1;
+  function km(x) {
+    const digits=x===0 || x>=100 ? 0 : x<.1 ? 3 : 2;
+    return x.toLocaleString("en-US",{minimumFractionDigits:digits,maximumFractionDigits:digits})+" km";
+  }
+
+  function render() {
+    pending=0;
+    if (!canvas.clientWidth) return;
+    const current=frames[index];
+    const target=close ? mul(add(current.three,current.two),.5) : [0,0,0];
+    const span=close ? 42000 : 475000;
+    const project=scene.projection(target,span);
+    function circle(p,radius,color,ring=false) {
+      if (norm(sub(p,target))>2.6*span) return;
+      const [x,y]=project(p);
+      ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);
+      if (ring) {ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();}
+      else {ctx.fillStyle=color;ctx.fill();}
+    }
+    for (const model of ["two","three"]) {
+      let started=false;
+      ctx.beginPath();
+      for (let i=close ? Math.max(index-288,0) : 0;i<=index;i+=4) {
+        const p=frames[i][model];
+        if (norm(sub(p,target))>2.6*span) {started=false;continue;}
+        const [x,y]=project(p);
+        if (!started) ctx.moveTo(x,y);
+        else ctx.lineTo(x,y);
+        started=true;
+      }
+      ctx.lineWidth=model==="two" ? 1.65 : 2;
+      ctx.strokeStyle=colors[model]+"c7";
+      ctx.setLineDash(model==="two" ? [4,4] : []);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    const markers=close ? references.slice(Math.max(0,day-3),day+1) : references;
+    for (const p of markers) circle(p,2.05,"#f6f8ff");
+    if (!close) {
+      const [x,y]=project(target);
+      const blue=ctx.createRadialGradient(x-5,y-6,1,x,y,14);
+      blue.addColorStop(0,"#a0e1ff");blue.addColorStop(.6,"#398bd0");blue.addColorStop(1,"#123556");
+      circle(target,14,blue);
+      ctx.textAlign="center";ctx.fillStyle="#e4effa";ctx.font="13px system-ui, sans-serif";
+      ctx.fillText("Earth",x,y+31);
+    }
+    circle(current.two,6.2,colors.two,true);
+    circle(current.three,5.1,colors.three);
+    // A dot is a comparison only at the daily reference times.
+    if (index%96===0) circle(references[index/96],2.15,"white");
+  }
+  function paint(t) {
+    index=Math.round(t*96);
+    const date=Math.floor(index/96);
+    if (date!==day) {
+      day=date;
+      const frame=frames[day*96], ref=references[day];
+      el("twoError").textContent=km(norm(sub(frame.two,ref)));
+      el("threeError").textContent=km(norm(sub(frame.three,ref)));
+      el("moonDate").textContent=day ? "Position error on January "+(day+1) : "Starting positions · January 1";
+    }
+    el("lunarDay").textContent="Jan "+(day+1);
+    el("lunarSeek").value=String(day);
+    el("lunarSeek").setAttribute("aria-valuetext","January "+(day+1)+", 2025");
+    render();
+  }
+  function focus(onMoon) {
+    close=onMoon;
+    el("moonView").setAttribute("aria-pressed",String(close));
+    el("earthView").setAttribute("aria-pressed",String(!close));
+    scene.view("home",null,axis);
+    scene.view("above",null,axis);
+    render();
+  }
+  scene.resize();
+  focus(false);
+  const clock=playback({
+    stage:canvas,seek:el("lunarSeek"),play:el("lunarPlay"),output:el("lunarDay"),
+    reduced:window.matchMedia("(prefers-reduced-motion: reduce)"),speed:()=>2,paint,label:"month"
+  });
+  el("earthView").addEventListener("click",()=>focus(false));
+  el("moonView").addEventListener("click",()=>focus(true));
+  new ResizeObserver(()=>{scene.resize();render();}).observe(canvas);
+  clock.draw();
 }
 
 function startLab(config) {
@@ -2067,7 +2252,11 @@ function startLab(config) {
     document.querySelector(".skip").href=spin ? "#experiment" : "#simulation";
     if (spin && !spinReady) {boot(config);spinReady=true;}
     if (!spin && !orbitReady) {
-      try {motionLab(config.orbits);orbitReady=true;}
+      try {
+        motionLab(config.orbits);
+        moonLab(config.january);
+        orbitReady=true;
+      }
       catch(error) {
         el("orbitWarning").textContent="Could not open the 3D experiment. "+error.message;
         el("orbitWarning").hidden=false;
@@ -2282,7 +2471,7 @@ function motionLab(cases) {
   window.addEventListener("pagehide",()=>{cancelAnimationFrame(dirty);dirty=0;});
   preset(!reduced.matches);
 }
-startLab({"orbits":{"tilt":{"name":"Tumbling triangle","duration":9,"m":[1,1.25,0.75],"x":[[-1,-0.55,0],[0.96,-0.48,0],[0.18,1,0]],"v":[[0.28,-0.52,-0.65],[0.28,0.49,-0.18],[-0.58,0.03,0.65]]},"pass":{"name":"Straight through","duration":8,"m":[1,1,1],"x":[[-1,0,0],[1,0,0],[0.0,0.0,0.0]],"v":[[0,-0.93,0],[0,0.93,0],[0,0,1.0]]},"eight":{"name":"Figure eight","duration":6.326,"m":[1,1,1],"x":[[-0.97000436,0.24308753,0],[0.97000436,-0.24308753,0],[0.0,0.0,0.0]],"v":[[-0.466203685,-0.43236573,-0.0],[-0.466203685,-0.43236573,-0.0],[0.93240737,0.86473146,0]]},"ring":{"name":"Equilateral orbit","duration":8.27,"m":[1,1,1],"x":[[1,0,0],[-0.5,0.8660254037844386,0],[-0.5,-0.8660254037844386,0]],"v":[[-0.0,0.7598356856515925,0],[-0.6580370064762462,-0.37991784282579627,0],[0.6580370064762462,-0.37991784282579627,0]]}},"medium":{"bodies":[{"mass":0.3333333333333333,"pos":[-0.5,0,-0.28867513459481287],"vel":[0.28867513459481287,0,-0.5],"drag":0.1,"lift":0.02,"bias":[0.0,0.0,0.0]},{"mass":0.3333333333333333,"pos":[0.5,0,-0.28867513459481287],"vel":[0.28867513459481287,0,0.5],"drag":0.16,"lift":0.015,"bias":[0.0,0.0,0.0]},{"mass":0.3333333333333333,"pos":[0.0,0,0.5773502691896257],"vel":[-0.5773502691896257,0,0.0],"drag":0.08,"lift":0.03,"bias":[0.0,0.0,0.0]}],"wind":[0.32,0,0],"shear":0.15,"offset":1.2,"gradient":[0.1,0,-0.2]},"jerk":108.0,"finiteJerk":144.0,"window":0.05,"clock":{"examples":{"A":[511069,-511069,511069,-511065,511083,-511027,511159,6709046,-510790,-510655,-510501],"A\u2032":[510501,510655,510790,-6709046,-511159,511027,-511083,511065,-511069,511069,-511069],"B":[395923,-395923,395923,-395925,395918,-7627002,-11848944,-395876,396025,-395751,396181],"B\u2032":[-396181,395751,-396025,395876,11848944,7627002,-395918,395925,-395923,395923,-395923],"C":[-341630,341630,-341630,341630,8310555,-7,-8310584,-341704,341481,-341884,341241],"C\u2032":[-341241,341884,-341481,341704,8310584,7,-8310555,-341630,341630,-341630,341630],"D":[-530984,530984,7819673,-530997,530951,-140259,-531114,530740,-21559017,-36274899,-531818],"D\u2032":[531818,36274899,21559017,-530740,531114,140259,-530951,530997,-7819673,-530984,530984],"E":[-37899785,-21519005,532137,-532151,532105,-258423,-532269,531879,-40244667,-166040595,-420034593],"E\u2032":[420034593,166040595,40244667,-531879,532269,258423,-532105,532151,-532137,21519005,37899785]},"cap":532400,"six":[-3,-2,-1,1,2,3],"weights":[1,-9,15,-15,9,-1],"rate":110},"perfect":{"kick":1.0,"duration":0.02,"speed":1.44}});
+startLab({"orbits":{"tilt":{"name":"Tumbling triangle","duration":9,"m":[1,1.25,0.75],"x":[[-1,-0.55,0],[0.96,-0.48,0],[0.18,1,0]],"v":[[0.28,-0.52,-0.65],[0.28,0.49,-0.18],[-0.58,0.03,0.65]]},"pass":{"name":"Straight through","duration":8,"m":[1,1,1],"x":[[-1,0,0],[1,0,0],[0.0,0.0,0.0]],"v":[[0,-0.93,0],[0,0.93,0],[0,0,1.0]]},"eight":{"name":"Figure eight","duration":6.326,"m":[1,1,1],"x":[[-0.97000436,0.24308753,0],[0.97000436,-0.24308753,0],[0.0,0.0,0.0]],"v":[[-0.466203685,-0.43236573,-0.0],[-0.466203685,-0.43236573,-0.0],[0.93240737,0.86473146,0]]},"ring":{"name":"Equilateral orbit","duration":8.27,"m":[1,1,1],"x":[[1,0,0],[-0.5,0.8660254037844386,0],[-0.5,-0.8660254037844386,0]],"v":[[-0.0,0.7598356856515925,0],[-0.6580370064762462,-0.37991784282579627,0],[0.6580370064762462,-0.37991784282579627,0]]}},"january":{"initial":{"m":[132712440041.27942,398600.435507,4902.800118],"x":[[-857286.503946925,-684672.4735690065,-267572.3556624345],[-27587948.80287251,132040008.4949669,57267288.22700958],[-27435896.44230116,131732184.8635358,57100408.34113483]],"v":[[0.01239859639798033,-0.005743542163325803,-0.002712246511551397],[-29.77686364628585,-5.078932135616768,-2.202198388832036],[-28.84424012475249,-4.684532535370232,-1.989421189361141]]},"check":[[227766.70175613835,-265796.17218770087,-144167.92097678035],[290874.4848877974,-209296.41183939576,-113575.15019271523],[337530.9286455512,-141180.0206106007,-76651.82390154153],[364763.68661186844,-65124.52907091379,-35396.82181927562],[370723.8752370402,14593.020712703466,7863.36109303683],[354852.70767505467,93376.57372780144,50627.4196542874],[317950.77569227666,166623.4629302919,90389.53149443865],[262145.61861576885,230044.53663179278,124813.93841971457],[190756.8961583376,279969.05588419735,151901.26821850985],[108062.241878815,313608.8692615032,170132.67011077702],[18976.465029016137,329252.45659279823,178575.71770235896],[-71326.68356005102,326360.5657775998,176936.66732516885],[-157803.61672486365,305546.9913778007,165550.11303604394],[-235886.63695656508,268449.9411459863,145309.01035305858],[-301741.1967869401,217523.16646939516,117550.96132324636],[-352413.36856125295,155790.74214850366,83924.65775547922],[-385874.0346093774,86609.13055470586,46260.23810490221],[-400986.871739015,13467.29363939166,6460.302855320275],[-397435.06808665395,-60162.31851160526,-33581.431264825165],[-375638.40761195123,-130924.88880109787,-72035.46652685851],[-336682.8804386109,-195649.66256530583,-107173.03467680514],[-282273.8785510212,-251399.53833809495,-137393.4984692335],[-214713.62737235427,-295522.39016860723,-161252.7433855906],[-136894.09040257335,-325720.84540839493,-177501.6403857097],[-52287.68925894797,-340153.0267639905,-185141.3445321545],[35090.00364328921,-337569.1688756943,-183498.0286918804],[120776.77073319256,-317476.66531960666,-172312.89566195756],[200048.50941187143,-280309.1035697907,-151834.04242683202],[268206.3045518249,-227557.1993290931,-122887.16495320946],[320950.27879452705,-161810.11298049986,-86897.0343426615]]},"medium":{"bodies":[{"mass":0.3333333333333333,"pos":[-0.5,0,-0.28867513459481287],"vel":[0.28867513459481287,0,-0.5],"drag":0.1,"lift":0.02,"bias":[0.0,0.0,0.0]},{"mass":0.3333333333333333,"pos":[0.5,0,-0.28867513459481287],"vel":[0.28867513459481287,0,0.5],"drag":0.16,"lift":0.015,"bias":[0.0,0.0,0.0]},{"mass":0.3333333333333333,"pos":[0.0,0,0.5773502691896257],"vel":[-0.5773502691896257,0,0.0],"drag":0.08,"lift":0.03,"bias":[0.0,0.0,0.0]}],"wind":[0.32,0,0],"shear":0.15,"offset":1.2,"gradient":[0.1,0,-0.2]},"jerk":108.0,"finiteJerk":144.0,"window":0.05,"clock":{"examples":{"A":[511069,-511069,511069,-511065,511083,-511027,511159,6709046,-510790,-510655,-510501],"A\u2032":[510501,510655,510790,-6709046,-511159,511027,-511083,511065,-511069,511069,-511069],"B":[395923,-395923,395923,-395925,395918,-7627002,-11848944,-395876,396025,-395751,396181],"B\u2032":[-396181,395751,-396025,395876,11848944,7627002,-395918,395925,-395923,395923,-395923],"C":[-341630,341630,-341630,341630,8310555,-7,-8310584,-341704,341481,-341884,341241],"C\u2032":[-341241,341884,-341481,341704,8310584,7,-8310555,-341630,341630,-341630,341630],"D":[-530984,530984,7819673,-530997,530951,-140259,-531114,530740,-21559017,-36274899,-531818],"D\u2032":[531818,36274899,21559017,-530740,531114,140259,-530951,530997,-7819673,-530984,530984],"E":[-37899785,-21519005,532137,-532151,532105,-258423,-532269,531879,-40244667,-166040595,-420034593],"E\u2032":[420034593,166040595,40244667,-531879,532269,258423,-532105,532151,-532137,21519005,37899785]},"cap":532400,"six":[-3,-2,-1,1,2,3],"weights":[1,-9,15,-15,9,-1],"rate":110},"perfect":{"kick":1.0,"duration":0.02,"speed":1.44}});
 </script>
 </body>
 </html>
