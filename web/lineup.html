@@ -1,0 +1,80 @@
+      <section id="lineup" aria-labelledby="dropTitle">
+        <div class="waveHeading">
+          <div>
+            <p class="kicker">Gravity · Drop all three from rest</p>
+            <h2 id="dropTitle">Who lands in the middle?</h2>
+          </div>
+          <p>Start with <b>BC longest, AC next, AB shortest.</b> If B weighs at least as much as A, the first lineup has A in the middle. If B also weighs at least as much as C, all three sides keep their rank. Try swapping the heavy body.</p>
+        </div>
+        <div class="lab waveLab">
+          <div class="stage">
+            <div class="space">
+              <canvas id="dropSpace" tabindex="0" role="img" aria-label="Three masses falling from rest. Drag or use arrow keys to turn the view."></canvas>
+              <div id="dropBar"><span id="dropNow"></span><span>Drag to rotate</span></div>
+            </div>
+            <div class="transport">
+              <button id="dropPlay" class="play" aria-label="Play free fall" title="Play free fall">
+                <svg class="playIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4 20 12 7 20z"/></svg>
+                <svg class="pauseIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+              </button>
+              <button id="dropZero" class="clockLink">Start</button>
+              <input id="dropSeek" type="range" min="0" max="1" step=".005" value="0" aria-label="Free fall playback, slower near lineup">
+              <button id="dropEnd" class="clockLink">Lineup</button>
+              <output class="mono" id="dropTime" for="dropSeek" aria-live="off"></output>
+            </div>
+          </div>
+          <aside class="waveControls" aria-label="Compare first lineups">
+            <fieldset>
+              <legend>Choose the masses</legend>
+              <div class="segment">
+                <label><input type="radio" id="dropHeavyB" name="heavy" checked><span>B weighs 4</span></label>
+                <label><input type="radio" id="dropHeavyA" name="heavy"><span>A weighs 4</span></label>
+              </div>
+              <p class="fine">The other two weigh 1 each.</p>
+            </fieldset>
+            <div class="pushSliders">
+              <label for="dropOffset">Shift C toward A <output id="dropX" class="mono" for="dropOffset"></output></label>
+              <input type="range" id="dropOffset" min=".001" max=".5" step=".001" value=".02">
+            </div>
+            <div class="shapePicker">
+              <svg id="closeUp" viewBox="-70 -87 140 157" aria-label="Magnified view of A and B, with C always above" role="img">
+                <circle r="60" fill="#eef5f0" stroke="#bfd1cb"/>
+                <path d="M0 58V-62" stroke="#859b98" stroke-dasharray="3 3"/>
+                <text y="-69">Toward C ↑</text>
+                <path id="closeLine" stroke="#3d5456" stroke-width="2"/>
+                <g id="closeA"><circle r="14" fill="#79e6c7"/><text y="5">A</text></g>
+                <g id="closeB"><circle r="14" fill="#ffac80"/><text y="5">B</text></g>
+              </svg>
+              <div>
+                <h3>Close-up</h3>
+                <p class="mono">AB <span id="dropDistance"></span></p>
+                <p class="fine">Zoom follows the pair. The higher dot ends up in the middle at lineup.</p>
+              </div>
+            </div>
+            <div aria-live="polite">
+              <p class="fine">Simulated first lineup</p>
+              <h3 id="dropResult"></h3>
+              <p class="fine" id="dropRule"></p>
+            </div>
+            <div id="dropOrder" class="fine"></div>
+            <button id="dropSwap" class="action">Compare offsets 0.020 and 0.050</button>
+            <div class="waveJumps">
+              <label class="traceSwitch"><input type="checkbox" id="dropSides" checked>Triangle</label>
+              <label class="traceSwitch"><input type="checkbox" id="dropPlane" checked>Plane</label>
+            </div>
+          </aside>
+        </div>
+        <div class="caption waveCaption">The clock slows near the first lineup. A and B start one unit apart. C starts 1.2 units above their midpoint, shifted right by the slider.</div>
+        <div class="waveExplanation">
+          <div>
+            <h3>Where does the answer change?</h3>
+            <p>Give A four times the mass of B. Press <b>Compare</b> twice. The initial side ranking stays the same, yet B and A take turns in the middle. At 0.050 the lead changes twice. A separate calculation with rounding bounds proves that A and B collide for at least one shift between <b>0.03354879058</b> and <b>0.03354879059</b>. The slider samples either side. Uniqueness is open.</p>
+            <div class="readingLinks"><a class="textlink" href="__REPO__/docs/lineup-lab.md">Slow clock ↗</a><a class="textlink" href="__REPO__/docs/lineup-certificate.md">Check the interval ↗</a></div>
+          </div>
+          <div>
+            <h3>What if the masses are unknown?</h3>
+            <p>Move the slider all the way right. A now has a right angle. Any right or obtuse triangle keeps its longest side until the first lineup, whatever the three positive masses. For every acute scalene triangle, some mass choice can change the lead before then.</p>
+            <div class="readingLinks"><a class="textlink" href="academic_paper.pdf">One-page paper ↗</a><a class="textlink" href="__REPO__/docs/side-order.md">Mass proof ↗</a><a class="textlink" href="__REPO__/docs/shape-order.md">Angle proof ↗</a></div>
+          </div>
+        </div>
+      </section>

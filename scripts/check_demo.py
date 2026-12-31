@@ -20,6 +20,37 @@ def load(page):
         page.goto(FILE.as_uri())
 
 
+def lineup(page):
+    at = page.locator
+    at(".tryLinks a[href='#lineup']").click()
+    assert page.url.endswith("#lineup")
+    assert "B is heaviest" in at("#dropRule").text_content()
+    canvas = at("#dropSpace")
+    original = canvas.evaluate("e=>e.toDataURL()")
+    canvas.press("ArrowRight")
+    assert original != canvas.evaluate("e=>e.toDataURL()")
+    at("#dropPlane").uncheck()
+    at("#dropSides").uncheck()
+    at("#dropHeavyA").check()
+    assert at("#dropResult").text_content() == "B between A and C"
+    at("#dropPlay").click()
+    page.wait_for_function("Number(document.querySelector('#dropSeek').value) > .01")
+    at("#dropEnd").click()
+    assert at("#dropNow").text_content() == "B in the middle"
+    assert abs(float(at("#dropDistance").text_content()) - 8.477e-6) < 1e-9
+    at("#dropSwap").click()
+    assert at("#dropX").text_content() == "0.050"
+    assert "BC → AC → BC" in at("#dropOrder").text_content()
+    assert at("#dropNow").text_content() == "A in the middle"
+    at("#dropOffset").press("End")
+    assert "right angle" in at("#dropRule").text_content()
+    at("#dropZero").click()
+    assert at("#dropNow").text_content() == "At rest"
+    assert float(at("#dropDistance").text_content()) == 1
+    at("#dropPlane").check()
+    at("#dropSides").check()
+
+
 def push(page):
     at = page.locator
     at(".tryLinks a[href='#response']").click()
@@ -53,6 +84,16 @@ def push(page):
     at("#pushPlay").click()
     page.wait_for_function("Number(document.querySelector('#pushSeek').value) > .04")
     at("#pushPlay").click()
+    at("#restorePush").click()
+    assert counts() == ["94.63%", "89.87%"]
+    at("#bestPush").click()
+    assert counts()[1] == "90.92%" and "0.6155" in at("#maxReport").text_content()
+    at("#capMargin").press("End")
+    assert counts()[1] == "17.89%" and "17.89%" in at("#maxReport").text_content()
+    at("#pushAngle").press("End")
+    assert float(counts()[1][:-1]) < 1
+    at("#bestPush").click()
+    assert counts()[1] == "17.89%"
     at("#restorePush").click()
     assert counts() == ["94.63%", "89.87%"]
     at("#pushOrbit").click()
@@ -221,6 +262,7 @@ def orbit(page):
     assert "line up" in at("#lineStory").text_content()
     assert "0.93" in at("#turnSpeed").text_content()
     at("#restore3d").click()
+    lineup(page)
     push(page)
     wave(page)
     at(".tryLinks a[href='#laser']").click()

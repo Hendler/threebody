@@ -1,6 +1,32 @@
 # Three bodies, two arrows
 
-[**Open the 3D lab**](https://hendler.github.io/threebody/) · [**One-page paper**](academic_paper.pdf) · [Steer a cloud](https://hendler.github.io/threebody/#response) · [Change quantum phase](https://hendler.github.io/threebody/#quantum) · [Lean proofs](formal/README.md)
+[**Open the 3D lab**](https://hendler.github.io/threebody/) · [**One-page paper**](academic_paper.pdf) · [First lineup](https://hendler.github.io/threebody/#lineup) · [Steer a cloud](https://hendler.github.io/threebody/#response) · [Change quantum phase](https://hendler.github.io/threebody/#quantum) · [Lean proofs](formal/README.md)
+
+**Drop three bodies from rest. Who ends up in the middle?** Suppose BC starts longest, AC next and AB shortest. For positive point masses under Newtonian gravity, the answer is guaranteed to be A for every such triangle exactly when **B weighs at least as much as A**.
+
+[Try the drop](https://hendler.github.io/threebody/#lineup). Swap the heavy body. Use **Compare** twice to see two different first lineups from almost the same triangle.
+
+| What must hold through the first lineup for every starting triangle with $BC>AC>AB$? | Exactly when |
+|---|---|
+| BC stays longest and the first lineup is collision-free | $m_B\ge m_A$ |
+| AB stays shortest, possibly shrinking to zero | $m_B\ge m_C$ |
+| All three sides keep their ranks and stay positive | $m_B\ge\max(m_A,m_C)$ |
+
+If A is heavier than B, the same masses and ranking allow A in the middle, B in the middle or a binary collision. BC can even lose the lead and regain it. If you know only the **shape**, a right or obtuse triangle keeps its longest side for every positive mass choice. For every acute scalene triangle, some masses can change the lead before lineup.
+
+**A collision within an interval of width $10^{-11}$.** Put masses $(4,1,1)$ at $(0.5,0)$, $(-0.5,0)$ and $(x,1.2)$. There is at least one A–B collision at first lineup for
+
+$$
+\boxed{0.03354879058 < x < 0.03354879059.}
+$$
+
+An interval calculation proves opposite outcomes at the two endpoints. The shortest-side rule and continuity force a collision between them. Uniqueness remains open.
+
+[Mass proof](docs/side-order.md) · [Angle proof and two reversals](docs/shape-order.md) · [Interval proof](docs/lineup-certificate.md) · [Numerical experiment](docs/lineup-lab.md)
+
+**Scope.** These predictions require release from rest with no outside forces. They determine a feature of the motion without finding the full trajectory. The [proof](docs/side-order.md#four-or-more-bodies) also gives counterexamples to preserving every edge rank for four or more equal masses.
+
+## How to describe the full motion
 
 Draw an arrow from C to A and one from C to B. Subtract them to get the third side. C can move. Keep both arrows, their velocities and the center of mass, and you can recover the complete classical state of three known masses in 3D.
 
@@ -23,9 +49,22 @@ Here $p,q$ are the momenta of A and B in the center-of-mass frame. C has momentu
 
 The lab uses distinguishable particles, Newtonian attraction or ideal springs, and nonrelativistic quantum mechanics. It quantizes the motion of matter. The gravitational field remains a prescribed pair interaction.
 
+## One push that wins at every margin
+
+For a cloud of three unit masses, how likely can we make C end up closer to A? Start with the round Gaussian wave in the [experiment](docs/focus.md). Allow one quadratic phase and choose when to measure. With equal springs or free flight, the best push has a simple formula in units with $\hbar=1$,
+
+$$
+\Phi_*=\frac{k}{2\sqrt3}(BC^2-AC^2),\qquad
+P_{\max}=\frac12+\frac{\arctan k+k/(1+k^2)}{\pi}.
+$$
+
+The added energy is $3k^2/2$. When it equals the initial kinetic energy, $k=1$ and the best chance is **90.9155%**. The same push and time maximize **every threshold** of the normalized side difference $x=\sqrt3(BC^2-AC^2)/(BC^2+AC^2+AB^2)$. [Move the finish line](https://hendler.github.io/threebody/#response) and select **Show the quantum optimum**. The proof covers all 21 phase coefficients and a classical cloud with matching momentum spread.
+
+With Newtonian attraction the exact optimum remains open. For $k=25$ and unit coupling, the same phase gives **over 99.35%** at $t=1/\sqrt{626}$. This [lower bound](docs/focus-gravity.md) uses a short flight and a large energy budget. It gives no useful lower estimate at $k=1$.
+
 ## How fast can a push change the odds?
 
-Start with a cloud of triangles. Draw each shape as a point on a disk. The center is equilateral, the rim is a lineup, and the right half means **C is nearer A**. The [paper](academic_paper.pdf) uses two scaled combinations of the same arrows, $X=(A-B)/\sqrt2$ and $Y=(2C-A-B)/\sqrt6$. Write $z=(X,Y)$.
+Start with a cloud of triangles. Draw each shape as a point on a disk. The center is equilateral, the rim is a lineup, and the right half means **C is nearer A**. The [shape calculation](docs/shape-response.md) uses two scaled combinations of the same arrows, $X=(A-B)/\sqrt2$ and $Y=(2C-A-B)/\sqrt6$. Write $z=(X,Y)$.
 
 A quadratic phase $\Phi=z^\top S z/2$ has 21 independent coefficients. It adds velocity $Sz$ classically, or multiplies the wave by $e^{i\Phi}$ when $\hbar=1$. For a cloud with uniformly random orientation, **two numbers determine its entire initial change in shape probabilities**. The [proof](docs/shape-response.md) gives the two numbers, the cheapest push producing them and the extension to more bodies.
 
@@ -55,13 +94,16 @@ $$
 
 For these [two preparations](examples/triangle-wave.json), the error is below **0.5 percentage points** over $0\le t\le10.2$. A 50/50 mixture gives equal chances at every time. [Read the derivation and error argument](docs/triangle-wave.md) or [check the arithmetic](formal/WaveCheck.lean).
 
-**Research status.** The coordinates, spring correspondence and interference principle are established. We present the initial-rate bound and the checked gravitational example as specific mathematical results. [The literature comparison](docs/three-body-history.md) explains what the search could establish and where priority remains open.
+**Research status.** [Link et al.](https://arxiv.org/pdf/2611.41774#page=20) proved equal-mass ordering and asked about unequal masses. [Plato machine](https://www.alphaxiv.org/abs/2612.first-syzygies-common-force-law) gave counterexamples for unequal masses. Our results classify guarantees for each fixed ranking. The classical and quantum proofs are research drafts pending independent review. [The literature comparison](docs/three-body-history.md) explains what the search could establish and where priority remains open.
 
 ## Reproduce and verify
 
 The main Python scripts run on 3.11+ with the standard library. Install Node.js to include the JavaScript integrations in the tests. The [two-arrow solver](scripts/triangle.py) integrates the two sides with velocity Verlet. Tests compare it to an independent [Cartesian solver](scripts/forced_motion.py) and the [browser implementation](web/triangle.js). The fixed-step solvers stop before close encounters they detect as too fast to resolve. Numerical error can still accumulate.
 
 ```sh
+python3 -B scripts/first_lineup.py
+python3 -B scripts/certify_lineup.py
+python3 -B scripts/focus.py --strength 1 --margin 0.5
 python3 -B scripts/shape_response.py --push 1 0 --time 0.5
 python3 -B scripts/triangle_wave.py
 python3 -B scripts/design_wave.py --check
@@ -72,7 +114,7 @@ just proof
 just paper
 ```
 
-- `just demo` rebuilds the standalone HTML from [web/](web/). `just paper` also regenerates the figures and all four one-page PDFs with pdfLaTeX, Latin Modern and TikZ.
+- `just demo` rebuilds the standalone HTML from [web/](web/). `just paper` rechecks the collision bracket and regenerates the figures and all four one-page PDFs with pdfLaTeX, Latin Modern and TikZ.
 - `just proof` runs Lean 4.37.1 on one thread without Mathlib. The [formal scope](formal/README.md) lists the algebraic statements and their assumptions. Calculus, physical interpretation and numerical integration are separate.
 - An optional [independent quadrature check](scripts/check_wave_quadrature.py) uses NumPy. The lab and the rational checks need no scientific Python packages.
 - Browser tests use Playwright. Run `python3 -B scripts/check_demo.py` with optional `--browser webkit` or `--browser firefox`. Add `--orbit-preview docs/plane.webp --wave-preview docs/wave.webp` to regenerate both animations with FFmpeg.

@@ -50,6 +50,7 @@ def render():
     data = configuration()
     parts = {
         "<!--__ORBIT__-->": (WEB / "orbit.html").read_text(encoding="utf-8"),
+        "<!--__LINEUP__-->": (WEB / "lineup.html").read_text(encoding="utf-8"),
         "<!--__PUSH__-->": (WEB / "response.html").read_text(encoding="utf-8"),
         "<!--__WAVE__-->": (WEB / "wave.html").read_text(encoding="utf-8"),
         "/*__STYLE__*/": "\n".join((WEB / name).read_text(encoding="utf-8")
@@ -58,7 +59,7 @@ def render():
                                     for name in ("physics.js", "triangle.js", "triangleWave.js", "springs.js")),
         "/*__APP__*/": "\n".join((WEB / script).read_text(encoding="utf-8")
                                 for script in ("view.js", "charts.js", "playback.js", "camera.js",
-                                               "app.js", "scene.js", "moon.js", "laser.js", "planets.js",
+                                               "app.js", "scene.js", "lineup.js", "moon.js", "laser.js", "planets.js",
                                                "jupiter.js", "wave.js", "response.js", "orbit.js")),
         "/*__CONFIG__*/": json.dumps(data, separators=(",", ":"), allow_nan=False),
         "__JERK__": f"{data['jerk']:g}",

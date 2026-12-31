@@ -1,6 +1,6 @@
 # A two-arrow Hamiltonian and a one-sine prediction
 
-[Interactive wave](https://hendler.github.io/threebody/#quantum) · [One page](../academic_paper.pdf) · [Initial shape response](shape-response.md) · [Exact arithmetic](../scripts/triangle_wave.py) · [Lean](../formal/README.md)
+[Interactive wave](https://hendler.github.io/threebody/#quantum) · [Gravity bounds for Gaussian launches](focus-gravity.md) · [Initial shape response](shape-response.md) · [Exact arithmetic](../scripts/triangle_wave.py) · [Lean](../formal/README.md)
 
 The two arrows describe a complete internal configuration. A classical state also needs the two momenta. A quantum state assigns a complex amplitude to **every** pair of arrows. The shape disk displays one marginal distribution of that state.
 
@@ -42,7 +42,7 @@ $$
 i\partial_t\psi=(-\Delta_u-\Delta_v-\nabla_u\cdot\nabla_v+V)\psi .
 $$
 
-The center also has a free Schrödinger equation. A product with any common normalized center packet suffices for this experiment. A general state can entangle center and internal motion. The equivalent Jacobi form in the [one-pager](../academic_paper.pdf) diagonalizes the kinetic term by taking $X=(u-v)/\sqrt2$, $Y=-(u+v)/\sqrt6$.
+The center also has a free Schrödinger equation. A product with any common normalized center packet suffices for this experiment. A general state can entangle center and internal motion. The equivalent Jacobi form in the [Gaussian example](focus.md) diagonalizes the kinetic term by taking $X=(u-v)/\sqrt2$, $Y=-(u+v)/\sqrt6$.
 
 The model uses nonrelativistic, distinguishable particles with the same mass $m$, omitting spin and environmental coupling. The interaction is Newtonian $1/r$. Only the matter wave is quantized. The superposition mixes exchange parities, so it would require additional degrees of freedom or a different preparation for identical particles with fixed exchange symmetry. In physical units use length $\hbar^2/(Gm^3)$, energy $E_0=G^2m^5/\hbar^2$ and time $\hbar/E_0$. No astronomical measurements enter.
 

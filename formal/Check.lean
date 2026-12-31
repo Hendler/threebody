@@ -14,6 +14,28 @@ import Omission
 import Shared
 import Wave
 import Shape
+import Lineup
+import Focus
+
+#print axioms PairMotion.Lineup.medianRate
+#print axioms PairMotion.Lineup.fromForces
+#print axioms PairMotion.Lineup.tie
+#print axioms PairMotion.Lineup.endpoint
+#print axioms PairMotion.Lineup.sign
+#print axioms PairMotion.Lineup.both
+#print axioms PairMotion.Lineup.noTie
+#print axioms PairMotion.Lineup.growing
+#print axioms PairMotion.Lineup.factors
+#print axioms PairMotion.Lineup.binary
+#print axioms PairMotion.Lineup.bracket
+#print axioms PairMotion.Focus.optimalSplit
+#print axioms PairMotion.Focus.marginTransport
+#print axioms PairMotion.Focus.ratioGap
+#print axioms PairMotion.Focus.bestContrast
+#print axioms PairMotion.Focus.splitCost
+#print axioms PairMotion.Focus.angularVariance
+#print axioms PairMotion.Focus.momentBound
+#print axioms PairMotion.Focus.shapeMoment
 
 #print axioms PairMotion.Shape.disk
 #print axioms PairMotion.Shape.pairPhase

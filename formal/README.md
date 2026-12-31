@@ -4,9 +4,26 @@ Run `just proof` at the repository root using `just` and Lean 4.37.1 (pinned in 
 
 [Check.lean](Check.lean) prints the kernel axiom dependencies of each main theorem. Expected output contains only `propext`, `Classical.choice` and `Quot.sound`. The proofs are generic over algebraic structures, including linearly ordered fields with the indicated instances. They apply in particular to real coordinates.
 
+## First lineup
+
+[One page](../academic_paper.pdf) · [Mass proof](../docs/side-order.md) · [Angle proof](../docs/shape-order.md) · [Numerical enclosure](../docs/lineup-certificate.md)
+
+[Lineup.lean](Lineup.lean) checks the following steps of the argument.
+
+| Theorems | Scope |
+|---|---|
+| `medianRate`, `fromForces`, `tie` | The area-normalized gap derivative, the two forms of the median torque, and its coefficient at a tie. |
+| `sign`, `both`, `growing` | Torque signs given an ordering of the force coefficients and masses. The kinematic identity then gives a positive rate when angular momenta have the prescribed signs. |
+| `noTie`, `endpoint` | The mean value property and derivative sign hypotheses imply a strictly positive gap ratio, even if the derivative signs only hold on the open interval. At a lineup two nonzero parallel arms have nonzero dot product. |
+| `factors`, `binary`, `bracket` | The area and dot product factorization used by the interval check. Collinear side sums plus a tied maximum and positive perimeter force a binary. Given intermediate values and a strictly shortest AB, opposite signs force an interior AB collision. |
+
+The written proofs supply the differential equations, mean value theorem, continuity through the endpoint, finite time, collision exclusion and necessity constructions. Lean does not run or certify the Python interval integrator.
+
 ## Three bodies, two arrows
 
-[One page](../academic_paper.pdf) · [Initial shape response](../docs/shape-response.md) · [Matter waves under gravity](../docs/triangle-wave.md)
+[Finite-time optimum](../docs/focus.md) · [Initial shape response](../docs/shape-response.md) · [Matter waves under gravity](../docs/triangle-wave.md)
+
+[Focus.lean](Focus.lean) checks the optimal variances, threshold transformation, scalar ratio and contrast inequalities, the split of the six singular values into two groups and the three-dimensional moment estimate. `shapeMoment` takes moment identities and the cost and Cauchy–Schwarz inequalities as hypotheses. Spectral comparison, integration, analytic concavity, quantum evolution and the gravitational estimates are written arguments.
 
 [Shape.lean](Shape.lean) proves eleven algebraic statements for the shape experiment.
 

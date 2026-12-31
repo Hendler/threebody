@@ -35,6 +35,7 @@ function startLab(config) {
         const wave=waveLab(config.wave);
         const tryPush=motionLab(config.orbits,wave);
         wave.connect(tryPush);
+        lineupLab();
         responseLab(tryPush);
         orbitReady=true;
       }

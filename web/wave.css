@@ -1,7 +1,7 @@
 .hamiltonian,.beatEquation{font:italic clamp(20px,1.73vw,25px)/1.5 var(--serif);color:var(--teal)}
 .hamiltonian{margin:5px 0 16px}
 .hamiltonian span{display:inline-block}
-#quantum,#response{border-top:1px solid var(--rule);padding:45px 0 48px;scroll-margin-top:8px}
+#quantum,#response,#lineup{border-top:1px solid var(--rule);padding:45px 0 48px;scroll-margin-top:8px}
 .waveHeading,.waveExplanation{display:grid;grid-template-columns:1fr 1.06fr;align-items:center;gap:clamp(22px,4vw,65px)}
 .waveHeading{margin-bottom:24px}
 .waveHeading h2{font-size:clamp(32px,3.3vw,48px);margin-top:8px}
@@ -93,7 +93,7 @@
   .waveControls{gap:13px}
 }
 @media(max-width:900px){
-  #quantum,#response{padding:32px 0}
+  #quantum,#response,#lineup{padding:32px 0}
   .waveLab{grid-template-columns:1fr}
   .waveHeading,.waveExplanation{grid-template-columns:1fr;gap:13px}
   .waveControls{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;align-items:center}
@@ -130,3 +130,27 @@
   .shapePicker h3{font-size:14px}
   .traceSwitch{font-size:13px}
 }
+
+#dropSpace{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#dropSpace:focus-visible{outline-offset:-4px}
+#dropBar{position:absolute;top:16px;left:5%;right:5%;display:flex;justify-content:space-between;pointer-events:none;font-size:14px}
+#dropNow{font-weight:600;color:var(--foam)}
+#dropSeek{--fill:var(--foam);--rest:#49606a;flex:1;min-width:30px}
+#dropTime{font-size:14px;width:10ch}
+#lineup .segment label{flex:1}
+#lineup .segment{margin:6px 0}
+#lineup .waveJumps{gap:24px}
+#dropResult{font-size:21px;color:var(--teal)}
+#closeUp{width:100%;max-height:177px}
+#closeUp text{text-anchor:middle;fill:var(--ink);font-size:14px;font-weight:600}
+#dropRule{min-height:2.8em}
+@media(max-width:480px){
+  #lineup .transport{gap:9px;padding-inline:12px}
+  #dropBar,#dropTime,#lineup .clockLink{font-size:12px}
+  #lineup .shapePicker .mono{font-size:13px}
+}
+
+.capControl{margin-top:18px;width:min(82%,355px)}
+.capControl label{display:flex;justify-content:space-between;font-size:14px;gap:10px;flex-wrap:wrap}
+#capMargin{--fill:var(--foam);--rest:#49606a;width:100%}
+#maxReport{margin-top:-6px}

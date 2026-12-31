@@ -3,6 +3,7 @@
 import json
 import math
 
+import certify_lineup
 import forced_motion as fm
 import jupiter_check
 import laser_check
@@ -110,6 +111,8 @@ def shape_figure():
 
 
 def main():
+    for key, (x, _, _) in zip(("left", "right"), certify_lineup.verify(), strict=True):
+        print(rf"\def\collision{key}{{{x}}}")
     shape_figure()
     case = tr.presets()["tilt"]
     steps = math.ceil(case["duration"]*60)*8

@@ -1,6 +1,6 @@
 # How fast can a push change the odds?
 
-[One page](../academic_paper.pdf) · [Steer a cloud](https://hendler.github.io/threebody/#response) · [Python](../scripts/shape_response.py) · [Lean](../formal/Shape.lean) · [Gravity and interference](triangle-wave.md)
+[Sharp finite-time result](focus.md) · [Steer a cloud](https://hendler.github.io/threebody/#response) · [Python](../scripts/shape_response.py) · [Lean](../formal/Shape.lean) · [Gravity and interference](triangle-wave.md)
 
 Give three particles a push. We care about the chance that **AC is shorter than BC**. Every triangle starts as likely as its mirror with A and B exchanged. Which push biases the odds fastest?
 

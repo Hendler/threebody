@@ -2,7 +2,18 @@
 
 [One-page result](../academic_paper.pdf) · [Proof of the shape bound](shape-response.md) · [Matter waves under gravity](triangle-wave.md)
 
-**Assessment, 31 December 2026.** Much of this project has identifiable predecessors. The two-arrow reduction is standard mechanics. The drawing of triangle shapes, the exact correspondence for matched Gaussian spring clouds, and the basic quantum interference mechanism also have clear precedents. The most specific research claims to check are the **optimized initial probability rate** and the **explicit gravitational example with a certified time interval**.
+**Assessment, 31 December 2026.** Much of this project has identifiable predecessors. The two-arrow reduction is standard mechanics. The drawing of triangle shapes, the exact correspondence for matched Gaussian spring clouds, and the basic quantum interference mechanism also have clear precedents. The two main candidates for an original contribution are the [classification for a fixed side ranking](side-order.md) and the [simultaneous optimum for every margin](focus.md). We found related theorems and an earlier construction of unequal-mass reversals. We did not find either exact classification in the sources checked. These are AI-assisted research drafts. Independent mathematical review and priority verification remain open.
+
+## What changes when the masses differ?
+
+- [Moeckel, Montgomery and Venturelli, *From Brake to Syzygy*](https://arxiv.org/abs/1109.1089) studied first lineups of triangles released from rest. [Montgomery's height argument](https://people.ucsc.edu/~rmont/papers/noSyzygies.pdf#page=3) underlies the exclusion of a first triple collision away from the equilateral shape.
+- [Link, Osburg, Scholz and Quaschner, Theorems 1.1 and 1.2](https://arxiv.org/pdf/2611.41774#page=3) prove finite first lineup, decrease of inertia and an equal-mass ordering result. [Section 5.2](https://arxiv.org/pdf/2611.41774#page=20) raises unequal masses and more bodies. The side torque and area argument builds directly on their method.
+- [Plato machine, *A sharp criterion for the first syzygy*](https://www.alphaxiv.org/abs/2612.first-syzygies-common-force-law), a 29 December 2026 preprint, already shows unequal-mass wrong-middle examples and binary collisions. Its [source](https://github.com/xenonmsk/plato-machine/blob/dc0cb824a988023825c1655300a7c03c6762364b/research/q6/FirstSyzygy.tex) considers every scalene release together and a broader family of forces. The mere existence of these failures is prior work.
+- Here we fix **which body is opposite each ranked side** and classify the guarantees separately. In particular, unequal masses can ensure a regular first lineup on an entire ranking. The proof uses the actual side and the median from its geometric midpoint. A separate [angle test and double reversal argument](shape-order.md) varies masses at fixed shape and studies the distinction between holding the lead and finishing first. The [collision bracket](lineup-certificate.md) is a reproducible instance. The underlying [Levi-Civita regularization](https://arxiv.org/abs/1202.0972) is classical.
+
+## What changes when we wait to measure?
+
+The [finite-time comparison](focus.md#closest-prior-results) concerns all six-by-six linear pushes with a fixed cost, including the quadratic phases of a Gaussian quantum state. [Bakirov](https://doi.org/10.1137/1140058) addresses ratios of Gaussian quadratic forms with equal expectations. Here the means can differ and the matrix budget is imposed before isotropic noise. The claim to check is stochastic dominance for **all** thresholds with the same optimizer and time. [The bounds under Newtonian attraction](focus-gravity.md) use standard pure-state distinguishability and residual estimates. The exact optimum under gravity remains open here.
 
 ## Precedents that change how we describe the result
 
@@ -27,7 +38,7 @@ The tools behind this statement are classical. In particular the radial calculat
 
 ## Search limits
 
-We searched web and arXiv full-text results using combinations of Jacobi and Dragt coordinates, triangle shape sphere and disk, Gaussian and elliptical shape densities, Dalitz plots, tracer triplets, affine strain, quadratic phase, optimal impulse, probability flux, kinetic cost, self-gravitating three-body wave functions, antisymmetric states, perimetric bases and variational residual bounds. We also searched the printed gravitational energy and the odd-mode energy. The table lists the closest sources checked against the calculations.
+We searched web and arXiv full-text results using combinations of Jacobi and Dragt coordinates, triangle shape sphere and disk, Gaussian and elliptical shape densities, Dalitz plots, tracer triplets, affine strain, quadratic phase, optimal impulse, probability flux, kinetic cost, self-gravitating three-body wave functions, antisymmetric states, perimetric bases and variational residual bounds. We also searched the printed gravitational energy and the odd-mode energy. Additional searches covered first syzygy, release from rest, brake orbits, side ordering, mass asymmetry, quadratic-form ratios, wave packet focusing and angular Gaussian distributions. The table lists the closest sources checked against the calculations.
 
 We did not locate an earlier statement giving the same optimized rate with its attaining push, or the same finite-time probability benchmark. A literature search cannot establish absence. Equivalent results may be filed as shape statistics, quadratic-form inequalities, molecular dynamics or response theory. The appropriate claims here are a derivation, a sharp conditional bound and a reproducible benchmark. Historical priority remains open.
 

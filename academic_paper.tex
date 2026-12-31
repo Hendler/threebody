@@ -6,7 +6,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,tikz}
 \usepackage[hidelinks,bookmarks=false]{hyperref}
-\hypersetup{pdftitle={Three bodies, two arrows},pdfsubject={A sharp limit on the initial change of shape probabilities}}
+\hypersetup{pdftitle={Who lands in the middle?},pdfsubject={Sharp mass and angle criteria for three bodies released from rest}}
 \definecolor{ink}{HTML}{142E36}
 \definecolor{sea}{HTML}{006C62}
 \definecolor{gold}{HTML}{A65D04}
@@ -24,96 +24,77 @@
 \input{results/pair-paper/values.tex}
 \begin{document}
 \color{ink}
-\labeltext{THREE-BODY DYNAMICS \enspace / \enspace CLASSICAL AND QUANTUM}\hfill\labeltext{RESEARCH NOTE \enspace / \enspace PREPRINT}
+\labeltext{THREE-BODY DYNAMICS \enspace / \enspace NEWTONIAN GRAVITY}\hfill\labeltext{RESEARCH NOTE \enspace / \enspace PREPRINT}
 \par\vspace{5pt}{\color{ink}\hrule height 1pt}\vspace{9pt}
-{\fontsize{30}{32}\selectfont\bfseries Three bodies, two arrows\par}
+{\fontsize{30}{32}\selectfont\bfseries Who lands in the middle?\par}
 \vspace{5pt}
 {\sffamily\fontsize{12}{15}\selectfont
-A cloud of triangles starts with equal odds that C is closer to A or B. Which push changes those odds fastest? The same push works for classical particles and a quantum wave.\par}
-\vspace{9pt}
-\begin{minipage}[c]{.30\linewidth}
+Drop three positive point masses from rest. Label them so $BC>CA>AB$.
+Which predictions must hold until the first straight line, including a possible collision?\par}
+\vspace{7pt}
+\begin{minipage}[c]{.29\linewidth}
 \centering
-\begin{tikzpicture}[x=1.12cm,y=1.06cm,font=\sffamily\small]
-\filldraw[fill=mint,draw=sea!75] (-1.6,-.72)--(1.6,-.72)--(.34,1.25)--cycle;
-\draw[ink,thick,->] (1.50,-.72)--(-1.49,-.72);
-\draw[ink,thick,->] (0,-.72)--(.324,1.13);
-\node[below] at (.64,-.73) {$X$};
-\node[left] at (.14,.26) {$Y$};
-\node[left,sea] at (-.66,.37) {$b$};
-\node[right,sea] at (1.03,.30) {$a$};
-\fill[sea] (-1.6,-.72) circle(2.6pt) node[left] {A};
-\fill[sea] (1.6,-.72) circle(2.6pt) node[right] {B};
-\fill[sea] (.34,1.25) circle(2.6pt) node[above] {C};
-\fill[ink] (0,-.72) circle(1.6pt);
+\begin{tikzpicture}[x=1.04cm,y=1.04cm,font=\sffamily\small]
+\coordinate (A) at (1,0); \coordinate (B) at (-1,0); \coordinate (C) at (.5,2.07);
+\fill[mint] (A)--(B)--(C)--cycle;
+\draw[sea,line width=1.6pt] (B)--node[above left,inner sep=2pt]{$a$}(C);
+\draw[gold,line width=1.6pt] (C)--node[right]{$b$}(A);
+\draw[slate,line width=1.3pt] (A)--node[below]{$c$}(B);
+\draw[slate,dashed] (C)--(0,0);
+\fill (A) circle(2.8pt) node[right=3pt]{A};
+\fill[gold] (B) circle(3.2pt) node[left=3pt]{\textbf{B}};
+\fill (C) circle(2.8pt) node[above=3pt]{C};
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[c]{.68\linewidth}
-\subhead{One energy in ordinary 3D}
-Take three distinguishable unit masses and set $G=\hbar=1$. Remove the free center. Two scaled arrows $z=(X,Y)$ give all relative positions,
-\[
- X=\frac{A-B}{\sqrt2},\quad Y=\frac{2C-A-B}{\sqrt6},\quad
- H=\frac{|p_X|^2+|p_Y|^2}{2}+V.
-\]
-For gravity $V=-1/a-1/b-1/c$ with $a=BC$, $b=AC$, $c=AB$.
-Use Hamilton's equations for an orbit or $p=-i\nabla$ in $i\partial_t\psi=H\psi$ for a wave.
-\end{minipage}
-\divider
-\subhead{A sharp limit on the first change}
-Start with density $f(|z|)^2$ for a real, smooth, rapidly decreasing radial wave $f$. The classical cloud starts at rest. Choose a real symmetric $6\times6$ matrix $S$. Add velocity $Sz$ or multiply the wave by $e^{i\Phi}$ with $\Phi=z^\top S z/2$. Fix the root mean square speed of the push relative to size, $k^2=\mathbb E|Sz|^2/\mathbb E|z|^2$. For the probability $P$ of any fixed measurable set of triangle shapes,\par
-\vspace{7pt}
-{\centering\color{sea}\large$\displaystyle
-\left|P'(0)\right|\le\frac{4k}{\pi}
-\qquad\qquad
-\Phi_*=\frac{k}{2\sqrt3}(a^2-b^2).$\par}
-\vspace{7pt}
-$\Phi_*$ attains the positive limit for $b<a$. Pull A toward C and push B away from C, with C taking the reaction. The result applies at launch under gravity or springs. Later the force matters.
-\divider
-\subhead{Why 21 coefficients reduce to two}
-\begin{minipage}[c]{.74\linewidth}
-Write $R^2=|X|^2+|Y|^2$. The shape $d=(2X\cdot Y,\,|Y|^2-|X|^2)/R^2$ is uniform on the unit disk by radial symmetry in six coordinates. Its right half has $b<a$. Average the four $3\times3$ blocks of $S$ over common spatial rotations. Each becomes a scalar times the identity, giving
+\begin{minipage}[c]{.685\linewidth}
+\subhead{Look opposite the middle-length side.}
+For fixed masses, each guarantee holds for \textbf{every} starting triangle with $a>b>c$ exactly under the condition shown.
 \par\vspace{5pt}
-{\centering $\displaystyle
-\begin{pmatrix}\alpha-v&u\\u&\alpha+v\end{pmatrix},
-\qquad h=(u,v),\qquad |h|^2\le k^2.$\par}
-\vspace{5pt}
-Averaging cannot increase mean squared speed. Differentiating $d$ cancels $\alpha$, leaving $2[h-(h\cdot d)d]$. By probability conservation the initial density rate is its negative divergence divided by $\pi$, or $6h\cdot d/\pi$. Its positive part integrates to $4|h|/\pi$. For $\Phi_*$, $h=(k,0)$. Every triangle gains horizontal shape velocity $\Delta\dot x=2k(1-x^2)$ where $x=d_1$.\par
-\end{minipage}\hfill
-\begin{minipage}[c]{.242\linewidth}
-\centering
-\begin{tikzpicture}[x=1.53cm,y=1.53cm,font=\sffamily\scriptsize]
-\fill[gold!9] (0,0) circle(1);
-\fill[mint] (0,-1) arc[start angle=-90,end angle=90,radius=1]--cycle;
-\draw[slate] (0,0) circle(1);
-\draw[line,dashed] (0,-1)--(0,1);
-\foreach \x in {-.72,-.36,0,.36,.72}{
-\foreach \y in {-.53,0,.53}{
-\draw[sea,thick,->] ({\x-.122*(1-\x*\x)},{\y+.122*\x*\y})--({\x+.122*(1-\x*\x)},{\y-.122*\x*\y});}}
-\node[slate] at (-.39,-1.14) {$a<b$};
-\node[sea] at (.39,-1.14) {$b<a$};
-\node[slate] at (0,1.18) {shape flow at launch};
-\end{tikzpicture}
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+No collision at first lineup & $\boldsymbol{m_B\ge m_A}$\\
+$BC$ stays longest, so A lies in the middle & $\boldsymbol{m_B\ge m_A}$\\
+$AB$ stays shortest (it may reach zero) & $\boldsymbol{m_B\ge m_C}$\\
+All ranks persist, all bodies stay distinct & $\boldsymbol{m_B\ge\max(m_A,m_C)}$
+\end{tabular*}}
 \end{minipage}
 \divider
-\begin{minipage}[c]{.378\linewidth}
-\labeltext{PAIR SPRINGS \enspace / \enspace CHANCE OF $b<a$}\par
-\centering
-\begin{tikzpicture}[x=1.57cm,y=.019cm,font=\sffamily\scriptsize]
-\foreach \y in {0,50,100}{\draw[line] (0,\y)--(3.14,\y);\node[slate,left] at (0,\y) {\y\%};}
-\foreach \x in {0,1,2,3}{\node[slate,below] at (\x,0) {\x};}
-\node[slate,below] at (3.24,0) {$t$};
-\draw[slate!65,dashed] (.5,0)--(.5,100);
-\draw[sea,line width=1.25pt] plot coordinates {\narrowcurve};
-\draw[gold,dashed,line width=1.25pt] plot coordinates {\matchedcurve};
-\end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}[c]{.60\linewidth}
-\textbf{Try it.} Use $\Phi_*$ with $k=1$, $V=R^2/2$ and Gaussian position variance $1/2$ per coordinate. At $t=0.5$ the \textcolor{gold}{quantum} probability is \matchedchance\%. Add random velocities to the \textcolor{sea}{classical} cloud. Half the quantum momentum spread gives \narrowchance\%. Match both spreads and the curves coincide.\par
-\vspace{4pt}
-\textbf{Gravity.} Separately, \repo{docs/triangle-wave.md}{two interfering waves} with identical initial position densities give $\Pr(b<a)\approx\tfrac12\pm\beatamp\sin(\beatfreq\,t)$ within half a percentage point through $t=\beatend$.
-\end{minipage}
-\vfill
-{\color{line}\hrule height .6pt}\vspace{5pt}
-{\sffamily\fontsize{8.8}{10.6}\selectfont\color{slate}
-\lab \hfill \repo{docs/shape-response.md}{Proof, assumptions and prior work} \enspace / \enspace \repo{formal/Shape.lean}{Lean algebra}
-\enspace / \enspace \repo{scripts/paper_data.py}{Reproduce figure}}
+\subhead{Why two comparisons suffice}
+Write $u=A-B$, $v=C-(A+B)/2$ and choose the planar orientation so $D=u\times v>0$.
+Set $K=u\times\dot u$, $H=v\times\dot v$ and $f_s=s^{-3}$. Subtracting Newton's equations gives
+\[
+\begin{aligned}
+Q&=\frac{a^2-b^2}{2D}=\frac{u\cdot v}{D},&
+D^2\dot Q&=|v|^2K-|u|^2H,\\
+\dot K&=m_CD(f_b-f_a),&
+-4\dot H/D&=(2m_A+m_C)(f_b-f_a)+2(m_B-m_A)(f_c-f_a).
+\end{aligned}
+\]
+While $a$ leads and $m_B\ge m_A$, $K$ grows and $H$ falls from zero. Thus $Q$ increases.
+For a shortest-side comparison rewrite the last expression as
+$(2m_B+m_C)(f_b-f_a)+2(m_A-m_B)(f_b-f_c)$ and relabel so $b$ is shortest.
+When both tests pass, protect the adjacent gaps. When only one passes, compare its extreme with both rivals. Each normalized gap grows, ruling out a first tie.
+At the endpoint the tracked arms are parallel and nonzero. Indeed $\int_0^T |\dot u|^2\,dt<\infty$ by the energy estimate, and once $|K|\ge\kappa>0$ we have $|(\log |u|)^{\cdot}|\le|\dot u|^2/\kappa$. The same argument applies to $v$.
+\par\vspace{5pt}
+\textbf{Sharpness.} At a resting tie $a=b=d>c$, $(a^2-b^2)''=(m_A-m_B)c^2(f_d-f_c)$.
+If $m_A>m_B$, $b$ takes the lead and keeps it by the rule with labels reversed. Nearby scalene starts still put B in the middle. The lower tie gives the other threshold. A right angle at A puts A in the middle. Along a continuous path between these starts the middle must switch via a collision.
+\divider
+\subhead{A collision located from opposite sides}
+Set $A=(0.5,0)$, $B=(-0.5,0)$, $C=(x,1.2)$ and $(m_A,m_B,m_C)=(4,1,1)$.
+Outward-rounded Taylor integration gives B in the middle at the left endpoint and A at the right.
+Since $AB$ stays strictly shortest, endpoint continuity forces an A--B collision for at least one offset in
+\[
+\color{sea}\boxed{\quad \collisionleft < x < \collisionright \quad}
+\]
+At $x=0.050$ the simulator shows $BC$ losing and regaining the lead. For \emph{every} $m_A>m_B$, the angle argument and continuity give an open set of such reversals.
+\par\vspace{5pt}
+\textbf{If the masses are unknown, check the angle.} A fixed scalene triangle keeps its longest side for every positive mass choice exactly when its largest angle is at least $90^\circ$. That angle opens while its side leads. In an acute triangle, making A dominant lets the shorter arm fall inward fast enough to reverse the lead.
+\divider
+{\sffamily\fontsize{9}{11}\selectfont\color{slate}
+\href{https://arxiv.org/pdf/2611.41774\#page=20}{\textbf{Link et al.} (2026), \S5.2} ask about unequal masses.
+\href{https://www.alphaxiv.org/abs/2612.first-syzygies-common-force-law}{\textbf{Plato machine} (2026)} gives counterexamples across rankings. We fix one ranking. Priority and independent review remain open.\par\vspace{4pt}
+\color{sea}\lab\hfill \repo{docs/side-order.md}{Full proof}\enspace / \enspace
+\repo{docs/shape-order.md}{Angle proof}\enspace / \enspace
+\repo{formal/README.md}{Lean scope}\enspace / \enspace
+\repo{docs/lineup-certificate.md}{Interval check}\par}
 \end{document}

@@ -9,7 +9,8 @@ function responseLab(tryPush) {
   const plotX=t=>44+286*t/horizon, plotY=p=>114-104*p;
   const clean=x=>Math.abs(x)<1e-8?0:x;
   const pct=p=>(100*p).toFixed(2)+"%";
-  let u,v,spread,time=0;
+  const cap=el("capMargin");
+  let u,v,spread,margin,time=0;
 
   function drawMap(canvas,{x,y,a}) {
     const ctx=canvas.getContext("2d"), r=canvas.width/2;
@@ -26,14 +27,15 @@ function responseLab(tryPush) {
     ctx.fillStyle=gradient;
     ctx.beginPath(); ctx.arc(r,r,r-1,0,2*Math.PI); ctx.fill();
     ctx.strokeStyle="#d2eeef"; ctx.lineWidth=1; ctx.stroke();
-    ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(r,1); ctx.lineTo(r,2*r-1); ctx.stroke();
+    const edge=r*(1+margin), dh=r*Math.sqrt(1-margin*margin)-1;
+    ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(edge,r-dh); ctx.lineTo(edge,r+dh); ctx.stroke();
     ctx.setLineDash([]);
-    canvas.setAttribute("aria-label","Shape density. C is closer to A with probability "+pct(a)+".");
+    canvas.setAttribute("aria-label","Shape density. Probability to the right of the line "+pct(a)+".");
   }
   function paint(t) {
     time=t;
     for (const [name,dot,width] of [["classical","classic",spread],["quantum","quantum",1]]) {
-      const cloud=springCloud(t,u,v,width);
+      const cloud=springCloud(t,u,v,width,margin);
       drawMap(el(name+"Disk"),cloud);
       el(name+"Chance").textContent=pct(cloud.a);
       el(dot+"Dot").setAttribute("cx",plotX(t));
@@ -44,7 +46,7 @@ function responseLab(tryPush) {
   function curve(width) {
     let d="";
     for(let i=0;i<=200;i++) {
-      const t=horizon*i/200, p=springCloud(t,u,v,width).a;
+      const t=horizon*i/200, p=springCloud(t,u,v,width,margin).a;
       d+=(i?"L":"M")+plotX(t).toFixed(2)+" "+plotY(p).toFixed(2);
     }
     return d;
@@ -53,6 +55,13 @@ function responseLab(tryPush) {
     const degrees=Number(angle.value), strength=Number(magnitude.value), radians=degrees*Math.PI/180;
     u=clean(strength*Math.cos(radians));
     v=clean(strength*Math.sin(radians));
+    margin=Number(cap.value);
+    cap.style.setProperty("--at",100*margin/.9+"%");
+    el("marginValue").textContent="x > "+margin.toFixed(2);
+    el("capGoal").textContent=margin?"Chance of beating the margin":"Chance C is nearer A";
+    const best=bestSpring(strength,1,margin);
+    el("maxReport").textContent="Quantum limit "+pct(best.a)+" at t = "+best.time.toFixed(4)+
+      " with a rightward push at this strength.";
     spread=match.checked ? 1 : .5;
     angle.style.setProperty("--at",(degrees+180)/3.6+"%");
     magnitude.style.setProperty("--at",100*strength+"%");
@@ -62,7 +71,7 @@ function responseLab(tryPush) {
     el("aimEnd").setAttribute("cy",-48*v);
     el("aimLine").setAttribute("d","M0 0L"+(48*u)+" "+(-48*v));
     el("pushReport").textContent="h = ("+u.toFixed(2)+", "+v.toFixed(2)+"). Initial rate for both "+
-      (u>0?"+":"")+(400*u/Math.PI).toFixed(1)+" percentage points per unit time.";
+      (u>0?"+":"")+(400*u*(1-margin**2)**1.5/Math.PI).toFixed(1)+" percentage points per unit time.";
     el("spreadNote").textContent=match.checked ?
       "Both models now have the same spread. Their shape probabilities agree at every time." :
       "The classical momentum spread around the push is half the quantum spread.";
@@ -79,12 +88,18 @@ function responseLab(tryPush) {
     setup();
     clock.scrub(time);
   }
+  cap.addEventListener("input",update);
   angle.addEventListener("input",update);
   magnitude.addEventListener("input",update);
   match.addEventListener("change",update);
   el("pushOrbit").addEventListener("click",()=>tryPush(u,v));
+  el("bestPush").addEventListener("click",()=>{
+    angle.value=0;
+    setup();
+    clock.scrub(bestSpring(Number(magnitude.value),1,margin).time);
+  });
   el("restorePush").addEventListener("click",()=>{
-    angle.value=0; magnitude.value=1; match.checked=false;
+    cap.value=0; angle.value=0; magnitude.value=1; match.checked=false;
     setup();
     clock.scrub(.5);
   });

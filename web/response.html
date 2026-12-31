@@ -2,14 +2,14 @@
         <div class="waveHeading">
           <div>
             <p class="kicker">Classical and quantum · Three equal springs</p>
-            <h2 id="pushTitle">Can we steer the odds?</h2>
+            <h2 id="pushTitle">How far can one push go?</h2>
           </div>
-          <p>Start with a cloud of triangles, equally likely in every orientation. Give them a push. It changes classical velocities or quantum phase. For the kind of push below, <b>two numbers</b> tell us how the whole shape distribution starts to change.</p>
+          <p>Start with a round Gaussian cloud. Push A toward C and B away. At unit strength the best possible chance that C is nearer A is <b>90.92%</b> for the quantum wave. The same push and time win even if you move the finish line.</p>
         </div>
         <div class="lab waveLab pushLab">
           <div class="stage">
             <div id="pushScene">
-              <div class="diskKey"><b>Chance C is nearer A</b><span>Right half of each disk</span></div>
+              <div class="diskKey"><b id="capGoal">Chance C is nearer A</b><span>To the right of the dashed line</span></div>
               <div class="pushDisks">
                 <div>
                   <span class="plus">Classical</span><strong class="mono" id="classicalChance"></strong>
@@ -22,6 +22,10 @@
               </div>
               <div class="densityLegend">Low density <span></span> High · log scale</div>
               <p id="springKey">Each point is one shape. The center is equilateral. The rim is a lineup.</p>
+              <div class="capControl">
+                <label for="capMargin">Move the finish line <output class="mono" id="marginValue" for="capMargin"></output></label>
+                <input type="range" id="capMargin" min="0" max=".90" step=".01" value="0">
+              </div>
             </div>
             <div class="transport">
               <button id="pushPlay" class="play" aria-label="Play comparison" title="Play comparison">
@@ -54,7 +58,7 @@
             </div>
             <p class="fine" id="pushReport" aria-live="polite"></p>
             <div class="pushPlot">
-              <div class="bar"><h3>Chance C is nearer A</h3><span class="unit">vs. time</span></div>
+              <div class="bar"><h3>Chance right of the line</h3><span class="unit">vs. time</span></div>
               <svg id="pushPlot" viewBox="0 0 340 140" role="img" aria-label="Classical and quantum chances in the equal-spring system">
                 <g fill="#4a6266" font-size="12">
                   <text x="1" y="14">100%</text><text x="8" y="66">50%</text><text x="15" y="118">0%</text>
@@ -70,6 +74,8 @@
               </svg>
               <div class="curveKey"><span>Classical</span><span>Quantum</span></div>
             </div>
+            <button type="button" class="action primary" id="bestPush">Show the quantum optimum</button>
+            <p class="fine" id="maxReport"></p>
             <label class="traceSwitch"><input type="checkbox" id="matchSpread">Match the momentum spread</label>
             <p id="spreadNote" class="fine"></p>
           </aside>
@@ -79,13 +85,13 @@
             <h3>What survives a change of force?</h3>
             <p>A push can couple every direction of both arrows. For a quadratic phase or the same linear velocity change, only two components <i>h</i> affect shape probabilities at the start. At disk point <i>d</i>, the mean change in shape velocity is</p>
             <p class="beatEquation">2 [ h − (h · d) d ]</p>
-            <p>For this cloud and a push of strength <i>k</i>, no shape event can gain probability faster at launch than <b>4k/π</b> per time unit. Aim right to reach that limit. This pulls A toward C and pushes B away from C. The same limit holds under gravity.</p>
+            <p>For this cloud and a push of strength <i>k</i>, no shape event can gain probability faster at launch than <b>4k/π</b> per time unit. Aim right with the line at zero to reach that limit. This pulls A toward C and pushes B away from C. The same limit holds under gravity.</p>
             <button type="button" id="pushOrbit" class="action">Try this push on one triangle under gravity ↑</button>
           </div>
           <div>
-            <h3>What happens later?</h3>
-            <p>Here three equal masses are joined in pairs by ideal springs. The curves are exact for the Gaussian clouds we chose. Both start at 50% with the same slope. Match the spreads and watch what happens to the rest of the curves.</p>
-            <div class="readingLinks"><a href="__REPO__/docs/shape-response.md" class="textlink">The two numbers ↗</a><a href="#quantum" class="textlink">Try gravity ↓</a></div>
+            <h3>One optimum for every margin</h3>
+            <p>Three equal masses are joined by equal ideal springs. For this cloud the optimum holds across every time and all 21 coefficients of a quadratic phase at fixed energy. The controls explore two of those coefficients. Match the spreads to see the classical and quantum curves agree. With Newtonian gravity the optimum is open. A much stronger push, k = 25, guarantees over 99.35% at a zero margin by t = 0.040 in the stated units.</p>
+            <div class="readingLinks"><a href="__REPO__/docs/focus.md" class="textlink">Sharp bound ↗</a><a href="__REPO__/docs/focus-gravity.md" class="textlink">Bounds under gravity ↗</a></div>
           </div>
         </div>
       </section>
