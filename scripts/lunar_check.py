@@ -61,25 +61,47 @@ def reference():
     return dict(m=GM, x=data["x"], v=data["v"]), data["moon_from_earth_km"]
 
 
-def predict(initial, steps_per_day=96):
-    """Only initial conditions enter this function. No reference data are used."""
+def sample(initial, epochs, steps_per_day=96):
+    """Return Moon-from-Earth positions and velocities at given elapsed TDB seconds.
+
+    Only the initial state enters the integration. Read fractional steps from
+    the last grid state so sampling never changes any later prediction.
+    """
     state = tr.State.from_model(tr.model_for(initial))
-    r, v = state.edges[0], state.rates[0]
     mu = state.m[1]+state.m[2]
     if not isinstance(steps_per_day, int) or steps_per_day < 24:
         raise ValueError("use at least 24 steps per day")
     dt = DAY/steps_per_day
-    segments = [dt*c for c in (WEIGHT, 1-2*WEIGHT, WEIGHT)]
-    results = []
-    for _ in range(30):
-        for _ in range(steps_per_day):
-            for h in segments:
-                state = state.step(h)
-                v = tr.add(v, tr.scale(r, -h*.5*mu/tr.norm(r)**3))
-                r = tr.add(r, tr.scale(v, h))
-                v = tr.add(v, tr.scale(r, -h*.5*mu/tr.norm(r)**3))
-        results.append((r, state.edges[0]))
-    return results
+    weights = (WEIGHT, 1-2*WEIGHT, WEIGHT)
+
+    def advance(current, span):
+        r, v, q = current
+        for weight in weights:
+            h = span*weight
+            q = q.step(h)
+            v = tr.add(v, tr.scale(r, -h*.5*mu/tr.norm(r)**3))
+            r = tr.add(r, tr.scale(v, h))
+            v = tr.add(v, tr.scale(r, -h*.5*mu/tr.norm(r)**3))
+        return r, v, q
+
+    grid = state.edges[0], state.rates[0], state
+    index = 0
+    previous = 0
+    for t in epochs:
+        if not previous <= t <= 366*DAY:
+            raise ValueError("use ordered epochs within a year of the start")
+        while (index+1)*dt <= t:
+            grid = advance(grid, dt)
+            index += 1
+        fraction = t-index*dt
+        r, v, q = advance(grid, fraction) if fraction else grid
+        yield (r, v), (q.edges[0], q.rates[0])
+        previous = t
+
+
+def predict(initial, steps_per_day=96):
+    daily = sample(initial, (day*DAY for day in range(1, 31)), steps_per_day)
+    return [(two[0], three[0]) for two, three in daily]
 
 
 def errors(predicted, held_out):

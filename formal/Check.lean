@@ -9,7 +9,9 @@ import Direction
 import Camera
 import Plane
 import Mass
+import Range
 
+#print axioms PairMotion.Range.worstCount
 #print axioms PairMotion.Mass.identifiable
 #print axioms PairMotion.Mass.radiusBound
 #print axioms PairMotion.Plane.sideLaw

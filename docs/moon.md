@@ -2,6 +2,8 @@
 
 [Rotate the orbits](https://hendler.github.io/threebody/#moon) · [Inputs and reference](../examples/horizons-2025.json) · [Python comparison](../scripts/lunar_check.py) · [Tests](../scripts/test_pair_moon.py)
 
+**What is the reference?** This replay measures 3D agreement with JPL Horizons. To check our forecasts and JPL against measured round-trip times, see the [Grasse laser comparison](laser.md). A laser range constrains only one direction.
+
 The Earth can sit still **on the screen** while the Sun pulls on it. In a frame following Earth, the Moon's acceleration includes the difference between the Sun's pulls on the Moon and Earth. Ignoring the Sun loses that difference.
 
 Start with the same Earth and Moon position and velocity on January 1, 2025. Predict forward without correcting the trajectories. Measure the three-dimensional separation between our Moon-from-Earth vector and the corresponding [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) vector. A miss along the orbit counts even if the Earth–Moon distance happens to agree.

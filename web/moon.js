@@ -7,6 +7,7 @@ function moonLab(config) {
   const frames=math.january(initial), references=[frames[0].three,...check];
   const axis=cross(frames[0].three,sub(initial.v[2],initial.v[1]));
   const el=id=>document.getElementById(id);
+  const checks=[...document.querySelectorAll("#moon [data-day]")];
   const canvas=el("moonSky"),ctx=canvas.getContext("2d");
   const scene=orbitScene(canvas,math,()=>{if (!pending) pending=requestAnimationFrame(render);});
   const colors={three:"#76edd0",two:"#ffab74"};
@@ -70,7 +71,8 @@ function moonLab(config) {
       const frame=frames[day*96], ref=references[day];
       el("twoError").textContent=km(norm(sub(frame.two,ref)));
       el("threeError").textContent=km(norm(sub(frame.three,ref)));
-      el("moonDate").textContent=day ? "Position error on January "+(day+1) : "Starting positions · January 1";
+      el("moonDate").textContent=day ? "Distance from JPL on January "+(day+1) : "Starting positions · January 1";
+      for (const button of checks) button.setAttribute("aria-pressed",String(Number(button.dataset.day)===day));
     }
     el("lunarDay").textContent="Jan "+(day+1);
     el("lunarSeek").value=String(day);
@@ -93,6 +95,7 @@ function moonLab(config) {
   });
   el("earthView").addEventListener("click",()=>focus(false));
   el("moonView").addEventListener("click",()=>focus(true));
+  for (const button of checks) button.addEventListener("click",()=>clock.scrub(Number(button.dataset.day)));
   new ResizeObserver(()=>{scene.resize();render();}).observe(canvas);
   clock.draw();
 }

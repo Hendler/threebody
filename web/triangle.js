@@ -171,7 +171,45 @@ function triangleModel() {
     const sides=positive(a.map((x,i)=>beta[i]*mass+dot(x,s)/ss));
     return {paths,sides,mass};
   }
-  return {add,sub,mul,dot,cross,norm,unit,solve,absolute,acceleration,restore,geometry,momentum,january,weigh};
+
+  // Like scripts/weigh_triangle.py, take one Verlet step per saved frame.
+  // Only the first three timed positions enter this prediction.
+  function predictThree(samples,count) {
+    if (samples.length!==3 || !Number.isInteger(count) || count<0 || count>50000)
+      throw Error("Use three observations and a valid forecast length.");
+    const fit=weigh(samples), m=fit.sides;
+    if (!m || !count) return {fit};
+    const [left,middle,right]=samples, h=middle.t-left.t;
+    const v=right.x.map((x,i)=>mul(sub(x,left.x[i]),.5/h));
+    const origin=center(m,middle.x), velocity=center(m,v);
+    let r=two(middle.x), u=two(v), accel;
+    const predictions=[];
+    for (let i=1;i<=count+1;i++) {
+      const shortest=Math.min(...close(r).map(norm));
+      // The forecast uses a coarser step than the simulation. Don't report
+      // a maximum across an encounter with an unresolved close pass.
+      if (!(shortest>0 && h*h*total(m)<=.01*shortest**3 &&
+          h*Math.max(...close(u).map(norm))<=.1*shortest)) return {fit,unresolved:true};
+      [r,u,accel]=step(m,r,u,h,accel);
+      if (i===1) continue; // Third input frame, excluded from scoring.
+      const at=add(origin,mul(velocity,h*i));
+      predictions.push(restore(m,r).map(p=>add(p,at)));
+    }
+    return {fit,predictions};
+  }
+  function scoreThree(predictions,observed) {
+    if (!predictions.length || predictions.length!==observed.length) throw Error("Check forecast length.");
+    const lengths=x=>close(two(x)).map(norm);
+    let position=0,length=0;
+    predictions.forEach((x,i)=>{
+      const truth=observed[i], d=lengths(truth);
+      position=Math.max(position,...x.map((p,k)=>norm(sub(p,truth[k]))));
+      length=Math.max(length,...lengths(x).map((v,k)=>Math.abs(v-d[k])));
+    });
+    return {position,length};
+  }
+  return {add,sub,mul,dot,cross,norm,unit,solve,absolute,acceleration,restore,geometry,momentum,
+    january,weigh,predictThree,scoreThree};
 }
 
 if (typeof module!=="undefined") module.exports=triangleModel;

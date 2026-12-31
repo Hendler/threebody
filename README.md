@@ -1,6 +1,6 @@
 # Three bodies, one moving plane
 
-[**Run the 3D simulation**](https://hendler.github.io/threebody/) · [One-page paper](academic_paper.pdf) · [Full proof](docs/turning-plane.md) · [Lean](formal/README.md)
+[**Run the 3D simulation**](https://hendler.github.io/threebody/) · [Predict the Moon](https://hendler.github.io/threebody/#laser) · [Weigh the bodies](https://hendler.github.io/threebody/#weigh) · [One-page paper](academic_paper.pdf) · [Full proof](docs/turning-plane.md) · [Lean](formal/README.md)
 
 Three points make a triangle. Two arrows give you the whole triangle. Keep the arrows, how fast they change, and the motion of the center of mass. With the three masses, that's enough to follow every body in 3D.
 
@@ -28,13 +28,23 @@ This follows by subtracting the Newtonian accelerations of two bodies. The cente
 
 Newton's equations determine the motion from exact initial data between collisions. Chaos can amplify small errors. Brownian motion introduces random increments. The 3D experiment uses deterministic gravity alone, with no privileged body or extra spatial dimension.
 
-**Can three frames reveal the masses?** [Try an accelerating camera](https://hendler.github.io/threebody/#weigh). The paths bend, yet the sides still give the same estimates. Run `python3 -B scripts/weigh_triangle.py` or give it a CSV downloaded from the lab. It uses three frames of positions, then predicts the rest. The [derivation](docs/weighing.md) explains the ambiguous shapes and gives a sharp error bound for exact geometry and bounded acceleration errors.
+## Which orbit matches the laser measurements?
 
-## A test against the Moon
+[Replay a measured round trip](https://hendler.github.io/threebody/#laser). JPL DE440 matched the lunar laser data from Grasse more closely than our three-body model on **952 of 963** readings from 2024. The median absolute range miss was **2,722 km** with Earth and Moon alone, **70.8 m** with the Sun included and **0.44 m** with JPL DE440.
 
-[Play January 2025](https://hendler.github.io/threebody/#moon). Take only the starting positions, velocities and published gravity constants. After 30 days the two-body prediction of the Moon's position relative to Earth misses JPL Horizons by **19,815 km**. The three-body prediction that includes the Sun misses by **0.90 km**. Neither run gets corrections. The camera can follow Earth because the equations account for its acceleration too.
+Those scores use JPL starting positions and velocities each month. Choose **Start once on Jan 1** to see the three-body median miss grow to **224 m**. JPL comes closer on **960 of 963** readings in that comparison.
 
-This is one comparison against a reference ephemeris. [See all inputs, controls and limits](docs/moon.md), or run `python3 -B scripts/lunar_check.py` to score all 30 days offline.
+Laser timing measures range along one line of sight. Our approximate light-time calculation and surface geometry contribute to all three errors. [Check the measurements and limitations](docs/laser.md) or run `python3 -B scripts/laser_check.py` offline. Add `--one-start` for the January start.
+
+**Could those errors change the result?** Try the uncertainty slider. Even if each reported miss were off by 10 m, JPL would still come closer on at least **539 readings** with monthly starts. The [Lean proof](formal/Range.lean) checks why a gap larger than twice the allowance survives. The 10 m is a hypothetical test.
+
+[Play January 2025 in 3D](https://hendler.github.io/threebody/#moon) to isolate the effect of the Sun. After 30 days the predicted Moon position relative to Earth differs from JPL Horizons by **19,815 km** with two bodies and **0.90 km** with three. This [separate experiment](docs/moon.md) measures agreement with JPL, using no laser data. Run `python3 -B scripts/lunar_check.py` to reproduce it.
+
+## Can three frames reveal the masses?
+
+[Try an accelerating camera](https://hendler.github.io/threebody/#weigh). In the tumbling example the first three position samples give mass and velocity estimates that predict **538 later frames**. With a stationary camera the largest body position error is **0.000291** model units. With an accelerating camera it grows to **2.02**, while the largest side-length error stays at **0.000163**.
+
+This experiment uses synthetic positions without measurement noise. Run `python3 -B scripts/weigh_triangle.py` or give it an orbit CSV downloaded from the lab. The [derivation](docs/weighing.md) explains the ambiguous shapes and gives a sharp bound for exact geometry and bounded acceleration errors.
 
 ## A speed limit you can test
 

@@ -1,3 +1,10 @@
+.orbitIntro{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:14px 0 30px}
+.orbitIntro .intro{margin:0}
+.tryLinks{border-left:1px solid #bfcfc7;padding-left:clamp(18px,2vw,34px);flex:none}
+.tryLinks .kicker{display:block;color:var(--quiet);font-size:11px}
+.tryLinks>div{display:flex;gap:22px;margin-top:2px;color:var(--teal);font-size:15px;font-weight:600}
+.tryLinks a{padding-block:4px;text-decoration:none}
+.tryLinks a:hover{text-decoration:underline}
 .orbitLab{grid-template-columns:minmax(0,1fr) clamp(304px,26vw,362px)}
 .space{position:relative;flex:1;min-height:clamp(394px,34vw,510px);background:#0e2634}
 #space{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
@@ -55,11 +62,52 @@
 .sideLegend b{font-weight:400}
 .how .data{padding:26px;border:1px solid #dce1da;border-radius:14px;background:#fcfdf9}
 .how .inset{background:#e6f0e9;border-color:#d4e0d9}
-.estimate{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(32px,7.2vw,114px);align-items:start;padding-bottom:30px}
+#laser,.estimate{align-items:center}
 .estimate a.action{text-decoration:none}
 .estimate table{margin-top:12px}
 .estimate tbody th{color:var(--teal)}
 .estimate td{overflow-wrap:anywhere}
+.estimate .actions{margin-bottom:18px}
+.estimate p.fine,#laser p.fine{font-size:14px}
+#forecastCheck{margin-top:20px;border-top:1px solid var(--rule);padding-top:18px}
+#forecastCheck b{font-size:clamp(19px,2vw,26px)}
+#forecastCheck .errors{gap:clamp(18px,4vw,60px)}
+.datePicks{display:flex;gap:5px;margin:10px 0 18px}
+.datePicks button{font-size:14px;padding:6px 12px;border:1px solid #bacbc3;border-radius:6px}
+.datePicks button:hover{background:white}
+.datePicks button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+#laserScores td{white-space:nowrap}
+#laser th,#laser td{padding:8px 0 8px 6px}
+#laser th:first-child{padding-left:0;width:40%}
+.laserStart{margin-bottom:12px}
+.laserStart .segment{background:#e3ebe6;margin-top:0}
+#laserScores td:nth-child(2){color:var(--teal);font-weight:600}
+#laser #laserVerdict{color:var(--ink);font-weight:600;margin-top:14px}
+.readingLinks{display:flex;gap:6px 20px;flex-wrap:wrap}
+#laserCsv,#showException{text-decoration:underline;text-underline-offset:4px;color:var(--teal)}
+#laserCsv:hover,#showException:hover{text-decoration-thickness:2px}
+#laser th+th{width:30%}
+.pulseStage #pulsePlay{padding-inline:9px;white-space:nowrap}
+.pulseStage{background:radial-gradient(ellipse at 28% 17%,#1a4050,#0e2330 77%)}
+.laserPlayground{min-width:0}
+.allowance{margin-top:22px}
+.allowance label{font-weight:550;cursor:pointer}
+.allowance strong{color:var(--teal);white-space:nowrap;font-variant-numeric:tabular-nums}
+#missAllowance{height:36px}
+#laser #guarantee{margin:0}
+#laser .allowance p+p{margin:4px 0 0;color:var(--quiet)}
+.reading{padding:24px 28px 18px;color:#d1e3e7}
+.reading .bar{font-variant-numeric:tabular-nums;font-size:14px;gap:9px}
+#laserIndex{white-space:nowrap}
+#laserScene{width:100%;display:block;margin:14px 0 23px;max-height:240px}
+#laserScene text{font-size:14px;fill:#e4f5fa}
+#lightSpot{transform:translate(82px,79px)}
+.measured strong{display:block;color:var(--foam);font:550 clamp(18px,1.9vw,26px)/1.45 ui-monospace,monospace;letter-spacing:-1px}
+.measured div+div{text-align:right}
+.pulseStage .reading p{color:#bad0d6;font-size:13px;line-height:1.4;margin:12px 0 0}
+.pulseStage .transport{gap:10px}
+#previousLaser,#nextLaser{width:34px;height:42px;font-size:26px;line-height:1}
+#laserSeek{--fill:#77e4cb;--rest:#49606a;background-size:100% 3px}
 .movingObserver{display:flex;align-items:center;gap:10px;font-weight:550;font-size:15px;cursor:pointer;margin:18px 0}
 .movingObserver input{margin:0;width:18px;height:18px;accent-color:var(--teal);flex:none}
 .simpleRule{display:flex;gap:18px;justify-content:center;align-items:center;color:var(--teal);
@@ -78,7 +126,11 @@
   .simpleRule{font-size:17px}
 }
 @media(max-width:900px){
-  .estimate{grid-template-columns:1fr;gap:20px}
+  .orbitIntro{display:block;margin-bottom:22px}
+  .tryLinks{border:0;padding:0;margin-top:8px}
+  .tryLinks .kicker{display:none}
+  #laser,.estimate{gap:20px}
+  .measured strong{font-size:clamp(18px,3.8vw,28px)}
   .orbitLab{grid-template-columns:1fr}
   .space{min-height:clamp(340px,58vw,468px)}
   .orbitPanel{display:grid;grid-template-columns:1fr 1fr;gap:16px 23px}
@@ -90,6 +142,12 @@
   .simpleRule{font-size:23px}
 }
 @media(max-width:660px){
+  .tryLinks>div{font-size:14px;gap:18px}
+  .reading{padding:19px 18px 14px}
+  .reading .bar{font-size:13px}
+  #laserScene text{font-size:17px}
+  #laserScene{margin:14px 0 19px}
+  .datePicks button{flex:1;font-size:13px;padding:7px 3px}
   .space{min-height:clamp(315px,86vw,400px)}
   .viewBar{top:10px;left:10px;right:10px}
   .viewBar>div{padding:2px}
@@ -126,6 +184,12 @@
   .views button:nth-child(2){flex:1.5}
 }
 @media(max-width:365px){
+  .laserStart .segment span{font-size:13px}
+  .tryLinks>div{font-size:13px;gap:12px}
+  .reading{padding-inline:12px}
+  .reading .bar{font-size:12px}
+  .measured strong{font-size:16px}
+  .pulseStage .transport{gap:5px}
   .viewBar{left:6px;right:6px}
   .viewBar button{font-size:11px;padding-inline:5px}
   .orbitLab .transport{gap:7px;padding-inline:10px}

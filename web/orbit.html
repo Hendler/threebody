@@ -1,7 +1,13 @@
     <section id="motion" aria-labelledby="title3d">
       <h1 id="title3d">Three bodies, <em>one moving plane.</em></h1>
-      <p class="intro">Each body pulls on the other two. Join the dots and watch the triangle tilt.<br class="wide">
-        Drag to look around. Choose <strong>Down the axis</strong> to see the gold line turn one way.</p>
+      <div class="orbitIntro">
+        <p class="intro">Each body pulls on the other two. Join the dots and watch the triangle tilt.<br class="wide">
+          Drag to look around. Choose <strong>Down the axis</strong> to see the gold line turn one way.</p>
+        <div class="tryLinks" role="navigation" aria-label="Try two experiments">
+          <span class="kicker">Try two experiments</span>
+          <div><a href="#laser">Predict the Moon ↓</a><a href="#weigh">Weigh the bodies ↓</a></div>
+        </div>
+      </div>
       <div class="lab orbitLab" id="simulation">
         <div class="stage">
           <div class="space">
@@ -84,77 +90,92 @@
           <p id="formNote" role="status">The CSV includes position and velocity in the original frame for each body.</p>
         </form>
       </details>
-      <section class="analysis how" id="idea">
+      <section class="limit how" id="laser" aria-labelledby="laserTitle">
         <div>
-          <p class="kicker">The whole system</p>
-          <h2>Two arrows are enough.</h2>
-          <p>Walk from A to B, then from B to C. The way home is already fixed. Keep the first two arrows and how fast they change. With the three masses, gravity tells you what happens next.</p>
-          <p>The center of mass coasts in a straight line. Add that motion back to the arrows and you have every position and velocity in ordinary 3D space.</p>
-          <p>Try following A, then B. The trails look different, but the distances stay the same. No body has a special place in the equations.</p>
-          <a class="textlink" href="__REPO__/docs/turning-plane.md">Read the equations and proof ↗</a>
+          <p class="kicker">Experiment 1 · Predict the Moon</p>
+          <h2 id="laserTitle">Which orbit fits the measurements?</h2>
+          <p>A telescope in Grasse, France, timed laser pulses bouncing off the Moon. We checked three predictions against all 963 Grasse measurements in the <a href="https://polac.obspm.fr/llrdatae.html">2024 archive</a>.</p>
+          <fieldset class="laserStart">
+            <legend class="sr">When to initialize the Newtonian orbits from JPL</legend>
+            <div class="segment">
+              <label><input id="monthlyStart" type="radio" name="laserStart" checked><span>Restart monthly</span></label>
+              <label><input id="annualStart" type="radio" name="laserStart"><span>Start once on Jan 1</span></label>
+            </div>
+          </fieldset>
+          <table aria-label="Absolute range errors by model">
+            <thead><tr><th scope="col">Model</th><th scope="col">Median miss</th><th scope="col">This reading</th></tr></thead>
+            <tbody id="laserScores"></tbody>
+          </table>
+          <p id="laserVerdict"><span aria-live="polite"></span> <button id="showException">See an exception</button></p>
+          <p class="fine"><span id="laserScope"></span> All three range errors include our approximate light-time calculation and atmospheric correction.</p>
+          <div class="readingLinks"><a href="__REPO__/docs/laser.md" class="textlink">Method and checks&nbsp;↗</a><button class="textlink" id="laserCsv">Download readings ↓</button></div>
         </div>
-        <div class="data shape">
-          <div class="bar"><h3>Side lengths</h3><span class="unit">Live · model units</span></div>
-          <svg id="sides" role="img" aria-label="Three side lengths over the simulated time. The vertical marker follows the player." viewBox="0 0 470 184"></svg>
-          <div class="sideLegend mono"><span>AB <b id="lenAB"></b></span><span>BC <b id="lenBC"></b></span><span>CA <b id="lenCA"></b></span></div>
-          <p class="fine">The arrows carry direction as well as length. Knowing only the lengths can leave two opposite spins looking identical.</p>
-        </div>
-      </section>
-      <details id="weigh">
-        <summary>Can three frames reveal the masses?</summary>
-        <div class="how estimate">
-          <div>
-            <p>Hide the masses and velocities. Use just the first three sets of 3D positions and their times. How much does each path bend?</p>
-            <p><strong>Sides</strong> uses the changing arrows between bodies. <strong>Paths</strong> uses the motion of each body and assumes the camera never accelerates.</p>
-            <label class="movingObserver"><input type="checkbox" id="accelerating"> Simulate an accelerating camera for these readings</label>
-            <div class="actions">
-              <button id="weighSwap" class="action">Try the equilateral orbit</button>
-              <a href="#simulation" class="action">View this orbit ↑</a>
+        <div class="laserPlayground">
+          <div class="stage controlled pulseStage">
+            <div class="reading">
+              <div class="bar"><span id="laserDate"></span><span id="laserIndex"></span></div>
+              <svg id="laserScene" viewBox="0 0 480 147" role="img" aria-label="A laser pulse travels from Grasse to a lunar reflector and returns. Schematic, with equal time for each leg.">
+                <defs>
+                  <radialGradient id="terra" cx=".81" cy=".34" r=".74"><stop stop-color="#74dccc"/><stop offset=".35" stop-color="#2f93ad"/><stop offset=".73" stop-color="#155277"/><stop offset="1" stop-color="#102a43"/></radialGradient>
+                  <radialGradient id="luna" cx=".24" cy=".25" r=".77"><stop stop-color="#fff6d6"/><stop offset=".55" stop-color="#ded6bf"/><stop offset="1" stop-color="#7e8192"/></radialGradient>
+                </defs>
+                <g fill="#b4cdd8" opacity=".5">
+                  <circle cx="105" cy="16" r="1"/><circle cx="150" cy="54" r=".8"/><circle cx="65" cy="23" r="1"/>
+                  <circle cx="16" cy="40" r="1.2"/><circle cx="295" cy="41" r="1"/><circle cx="249" cy="125" r=".7"/>
+                  <circle cx="341" cy="96" r=".9"/><circle cx="382" cy="9" r="1.2"/><circle cx="310" cy="130" r="1.1"/>
+                  <circle cx="202" cy="16" r=".9"/><circle cx="130" cy="118" r="1.2"/><circle cx="463" cy="30" r=".8"/>
+                </g>
+                <circle cx="43" cy="79" r="39" fill="url(#terra)" stroke="#75cde3"/>
+                <ellipse cx="43" cy="79" rx="18" ry="39" transform="rotate(18 43 79)" fill="none" stroke="#b5f2f040"/>
+                <path d="M7 66q30 26 72 25M24 46q24 21 56 20M6 91q26 18 54 21" fill="none" stroke="#b5f2f040"/>
+                <circle cx="438" cy="79" r="21" fill="url(#luna)"/>
+                <g fill="#78778346"><circle cx="448" cy="71" r="5"/><circle cx="433" cy="85" r="4"/><circle cx="431" cy="70" r="2.2"/></g>
+                <g fill="none" stroke="#79e4ce">
+                  <path d="M82 79H417" stroke-dasharray="3 5" opacity=".7"/>
+                  <path d="M222 67h37m-6-4 6 4-6 4M259 91h-37m6-4-6 4 6 4" opacity=".85"/>
+                </g>
+                <circle cx="82" cy="79" r="3.2" fill="white"/><circle cx="417" cy="79" r="3.2" fill="white"/>
+                <g id="lightSpot"><circle r="10" fill="#77ffdd55"/><circle r="4.5" fill="#94ffde"/></g>
+                <text x="43" y="140" text-anchor="middle">Grasse</text>
+                <text x="438" y="121" text-anchor="middle" id="reflector"></text>
+              </svg>
+              <div class="bar measured">
+                <div><span>Round trip</span><strong id="flightTime"></strong></div>
+                <div><span>Measured range</span><strong id="laserRange"></strong></div>
+              </div>
+              <p>Each reading combines many pulses. Range is half the distance light travels in that time. Replay uses the recorded time and a drawing with distances shortened.</p>
+            </div>
+            <div class="transport">
+              <button class="pairPlay" id="pulsePlay">Replay pulse</button>
+              <button id="previousLaser" aria-label="Previous laser reading">‹</button>
+              <div class="timeline"><input id="laserSeek" type="range" min="1" step="1" aria-label="Laser reading"></div>
+              <button id="nextLaser" aria-label="Next laser reading">›</button>
             </div>
           </div>
-          <div class="data" aria-live="polite">
-            <h3 id="weighName">Mass estimates</h3>
-            <table aria-labelledby="weighName">
-              <thead><tr><th scope="col">Body</th><th scope="col">Input</th><th scope="col">Sides</th><th scope="col">Paths</th></tr></thead>
-              <tbody id="estimates"></tbody>
-            </table>
-            <p class="fine" id="weighStory"></p>
-            <p class="fine">These are estimates from a noiseless simulation. Small position errors can swamp the result. <a href="__REPO__/docs/weighing.md">Check the limits&nbsp;↗</a></p>
+          <div class="allowance">
+            <label for="missAllowance">What if each miss is off by up to <strong id="allowanceValue">10 m</strong>?</label>
+            <input id="missAllowance" type="range" min="0" max="120" step="1" value="10" aria-label="Hypothetical uncertainty in each absolute miss, in metres" aria-describedby="guarantee">
+            <p class="fine" id="guarantee" aria-live="polite"></p>
+            <p class="fine">One miss could grow while the other shrinks. Only a lead larger than twice the allowance is safe.</p>
           </div>
-        </div>
-      </details>
-      <section class="limit how" id="turning">
-        <div>
-          <p class="kicker">A prediction you can check</p>
-          <h2>The line turns one way.</h2>
-          <p>Imagine a level table through the center of mass. Its upright axis is the total angular momentum, which stays fixed under gravity. The moving plane cuts this table along the gold line.</p>
-          <p>Look down the axis. In a genuinely 3D orbit, the line turns counterclockwise. It can speed up and slow down, but it cannot reverse. The stronger the spin and the tighter the group, the higher its minimum speed.</p>
-          <div class="actions">
-            <button id="above3d" class="action primary">Watch from above</button>
-            <button id="pass3d" class="action">See a lineup</button>
-          </div>
-        </div>
-        <div class="data inset">
-          <h3>How fast must it turn?</h3>
-          <div class="simpleRule"><span>Speed ≥</span><span><span>4 × angular momentum</span><span>total mass × longest side²</span></span></div>
-          <p>Speed means radians per time unit. The rule uses the magnitude of angular momentum about the center of mass. It applies between collisions, with no outside forces.</p>
-          <p id="example3d"></p>
-          <a href="academic_paper.pdf" class="textlink">See the one-page argument ↗</a>
         </div>
       </section>
       <section class="limit how" id="moon">
         <div>
-          <p class="kicker">A test against JPL · January 2025</p>
-          <h2>Where will the Moon be?</h2>
-          <p>Start with the positions and velocities on January 1. Predict the next 30 days with Earth and Moon alone, then include the Sun. Neither run gets a correction.</p>
-          <p>Here the camera follows Earth. Earth still moves. The Sun pulls Earth and the Moon by slightly different amounts, and that difference changes the forecast.</p>
-          <h3 id="moonDate">Position error on January 31</h3>
+          <p class="kicker">Orbit replay · January 2025</p>
+          <h2>What does the Sun change?</h2>
+          <p>Start from JPL’s January 1 positions and velocities. Predict the Moon’s position relative to Earth for 30 days without corrections. The Sun pulls on both bodies by slightly different amounts.</p>
+          <h3 id="moonDate">Distance from JPL on January 31</h3>
           <div class="errors">
             <span>Earth + Moon <b id="twoError"></b></span>
             <span>With the Sun <b id="threeError"></b></span>
           </div>
-          <p class="fine">The error is the 3D distance from JPL’s predicted Moon position relative to Earth. JPL Horizons is a reference model. This month alone cannot establish general accuracy.</p>
-          <a class="textlink" href="__REPO__/docs/moon.md">Check the inputs and results ↗</a>
+          <div class="datePicks" role="group" aria-label="Check a prediction date">
+            <button data-day="0">Jan 1</button><button data-day="7">Jan 8</button>
+            <button data-day="14">Jan 15</button><button data-day="30">Jan 31</button>
+          </div>
+          <p class="fine">Here we compare two predicted orbits with <a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a>. The numbers measure agreement in 3D. Only the <a href="#laser">laser test</a> above compares predictions with measurements.</p>
+          <a class="textlink" href="__REPO__/docs/moon.md">Check the inputs and results&nbsp;↗</a>
         </div>
         <div class="stage controlled">
           <div class="space lunar">
@@ -172,6 +193,71 @@
             <div class="timeline"><input type="range" min="0" max="30" step="1" value="30" id="lunarSeek" aria-label="Days since January 1, 2025"></div>
             <output id="lunarDay" class="mono time" for="lunarSeek" aria-live="off">Jan 31</output>
           </div>
+        </div>
+      </section>
+      <section class="limit how estimate" id="weigh" aria-labelledby="weighTitle">
+        <div>
+          <p class="kicker">Experiment 2 · Weigh the bodies</p>
+          <h2 id="weighTitle">What can three frames tell us?</h2>
+          <p>Hide the masses and velocities. Use only the first three sets of 3D positions and their times to estimate the masses, then predict the rest of the simulation.</p>
+          <p><strong>Sides</strong> tracks the arrows between bodies. <strong>Paths</strong> tracks each body and assumes the camera never accelerates.</p>
+          <label class="movingObserver"><input type="checkbox" id="accelerating"> Accelerate the camera</label>
+          <div class="actions">
+            <button id="weighSwap" class="action">Try the equilateral orbit</button>
+            <a href="#simulation" class="action">View this orbit ↑</a>
+          </div>
+          <p class="fine">This test uses simulated positions without measurement noise. Small position errors can distort the estimates. <a href="__REPO__/docs/weighing.md">Check the limits&nbsp;↗</a></p>
+        </div>
+        <div class="data" aria-live="polite">
+          <h3 id="weighName">Mass estimates</h3>
+          <table aria-label="Input masses and the two estimated mass triples">
+            <thead><tr><th scope="col">Body</th><th scope="col">Input</th><th scope="col">Sides</th><th scope="col">Paths</th></tr></thead>
+            <tbody id="estimates"></tbody>
+          </table>
+          <p class="fine" id="weighStory"></p>
+          <div id="forecastCheck" hidden>
+            <h3 id="forecastCount"></h3>
+            <div class="errors">
+              <span>Body position <b id="positionMiss"></b></span>
+              <span>Side length <b id="lengthMiss"></b></span>
+            </div>
+            <p class="fine">Maximum errors in model units using the masses from the sides. The later frames only score the prediction.</p>
+          </div>
+        </div>
+      </section>
+      <section class="analysis how" id="idea">
+        <div>
+          <p class="kicker">The whole system</p>
+          <h2>Two arrows are enough.</h2>
+          <p>Walk from A to B, then from B to C. The way home is already fixed. Keep the first two arrows and how fast they change. With the three masses, gravity tells you what happens next.</p>
+          <p>The center of mass coasts in a straight line. Add that motion back to the arrows and you have every position and velocity in ordinary 3D space.</p>
+          <p>Try following A, then B. The trails look different, but the distances stay the same. No body has a special place in the equations.</p>
+          <a class="textlink" href="__REPO__/docs/turning-plane.md">Read the equations and proof ↗</a>
+        </div>
+        <div class="data shape">
+          <div class="bar"><h3>Side lengths</h3><span class="unit">Live · model units</span></div>
+          <svg id="sides" role="img" aria-label="Three side lengths over the simulated time. The vertical marker follows the player." viewBox="0 0 470 184"></svg>
+          <div class="sideLegend mono"><span>AB <b id="lenAB"></b></span><span>BC <b id="lenBC"></b></span><span>CA <b id="lenCA"></b></span></div>
+          <p class="fine">The arrows carry direction as well as length. Knowing only the lengths can leave two opposite spins looking identical.</p>
+        </div>
+      </section>
+      <section class="limit how" id="turning">
+        <div>
+          <p class="kicker">A prediction you can check</p>
+          <h2>The line turns one way.</h2>
+          <p>Imagine a level table through the center of mass. Its upright axis is the total angular momentum, which stays fixed under gravity. The moving plane cuts this table along the gold line.</p>
+          <p>Look down the axis. In a genuinely 3D orbit, the line turns counterclockwise. It can speed up and slow down, but it cannot reverse. The stronger the spin and the tighter the group, the higher its minimum speed.</p>
+          <div class="actions">
+            <button id="above3d" class="action primary">Watch from above</button>
+            <button id="pass3d" class="action">See a lineup</button>
+          </div>
+        </div>
+        <div class="data inset">
+          <h3>How fast must it turn?</h3>
+          <div class="simpleRule"><span>Speed ≥</span><span><span>4 × angular momentum</span><span>total mass × longest side²</span></span></div>
+          <p>Speed means radians per time unit. The rule uses the magnitude of angular momentum about the center of mass. It applies between collisions, with no outside forces.</p>
+          <p id="example3d"></p>
+          <a href="academic_paper.pdf" class="textlink">See the one-page argument ↗</a>
         </div>
       </section>
       <div class="nextLab">

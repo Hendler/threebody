@@ -20,6 +20,10 @@ With no argument the script regenerates the same experiment locally. It reads ti
 
 The program infers the velocities too. Starting from that estimate it predicts the next 538 frames. The maximum over all bodies and held-out times of the Euclidean position error is about 0.000291 model units. This is a synthetic, noiseless test. The [Moon comparison](moon.md) is a separate forward prediction with known gravitational parameters.
 
+The browser also scores the largest absolute error in any of the three side lengths. It estimates the masses from the sides, obtains velocities by centered differences and takes one Verlet step per saved frame. Only the first three frames enter the estimate. Scoring begins at frame four. With the accelerating camera the positions move away from the predicted paths by as much as 2.017522 model units. The largest side-length error stays at 0.000163 in both runs. The camera offset cancels from both ends of every side. The raw orbit CSV uses the original frame.
+
+No forecast score is displayed when the individual masses are unresolved, there are no later frames, or a close encounter makes these coarse steps unreliable. The browser guard stops if the fastest relative speed times the sample interval exceeds one tenth of the shortest side, or the total mass times the squared interval exceeds one hundredth of its cube. It is a resolution check, separate from the mass uncertainty bound below.
+
 ## What is the camera doing?
 
 Changing the viewing angle in the animation never changes the recorded coordinates. In the [three-frame experiment](../web/triangle.js) the checkbox deliberately subtracts $(0.025t^2,0,0)$ from each measured position. This observer accelerates along $x$ at $0.05$ in model units. Each path picks up the same apparent acceleration. The directed sides cancel it.

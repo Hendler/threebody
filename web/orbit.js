@@ -1,3 +1,11 @@
+function saveTable(name,rows) {
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([[...rows,""].join("\n")],{type:"text/csv"}));
+  link.download=name;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+
 function startLab(config) {
   "use strict";
   const el=id=>document.getElementById(id);
@@ -15,6 +23,7 @@ function startLab(config) {
     if (!spin && !orbitReady) {
       try {
         motionLab(config.orbits);
+        laserLab(config.grasse);
         moonLab(config.january);
         orbitReady=true;
       }
@@ -135,20 +144,23 @@ function motionLab(cases) {
   }
   function weigh() {
     const moving=el("accelerating").checked;
-    const data=run.frames.slice(0,3).map(frame=>{
+    function observation(frame) {
       // The observer accelerates at 0.05 along x. Only its readings change.
       const offset=[moving ? .025*frame.t**2 : 0,0,0];
-      return {t:frame.t,x:math.absolute(run,frame).x.map(p=>math.sub(p,offset))};
-    });
+      return math.absolute(run,frame).x.map(p=>math.sub(p,offset));
+    }
+    const data=run.frames.slice(0,3).map(frame=>({t:frame.t,x:observation(frame)}));
     const table=el("estimates");
     table.replaceChildren();
+    el("forecastCheck").hidden=true;
     set("weighName",runName);
     set("weighSwap",choice.value==="ring" ? "Try the tumbling triangle" : "Try the equilateral orbit");
     if (data.length<3) {
       set("weighStory","This orbit stopped before it could record three frames.");
       return;
     }
-    const {sides,paths,equilateral,collinear,mass}=math.weigh(data);
+    const {fit,predictions,unresolved}=math.predictThree(data,run.frames.length-3);
+    const {sides,paths,equilateral,collinear,mass}=fit;
     for (let i=0;i<3;i++) {
       const row=table.insertRow(), header=document.createElement("th");
       header.scope="row";
@@ -166,6 +178,14 @@ function motionLab(cases) {
     else if (!sides || !paths) story="A dash means these readings could not resolve three positive masses.";
     else if (moving) story="The side estimates stay the same because a shared acceleration cancels.";
     if (moving) story+=" The camera accelerates by 0.05 along x. The path calculation mistakes this for gravity.";
+    if (unresolved) story+=" A close pass is too fast for a forecast at this frame rate.";
+    if (predictions) {
+      const {position,length}=math.scoreThree(predictions,run.frames.slice(3).map(observation));
+      set("forecastCount","Next "+predictions.length+" frames");
+      set("positionMiss",position.toFixed(6));
+      set("lengthMiss",length.toFixed(6));
+      el("forecastCheck").hidden=false;
+    }
     set("weighStory",story);
   }
   function load(input,autoplay,custom=false) {
@@ -180,7 +200,7 @@ function motionLab(cases) {
     set("formNote",run.warning || "The CSV includes position and velocity in the original frame for each body.");
     set("orbitName",custom ? "Custom" : "Orbit");
     runName=custom ? "Custom orbit" : cases[choice.value].name;
-    if (el("weigh").open) weigh();
+    weigh();
     writeInputs(input);
     updateOptions();
     plot();
@@ -211,11 +231,7 @@ function motionLab(cases) {
       return [frame.t,...run.m.flatMap((mass,i)=>[mass,...x[i],...v[i]]),
         frame.plane.rate,frame.plane.floor,frame.angle].join(",");
     });
-    const link=document.createElement("a");
-    link.href=URL.createObjectURL(new Blob([[headers.join(","),...rows,""].join("\n")],{type:"text/csv"}));
-    link.download="threebody-orbit.csv";
-    link.click();
-    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+    saveTable("threebody-orbit.csv",[headers.join(","),...rows]);
   }
 
   for (const [key,data] of Object.entries(cases)) choice.add(new Option(data.name,key));
@@ -263,7 +279,6 @@ function motionLab(cases) {
   el("closer").addEventListener("click",()=>scene.magnify(1.22));
   el("farther").addEventListener("click",()=>scene.magnify(1/1.22));
   el("trackCsv").addEventListener("click",csv);
-  el("weigh").addEventListener("toggle",()=>{if (el("weigh").open) weigh();});
   el("accelerating").addEventListener("change",weigh);
   el("weighSwap").addEventListener("click",()=>{
     choice.value=choice.value==="ring" ? "tilt" : "ring";

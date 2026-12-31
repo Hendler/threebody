@@ -102,6 +102,40 @@ console.log(JSON.stringify(JSON.parse(require("fs").readFileSync(0,"utf8")).map(
         self.assertEqual(result, altered)
         self.assertAlmostEqual(miss, 2)
 
+    @unittest.skipUnless(shutil.which("node"), "Node needed to check the browser forecast")
+    def test_browser_predicts_from_three_and_scores_the_rest(self):
+        frames = list(wt.example())
+        _, count, peak = wt.check(frames)
+        js = """
+const m = require("./web/triangle.js")();
+const data = JSON.parse(require("fs").readFileSync(0,"utf8"));
+const results=[0,.05].map(a=>{
+  const points=data.map(([t,x])=>({t,x:x.map(p=>m.sub(p,[a*t*t/2,0,0]))}));
+  const predictions=m.predictThree(points.slice(0,3),points.length-3).predictions;
+  const later=points.slice(3).map(p=>p.x);
+  const errors=m.scoreThree(predictions,later);
+  later.at(-1).forEach(p=>{p[0]+=10;});
+  return {errors,count:predictions.length,altered:m.scoreThree(predictions,later)};
+});
+console.log(JSON.stringify(results));
+"""
+        data = subprocess.run(
+            ["node", "-e", js],
+            cwd=Path(__file__).resolve().parents[1],
+            check=True,
+            text=True,
+            input=json.dumps(frames),
+            capture_output=True,
+            timeout=10,
+        )
+        normal, moving = json.loads(data.stdout)
+        self.assertEqual(normal["count"], count)
+        self.assertAlmostEqual(normal["errors"]["position"], peak, delta=1e-8)
+        self.assertAlmostEqual(normal["errors"]["length"], 0.000163145, delta=1e-8)
+        self.assertGreater(normal["altered"]["position"], 9.99)
+        self.assertAlmostEqual(normal["errors"]["length"], moving["errors"]["length"], delta=1e-8)
+        self.assertAlmostEqual(moving["errors"]["position"], 2.017522, delta=0.00001)
+
     def test_when_a_second_shape_is_necessary(self):
         m = [1, 2, 4]
 

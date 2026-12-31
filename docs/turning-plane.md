@@ -34,7 +34,7 @@ The same linear formula recovers velocities. The state is twelve relative number
 
 Changing any mass or starting velocity predicts a new orbit without fitting a new force. Given exact initial data the equations determine one regular solution up to a singularity. They still require integration in general. Errors in initial data and numerical steps can grow. The separate [distance experiment](pair-motion.md) asks what can be inferred if parts of those data are missing.
 
-The same rule can also be used [in reverse to infer the three masses](weighing.md). The [Moon experiment](moon.md) tests a forward prediction given known gravity parameters.
+The same rule can also be used [in reverse to infer the three masses](weighing.md). The [laser comparison](laser.md) tests a forward prediction against measurements. The [January replay](moon.md) shows how solar gravity affects agreement with a reference orbit.
 
 ## The speed of the gold line
 

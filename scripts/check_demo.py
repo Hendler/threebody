@@ -76,21 +76,92 @@ def orbit(page):
     assert "line up" in at("#lineStory").text_content()
     assert "0.93" in at("#turnSpeed").text_content()
     at("#restore3d").click()
-    page.evaluate("location.hash = 'weigh'")
+    at(".tryLinks a[href='#laser']").click()
+    assert page.url.endswith("#laser")
+    assert "952 of 963" in at("#laserVerdict").text_content()
+    assert at("#laserScores tr:nth-child(2) td").all_text_contents() == ["70.8 m","184 m"]
+    assert at("#laserScores tr:nth-child(3) td").all_text_contents() == ["0.44 m","1.52 m"]
+    assert at("#laserRange").text_content() == "383,539.517 km"
+    assert at("#flightTime").text_content() == "2.5587002 s"
+    assert at("#reflector").text_content() == "Apollo 15"
+    assert "539 of 963" in at("#guarantee").text_content()
+    def allowance(metres, count):
+        at("#missAllowance").fill(str(metres))
+        text = at("#guarantee").text_content()
+        assert f"{2*metres} m on {count} of 963" in text
+        assert ("no longer" in text) == (count < 482)
+    allowance(35, 482)
+    allowance(36, 481)
+    allowance(0, 952)
+    allowance(10, 539)
+    at("#pulsePlay").click()
+    page.wait_for_function("""() => {
+      const p = document.getElementById('lightSpot');
+      return new DOMMatrix(getComputedStyle(p).transform).e > 100;
+    }""")
+    at("#nextLaser").click()
+    assert at("#pulsePlay").text_content() == "Replay pulse"
+    assert at("#laserSeek").input_value() == "930"
+    at("#previousLaser").click()
+    assert at("#laserSeek").input_value() == "929"
+    at("#annualStart").check()
+    assert "960 of 963" in at("#laserVerdict").text_content()
+    assert "824 of 963" in at("#guarantee").text_content()
+    allowance(111, 482)
+    allowance(112, 480)
+    allowance(10, 824)
+    assert "25 times" in at("#laserScope").text_content()
+    assert at("#laserScores tr").first.locator("td").all_text_contents() == ["—", "—"]
+    assert at("#laserScores tr:nth-child(2) td").all_text_contents() == ["224 m","230 m"]
+    at("#monthlyStart").check()
+    assert "952 of 963" in at("#laserVerdict").text_content()
+    at("#showException").click()
+    assert at("#laserSeek").input_value() == "321"
+    assert at("#laserScores tr:nth-child(2) td").last.text_content() == "0.11 m"
+    assert at("#laserScores tr:nth-child(3) td").last.text_content() == "0.13 m"
+    at("#laserSeek").press("Home")
+    assert at("#previousLaser").is_disabled()
+    at("#laserSeek").press("End")
+    assert at("#nextLaser").is_disabled()
+    assert at("#reflector").text_content() == "Lunokhod 2"
+    with page.expect_download() as download:
+        at("#laserCsv").click()
+    with download.value.path().open(newline="",encoding="utf-8") as f:
+        records = list(csv.DictReader(f))
+    assert len(records) == 963 and records[928]["round_trip_0.1ps"] == "25587002420808"
+    assert sum(row["one_start_earth_moon_m"]=="" for row in records)==25
+    assert abs(float(records[928]["measured_m"])-383539517.4293) < .0001
+    assert sum(abs(float(row["de440_m"])-float(row["measured_m"])) <
+               abs(float(row["sun_earth_moon_m"])-float(row["measured_m"])) for row in records) == 952
+    at(".tryLinks a[href='#weigh']").click()
+    assert page.url.endswith("#weigh")
     first = at("#estimates tr").first
     first.wait_for()
     assert first.locator("td").all_text_contents() == ["1", "0.999981", "0.999983"]
+    assert at("#forecastCount").text_content() == "Next 538 frames"
+    assert at("#positionMiss").text_content() == "0.000291"
+    assert at("#lengthMiss").text_content() == "0.000163"
     at("#accelerating").check()
     assert first.locator("td").all_text_contents() == ["1", "0.999981", "1.185905"]
+    assert at("#positionMiss").text_content() == "2.017522"
+    assert at("#lengthMiss").text_content() == "0.000163"
     at("#weighSwap").click()
     assert at("#scenario").input_value() == "ring"
     assert "total near 3.0000" in at("#weighStory").text_content()
+    assert at("#forecastCheck").is_hidden()
     at("#accelerating").uncheck()
     assert first.locator("td").all_text_contents() == ["1", "—", "0.999987"]
     at("#weighSwap").click()
     assert at("#scenario").input_value() == "tilt"
+    assert at("#forecastCheck").is_visible()
     assert at("#twoError").text_content() == "19,815 km"
     assert at("#threeError").text_content() == "0.90 km"
+    at("[data-day='7']").click()
+    assert at("#threeError").text_content() == "0.17 km"
+    assert at("[data-day='7']").get_attribute("aria-pressed") == "true"
+    at("[data-day='14']").click()
+    assert at("#twoError").text_content() == "19,433 km"
+    assert at("#threeError").text_content() == "0.64 km"
     at("#moonView").click()
     assert at("#moonView").get_attribute("aria-pressed") == "true"
     at("#lunarSeek").press("Home")

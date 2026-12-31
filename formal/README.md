@@ -19,6 +19,12 @@ The physical assumptions, differentiation, conservation, choice of coordinates, 
 
 [`Mass.identifiable`](Mass.lean) checks the necessary and sufficient condition for side accelerations to identify the three masses, for any collection of coordinates and times. `Mass.radiusBound` checks the scalar inequality for the mass error given the least-squares decomposition. [The inverse problem](../docs/weighing.md) explains that decomposition, sharpness, the geometric exceptions and the assumptions behind the three-frame estimates.
 
+## How many range comparisons survive errors?
+
+In the [lunar laser test](../docs/laser.md), each row lists two absolute misses. [`Range.worstCount`](Range.lean) proves a tight bound over any finite list. If each miss can change separately by at most $b$ while remaining nonnegative, the first model must win at least as many times as its lead exceeds $2b$. The proof also constructs a simultaneous choice of misses attaining the count, with ties excluded.
+
+[Grasse.lean](Grasse.lean) separately runs an executable `#guard` check on the 963 CSV records. It converts round-trip ticks and millimetre predictions to integer units of $1/(2\times 10^{13})$ metres and checks both starting rules at six allowances, including the two majority transitions. This calculation uses the archived numbers. The theorem takes bounds as hypotheses. Neither check establishes a real-world error allowance or certifies the original orbit calculation.
+
 ## Four readings and one push
 
 [Proof with calculus](../docs/four-readings.md) · [Physical assumptions](../docs/pulse-physics.md)

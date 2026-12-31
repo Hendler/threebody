@@ -3,7 +3,7 @@
 import math
 
 import forced_motion as fm
-import lunar_check
+import laser_check
 import triangle as tr
 
 
@@ -46,10 +46,14 @@ def main():
     print(rf"\def\sweep{{{rows[-1][1]:.1f}}}")
     print(rf"\def\sweepfloor{{{rows[-1][2]:.1f}}}")
     print(rf"\def\coarseSteps{{{steps}}}")
-    initial, jpl = lunar_check.reference()
-    miss = lunar_check.errors(lunar_check.predict(initial), jpl)
-    print(rf"\def\earthonly{{{miss[-1][0]:,.0f}}}")
-    print(rf"\def\withsun{{{miss[-1][1]:.2f}}}")
+    observations, estimates = laser_check.read_results()
+    errors = laser_check.residuals(observations, estimates)
+    two, three, jpl = laser_check.median_miss(errors)
+    print(rf"\def\readings{{{len(observations)}}}")
+    print(rf"\def\earthonly{{{two/1000:,.0f}}}")
+    print(rf"\def\withsun{{{three:.1f}}}")
+    print(rf"\def\jplrange{{{jpl:.2f}}}")
+    print(rf"\def\minwins{{{laser_check.guaranteed_wins(observations, estimates, 10)}}}")
     for col, key in [(1, "observed"), (2, "guarantee")]:
         print(rf"\def\{key}{{%")
         for row in rows[::steps//180]:
