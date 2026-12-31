@@ -5,7 +5,7 @@ function boot(config) {
   const physics = createPhysics(config);
   const plots = charts(physics);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const stage = document.querySelector(".stage");
+  const stage = document.querySelector("#experiment .stage");
   const seek = el("seek");
   const start = Number(seek.min), end = Number(seek.max);
   const signs = [1,-1];

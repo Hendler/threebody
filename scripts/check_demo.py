@@ -18,12 +18,105 @@ def load(page):
         page.goto(FILE.as_uri())
 
 
+def orbit(page):
+    at = page.locator
+    scene, play, seek = at("#space"), at("#run3d"), at("#seek3d")
+    assert at("#spin").is_hidden() and scene.is_visible()
+    assert at("#orbitWarning").is_hidden()
+    assert play.get_attribute("title") == "Play orbit"
+    assert at("#scenario option").count() == 4
+    assert float(at("#turnSpeed").text_content().split()[0]) > float(at("#turnFloor").text_content().split()[0])
+    play.click()
+    start = float(seek.input_value())
+    page.wait_for_function("s=>Number(document.querySelector('#seek3d').value) > s+.04", arg=start)
+    play.click()
+    before = seek.input_value()
+    lengths = at(".sideLegend").text_content()
+
+    # On a paused orbit, view changes affect the pixels and leave the data alone.
+    def pixels():
+        page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(0))))")
+        return scene.evaluate("e=>e.toDataURL()")
+
+    frame = pixels()
+    bounds = scene.bounding_box()
+    x, y = (bounds[k]+bounds[d]/2 for k, d in [("x","width"), ("y","height")])
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x+75, y+55, steps=4)
+    page.mouse.up()
+    assert frame != pixels()
+    assert at(".views [aria-pressed=true]").count() == 0
+    for key in ("ArrowUp", "ArrowLeft", "+", "-"):
+        frame = pixels()
+        scene.press(key)
+        assert frame != pixels()
+    for key in ("above", "edge", "face", "home"):
+        frame = pixels()
+        button = at(f'[data-view="{key}"]')
+        button.click()
+        assert frame != pixels() and button.get_attribute("aria-pressed") == "true"
+    for key in ("past", "plane", "triangle", "trails", "line", "labels"):
+        frame = pixels()
+        at("#"+key).click()
+        assert frame != pixels(), key
+        at("#"+key).click()
+    for i in (0, 1, 2, -1):
+        frame = pixels()
+        at(f'[name="follow"][value="{i}"]').check()
+        assert frame != pixels()
+    assert seek.input_value() == before and at(".sideLegend").text_content() == lengths
+    seek.press("End")
+    assert 582 < float(at("#sweep").text_content()[:-1]) < 584
+    for name in ("eight", "ring"):
+        at("#scenario").select_option(name)
+        assert at("#lineData").is_hidden()
+    at("#scenario").select_option("pass")
+    seek.press("Home")
+    assert "line up" in at("#lineStory").text_content()
+    assert "0.93" in at("#turnSpeed").text_content()
+    at("#restore3d").click()
+    at(".orbitCaption a").click()
+    at("#inputs3d").wait_for(state="visible")
+    at("#body0-0").fill("1.01")
+    at("#inputs3d [type=submit]").click()
+    assert at("#orbitName").text_content() == "Custom"
+    play.click()
+    with page.expect_download() as save:
+        at("#trackCsv").click()
+    with save.value.path().open(newline="", encoding="utf8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 541 and float(rows[0]["A_mass"]) == 1.01
+    assert abs(float(rows[0]["A_x"])+1) < 1e-12
+    assert all(float(row["line_rate"]) > float(row["lower_bound"]) for row in rows)
+    assert all(float(a["sweep_rad"]) < float(b["sweep_rad"]) for a, b in zip(rows, rows[1:]))
+    for j in (1, 2, 3):
+        at(f"#body0-{j}").fill(at(f"#body1-{j}").input_value())
+    at("#inputs3d [type=submit]").click()
+    assert "last valid orbit" in at("#formNote").text_content()
+    at("#undo3d").click()
+    assert at("#body0-0").input_value() == "1"
+    at("#above3d").click()
+    assert at('[data-view=above]').get_attribute("aria-pressed") == "true"
+    at("#pass3d").click()
+    assert at("#scenario").input_value() == "pass"
+    at("#restore3d").click()
+    for w in (1360, 910, 810, 660, 440, 390, 320):
+        page.set_viewport_size({"width":w,"height":900})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), w
+        assert scene.bounding_box()["height"] >= 300
+    page.set_viewport_size({"width":1360,"height":900})
+    at("#otherLab").click()
+    at("#spin").wait_for(state="visible")
+
+
 def check(page):
     errors, network = [], []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("request", lambda r: network.append(r.url) if r.url.startswith("http") else None)
     page.set_default_timeout(5000)
     load(page)
+    orbit(page)
     at = page.locator
     assert at("#error").is_hidden() and at("#play").get_attribute("title") == "Play simulation"
     assert at("#verdict").text_content() == "Signs resolved"
@@ -140,28 +233,37 @@ def check(page):
     page.wait_for_function("Number(document.querySelector('#seek').value) > -1.24")
     page.emulate_media(reduced_motion="reduce")
     page.wait_for_function("document.querySelector('#play').title === 'Play simulation'")
+    at(".back3d").click()
+    at("#space").wait_for(state="visible")
+    assert at("#spin").is_hidden()
     assert not errors and not network, (errors, network)
 
 
-def record(page, target):
+def record(page, target, *, motion=False):
     # Stream directly to ffmpeg. Never write individual frames to disk.
     page.set_viewport_size({"width": 1250, "height": 880})
     page.goto("about:blank")
     load(page)
-    stage = page.locator("#experiment .stage")
+    if motion:
+        stage = page.locator("#simulation .stage")
+        control = page.locator("#seek3d")
+    else:
+        page.locator("#otherLab").click()
+        stage = page.locator("#experiment .stage")
+        control = page.locator("#seek")
     stage.scroll_into_view_if_needed()
     bounds = stage.bounding_box()
     with TemporaryDirectory(dir=target.parent) as temp:
         result = Path(temp) / "spin.webp"
         cmd = ["ffmpeg", "-loglevel", "error", "-threads", "1", "-filter_threads", "1",
                "-f", "image2pipe", "-framerate", "12", "-i", "pipe:0", "-vf", "scale=760:-2",
-               "-threads", "1", "-c:v", "libwebp_anim", "-quality", "78", "-loop", "0", str(result)]
+               "-threads", "1", "-c:v", "libwebp_anim", "-quality", "60" if motion else "78", "-loop", "0", str(result)]
         with subprocess.Popen(cmd, stdin=subprocess.PIPE) as process:
             for i in range(81):
-                page.locator("#seek").evaluate("""(input,t)=>{
+                control.evaluate("""(input,t)=>{
                     input.value=t;
                     input.dispatchEvent(new Event('input'));
-                }""", (i-40)/32)
+                }""", .55+i*.06 if motion else (i-40)/32)
                 process.stdin.write(page.screenshot(clip=bounds, type="png"))
         if process.returncode:
             raise RuntimeError("ffmpeg failed")
@@ -177,8 +279,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", choices=["chromium", "webkit", "firefox"], default="chromium")
     parser.add_argument("--preview", type=Path, help="Write the README animation to a .webp file")
+    parser.add_argument("--orbit-preview", type=Path, help="Record the moving 3D triangle")
     args = parser.parse_args()
-    if args.preview and args.preview.suffix.lower() != ".webp":
+    if any(p and p.suffix.lower() != ".webp" for p in [args.preview, args.orbit_preview]):
         parser.error("choose a .webp file")
     if render().encode("utf-8") != FILE.read_bytes():
         parser.error("run just demo to rebuild the page")
@@ -190,6 +293,8 @@ def main():
         print(args.browser, "offline interactions, CSV, playback, layout and reduced motion OK")
         if args.preview:
             record(page, args.preview)
+        if args.orbit_preview:
+            record(page, args.orbit_preview, motion=True)
         browser.close()
 
 

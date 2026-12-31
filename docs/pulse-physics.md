@@ -1,6 +1,6 @@
 # What a radial push measures
 
-[Sampling theorem](four-readings.md) · [Simulation](../index.html) · [Reference code](../scripts/spin_probe.py) · [Perfect range example](../scripts/perfect_spin.py)
+[Sampling theorem](four-readings.md) · [Simulation](https://hendler.github.io/threebody/#spin) · [Reference code](../scripts/spin_probe.py) · [Perfect range example](../scripts/perfect_spin.py)
 
 ## Mechanics
 

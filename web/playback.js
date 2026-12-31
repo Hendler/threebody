@@ -1,7 +1,8 @@
-/* Both experiments share a clock. Stop requesting frames while offscreen,
+/* All experiments share a clock. Stop requesting frames while offscreen,
  * cap playback at 30 frames per second and respect reduced motion. */
 function playback({stage, seek, play, jump, output, reduced, speed, paint, label}) {
-  const start=Number(seek.min), end=Number(seek.max);
+  const start=Number(seek.min);
+  let end=Number(seek.max);
   let time=Number(seek.value);
   let playing=false, visible=false, request=0, last=0;
 
@@ -56,7 +57,7 @@ function playback({stage, seek, play, jump, output, reduced, speed, paint, label
   }
 
   play.addEventListener("click",()=>setPlaying(!playing));
-  jump.addEventListener("click",()=>scrub(0));
+  jump?.addEventListener("click",()=>scrub(0));
   seek.addEventListener("input",()=>scrub(Number(seek.value)));
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
@@ -66,5 +67,10 @@ function playback({stage, seek, play, jump, output, reduced, speed, paint, label
   reduced.addEventListener("change",()=>{if(reduced.matches)setPlaying(false);});
   window.addEventListener("pagehide",()=>cancelAnimationFrame(request));
   window.addEventListener("pageshow",refresh);
-  return {draw, setPlaying, scrub, replay, start, end, finished:()=>time===end};
+  function duration(value) {
+    end=value;
+    seek.max=String(end);
+    scrub(0);
+  }
+  return {draw, setPlaying, scrub, replay, duration, start, get end(){return end;}, finished:()=>time===end};
 }

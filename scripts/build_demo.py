@@ -8,6 +8,7 @@ from pathlib import Path
 import camera_clock as camera
 import perfect_spin as perfect
 import spin_probe as probe
+import triangle
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +17,8 @@ FILE = ROOT / "index.html"
 
 
 def configuration():
-    return {"medium": asdict(probe.system(1, air=True)), "jerk": probe.JERK,
+    return {"orbits": triangle.presets(),
+            "medium": asdict(probe.system(1, air=True)), "jerk": probe.JERK,
             "finiteJerk": probe.FINITE_JERK, "window": probe.WINDOW,
             "clock": {"examples": camera.examples(), "cap": camera.CAP, "six": camera.SIX,
                       "weights": camera.WEIGHTS, "rate": camera.RATE},
@@ -27,10 +29,14 @@ def render():
     html = (WEB / "index.template.html").read_text(encoding="utf-8")
     data = configuration()
     parts = {
-        "/*__STYLE__*/": (WEB / "style.css").read_text(encoding="utf-8"),
-        "/*__PHYSICS__*/": (WEB / "physics.js").read_text(encoding="utf-8"),
+        "<!--__ORBIT__-->": (WEB / "orbit.html").read_text(encoding="utf-8"),
+        "/*__STYLE__*/": "\n".join((WEB / name).read_text(encoding="utf-8")
+                                  for name in ("style.css", "orbit.css")),
+        "/*__PHYSICS__*/": "\n".join((WEB / name).read_text(encoding="utf-8")
+                                    for name in ("physics.js", "triangle.js")),
         "/*__APP__*/": "\n".join((WEB / script).read_text(encoding="utf-8")
-                                for script in ("view.js", "charts.js", "playback.js", "camera.js", "app.js")),
+                                for script in ("view.js", "charts.js", "playback.js", "camera.js",
+                                               "app.js", "scene.js", "orbit.js")),
         "/*__CONFIG__*/": json.dumps(data, separators=(",", ":"), allow_nan=False),
         "__JERK__": f"{data['jerk']:g}",
         "__FINITE_JERK__": f"{data['finiteJerk']:g}",

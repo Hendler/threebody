@@ -91,7 +91,7 @@ proof:
   cd formal
   export LEAN_PATH=../results/formal
   mkdir -p "$LEAN_PATH"
-  for unit in Dependence Separation Four OneBit Spin Mask Forecast Pulse FourReadings Moment Direction ShortPulse LongPulse Perfect Camera; do
+  for unit in Dependence Separation Four Plane OneBit Spin Mask Forecast Pulse FourReadings Moment Direction ShortPulse LongPulse Perfect Camera; do
     lean -j1 -DwarningAsError=true -o "$LEAN_PATH/$unit.olean" "$unit.lean"
   done
   lean -j1 -DwarningAsError=true Check.lean
@@ -112,3 +112,18 @@ paper: demo
   cp results/pair-paper/academic_paper.pdf .
 
 pair-paper: paper
+
+# Run explicitly after committing the regenerated lab and one-page paper.
+publish:
+  bash scripts/publish_pages.sh
+
+# The earlier angle measurement experiment remains reproducible.
+spin-paper:
+  #!/usr/bin/env bash
+  set -euo pipefail
+  export PATH="$PATH:/Library/TeX/texbin"
+  mkdir -p results/pair-paper
+  python3 -B scripts/spin_data.py > results/pair-paper/spin-values.tex
+  pdflatex -halt-on-error -interaction=nonstopmode -output-directory=results/pair-paper docs/archive/four-readings.tex
+  grep -q '(1 page,' results/pair-paper/four-readings.log
+  cp results/pair-paper/four-readings.pdf docs/archive/

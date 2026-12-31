@@ -1,101 +1,69 @@
-# Three bodies, four angle readings
+# Three bodies, one moving plane
 
-[**One-page paper**](academic_paper.pdf) · [**Download the offline simulation**](https://github.com/Hendler/threebody/raw/refs/heads/research/pair-motion/index.html) · [Full proof](docs/four-readings.md) · [Lean verification](formal/README.md)
+[**Run the 3D simulation**](https://hendler.github.io/threebody/) · [One-page paper](academic_paper.pdf) · [Full proof](docs/turning-plane.md) · [Lean](formal/README.md)
 
-Two triangles can spin in opposite directions while all three side lengths agree. How do you tell which way one is turning?
+Three points make a triangle. Two arrows give you the whole triangle. Keep the arrows, how fast they change, and the motion of the center of mass. With the three masses, that's enough to follow every body in 3D.
 
-**Push B away from A. Measure angle BAC twice before the middle of the push and twice after.** With bounded measurement error and a limit on how fast the remaining angular acceleration changes, those four readings can match the best worst-case accuracy of a continuous angle recording.
+[![A simulated triangle tumbles in 3D. Its plane cuts a fixed reference plane along the turning gold line.](docs/plane.webp)](https://hendler.github.io/threebody/)
 
-![Two gravity simulations rotate in opposite directions. At time zero B receives a radial velocity change. The angle at A opens in one trial and closes in the other.](docs/spin.webp)
+## Try it
 
-## Run the experiment
+Open the [live page](https://hendler.github.io/threebody/) or open [`index.html`](index.html) locally. It runs offline. No server, build, account or external script is needed.
 
-Open [`index.html`](index.html) in a browser from your checkout, or save the download above as `index.html` and open it locally. The animation, physics, plots and CSV export work offline in one file. No server or build is required. The paper link in the header opens the PDF beside the HTML in a checkout. The footer also links to the PDF on GitHub.
+1. Drag to look around. Toggle **Triangle**, **Plane** and **Past triangles** separately. At a straight lineup, the three positions alone no longer pick out a unique plane.
+2. Choose **Down the axis**. The gold line marks where the triangle's plane cuts the fixed plane perpendicular to total angular momentum. In a genuinely 3D orbit, it only turns counterclockwise from this view.
+3. Follow A, B or C. The paths look different, but the three lengths stay the same. Changing the camera leaves the prediction untouched.
+4. Try **Straight through** to see a lineup. Then try **Figure eight**. That orbit stays in one plane, so there is no unique gold line.
+5. Open **Starting positions, velocities and masses** to run your own system and download a CSV. The arrow keys orbit the camera and + or − zoom when the scene has focus.
 
-1. Select **No push** and replay. In a vacuum both angles stay at 60° while the triangles spin in opposite directions.
-2. Restore the push. The default estimates are about $+0.990$ and $-0.990$ rad per time unit. Their uncertainty is at most $0.567$. Neither interval contains zero, so both signs are clear.
-3. Change **Sampling** to 60 frames per time unit. The bound rises to $1.8108$ and no longer certifies the signs. At 240 it falls to $0.6228$. A fixed camera uses the best symmetric pair of frame offsets under this rule.
-4. Choose **Wind + lift** and **Try matched pulses**. Switch between a flat and a triangular push. The readings change, while the four sample times and the bound stay fixed.
-5. Under **A fixed camera clock**, pick any five of the eleven frames. The page finds two opposite spins that could give identical readings. Select **Use six decisive frames** to see where those motions separate.
-6. In **A perfect sensor**, play both controlled orbits. A shared controller cancels gravity and adds forces that keep every side length identical in both runs. Even perfect ranges can miss the sign in this wider class.
+## The entire model
 
-## The result in one line
-
-For a short push of strength $k$, with timing variance $\sigma^2$, angular error at most $\epsilon$ radians and a bound $M$ on the slope of the residual angular acceleration,
+Let $e_A=C-B$, $e_B=A-C$ and $e_C=-e_A-e_B$. These are directed sides in ordinary space. Write $f_i=e_i/|e_i|^3$ and $M=m_A+m_B+m_C$. The same equation works for every side,
 
 $$
-h=(3\epsilon/M)^{1/3},\qquad c=\sqrt{3(h^2+\sigma^2)},\qquad
-\text{read at } \pm(c-h),\ \pm(c+h),\qquad
-|\widehat\omega-\omega|\le Mc/k.
+\ddot e_i=G\big[m_i(f_A+f_B+f_C)-M f_i\big].
 $$
 
-The pulse is centered at zero, fits between the inner readings and satisfies $3\sigma^2\le h^2$. Its **detailed shape drops out**. The guarantee is sharp for each even profile in this class. For an impulse, reducing sensor error by a factor of eight halves the uncertainty. For a longer flat push lasting $2\delta$, even a perfect continuous angle history can leave uncertainty $M\delta/k$.
+This follows by subtracting the Newtonian accelerations of two bodies. The center of mass $R$ coasts in a straight line. Recover A by adding $(m_Ce_B-m_Be_C)/M$ to $R$, then follow the sides to B and C. The same formula recovers their velocities.
 
-The target $\omega$ is the angular speed of the ray from A to B **toward the ray from A to C**, evaluated at the center of the push. Both rays can be moving. [The proof](docs/four-readings.md) gives the estimator, longer-pulse timing and the matching examples. The lower bound applies to unknown forces satisfying the residual limit. A known force law, additional sensors or a statistical noise model may give more information. [The physics note](docs/pulse-physics.md) derives the demo's limits and explains how to use measured distances.
+Newton's equations determine the motion from exact initial data between collisions. Chaos can amplify small errors. Brownian motion introduces random increments. The 3D experiment uses deterministic gravity alone, with no privileged body or extra spatial dimension.
 
-**If only the sign is missing**, a guaranteed answer exists exactly when the known magnitude exceeds $Mc/k$. For possible spins $+1$ and $-1$ and the default impulse, an angle error cap of 5 microradians suffices. At 5.5 microradians even a continuous recording can be ambiguous. [Lean checks the strict threshold](formal/Direction.lean).
+## A speed limit you can test
 
-**What if a camera misses the optimal times?** In the [110-frame clock experiment](docs/camera.md), only eleven frames fall in the observation window. With a unit impulse, $M=108$, possible spins $\pm1$ and error up to one microradian, **exactly six frames are required** for a guaranteed sign decision. Every five-frame choice admits an indistinguishable pair. The six frames at indices $-3,-2,-1,1,2,3$ always suffice. [Lean checks the integer examples and the counting argument](formal/Camera.lean).
+Let $D$ be the longest side right now and $J$ the magnitude of angular momentum about the center of mass. In a nonplanar orbit with positive masses, the gold line turns at least
 
-**Research status.** Maneuvers for [angles-only navigation](https://doi.org/10.1109/TAES.2009.5259193) and [optimal differentiation with bounded noise](https://arxiv.org/abs/2111.12638) are established subjects. The proposed contribution is the four-reading result, the timing variance rule and the clock example with an exact sample count. Priority and real-world performance remain open.
+$$
+\frac{4J}{MD^2}\quad\text{radians per time unit.}
+$$
 
-## Reproduce the numbers
+The factor **4** is sharp. For fixed masses, replace $M/4$ in the denominator by $\max_i m_i(M-m_i)/M$. The [proof](docs/turning-plane.md) also gives the speed at a straight crossing and a deadline for a half-turn if a bound on the group's size holds.
 
-Use Python 3.11 or later. These calculations use the standard library and run locally on the CPU.
+In the default orbit, the line sweeps **582.6°** in nine time units. Integrating the minimum speed over that same run gives about **224.4°**. These are numerical measurements. The inequality follows independently from the geometry.
 
-```sh
-python3 -B scripts/spin_probe.py
-python3 -B scripts/spin_probe.py --air --duration .003
-python3 -B scripts/spin_probe.py --air --duration .004242640687119286 --profile tent
-python3 -B scripts/spin_probe.py --air --duration .020
-python3 -B scripts/camera_clock.py --frames -4 -3 -2 1 2
-python3 -B scripts/perfect_spin.py
-```
+**Research status.** Relative coordinates and the direction of precession are established results. See [Drory](https://arxiv.org/abs/2410.14737) and [Hsiang and Straume, equation 54](https://arxiv.org/pdf/math-ph/0608060#page=17). This note develops a direct proof, the sharp diameter bounds and the crossing formula. Priority for these refinements remains unverified.
 
-For your own short push, supply its full support width and timing variance about the centroid. This example assumes $k=1$, $M=144$ and $\epsilon=1$ microradian. Run it first to get the schedule, then append `--angles` followed by four readings in **radians**, in time order.
+## Reproduce and verify
+
+Python 3.11+ uses the standard library. The [two-arrow solver](scripts/triangle.py) integrates the two sides with velocity Verlet. Tests compare it to an independent [Cartesian solver](scripts/forced_motion.py) and the [browser implementation](web/triangle.js). The fixed-step solvers stop before close encounters they detect as too fast to resolve. Numerical error can still accumulate.
 
 ```sh
-python3 -B scripts/spin_probe.py --duration .004243 --variance 7.5e-7 --jerk 144 --noise 1
-```
-
-The simulator uses equal point masses with Newtonian gravity. Wind mode adds shear, linear drag and lift from a prescribed temperature gradient. It models the mechanical effect of the field without solving fluid flow or heat transport. The settings are dimensionless. The guarantee assumes exact timing and actuation and excludes integration and rounding errors.
-
-## Where the missing bit comes from
-
-Newton's equations are deterministic while a regular solution exists. Chaos can amplify small initial errors. Brownian motion is a stochastic model with random increments. This experiment shows a third issue. Different motions can give the same observations even with no randomness.
-
-For known point masses under gravity in 3D, suppose every labelled pair's squared distance, rate and second derivative are known exactly. [At most two distance histories](docs/pair-motion.md) fit for any number of bodies. **One bit** means one yes-or-no answer can settle the remaining choice after those measurements. In the triangle, that question can be the direction of spin. Unknown external forces change the problem.
-
-| Run | Question |
-|---|---|
-| `python3 -B scripts/pair_motion.py` | Which two motions fit nine exact measurements? |
-| `python3 -B scripts/many_body.py 4` | Can the ambiguity survive a fourth body outside the plane? |
-| `python3 -B scripts/range_snapshot.py` | How can [four moving anchors](docs/range-snapshot.md) replace a full distance table? |
-| `python3 -B scripts/anchor_probe.py 100` | Can [two pushes on four anchors](docs/pulse-physics.md#reconstruction-from-squared-distances) recover all 100 relative positions and velocities from 390 links and six exact curvature jumps? |
-| `python3 -B scripts/observation_time.py` | How long does [passive identification](docs/observation-time.md) take under noise? |
-| `python3 -B scripts/mask_spin.py` | [How much unknown acceleration](docs/masking.md) can hide a spin? See the [earlier one-page note](docs/archive/hiding-spin.pdf). |
-| `python3 -B scripts/forecast.py` | What [forecast accuracy](docs/forecast.md) is possible in wind with an uncertain force? Try `--horizon 0.05`. |
-
-## Verify and rebuild
-
-```sh
+python3 -B scripts/triangle.py --case tilt --steps 4320
+python3 -B scripts/triangle.py --case pass --csv > orbit.csv
 python3 -B -m unittest discover -s scripts -p 'test_pair*.py'
 just proof
 just paper
 ```
 
-The tests compare the independent Python and browser solvers when Node is available. `just proof` runs [Lean 4.37.1](formal/lean-toolchain) on one thread with the standard library. It checks the normalized minimax argument, the moment rule and other algebraic results. [Formal scope](formal/README.md) lists the calculus, physical assumptions and numerical work that remain outside Lean.
+- `just demo` rebuilds the standalone HTML from [web/](web/). `just paper` also regenerates the graph and the [one-page PDF](academic_paper.pdf) with pdfLaTeX, Latin Modern and TikZ.
+- `just proof` runs Lean 4.37.1 on one thread without Mathlib. The [formal scope](formal/README.md) lists the algebraic statements and their assumptions. Calculus, physical interpretation and numerical integration are separate.
+- Browser tests use Playwright. Run `python3 -B scripts/check_demo.py` with optional `--browser webkit` or `--browser firefox`. Add `--orbit-preview docs/plane.webp` to regenerate the animation with FFmpeg.
+- After committing the generated files, `just publish` publishes only the HTML, PDF and an empty `.nojekyll` to `origin/gh-pages`. GitHub Pages serves that branch from its root.
 
-`just paper` regenerates [the offline lab](index.html), runs the table experiments and builds [the PDF](academic_paper.pdf) from [LaTeX](academic_paper.tex) with pdfLaTeX, Latin Modern and TikZ. It checks that the paper is one page. Use `just demo` to rebuild only the lab from [`web/`](web/) and the shared model parameters. Build products stay under `results/`.
+## If you can only measure distances
 
-Optional browser tests require Playwright and a local browser installation. The preview also requires FFmpeg with animated WebP support.
+The [spin experiment](https://hendler.github.io/threebody/#spin) studies observations, including prescribed wind, drag and thermal lift. Two motions can have the same distances even if the underlying equations are deterministic. Under specified force and sensor bounds, a radial push and four angle readings can recover the missing direction. See the [experiment guide](docs/spin-lab.md), [earlier paper](docs/archive/four-readings.pdf) and [fixed-clock proof](docs/camera.md). Run `just spin-paper` to regenerate that paper.
 
-```sh
-python3 -B scripts/check_demo.py
-python3 -B scripts/check_demo.py --browser webkit
-python3 -B scripts/check_demo.py --browser firefox
-python3 -B scripts/check_demo.py --preview docs/spin.webp
-```
+For known point masses under gravity, exact labelled squared distances, first derivatives and second derivatives leave [at most two possible distance histories](docs/pair-motion.md). “One bit” means a single yes-or-no answer can settle which history applies. Other experiments cover [100-body reconstruction](docs/pulse-physics.md#reconstruction-from-squared-distances), [measurement time](docs/observation-time.md), [hidden spin](docs/masking.md) and [forecast accuracy under uncertain forces](docs/forecast.md).
 
 ## Rust simulator and equation discovery
 

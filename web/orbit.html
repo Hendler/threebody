@@ -1,0 +1,126 @@
+    <section id="motion" aria-labelledby="title3d">
+      <h1 id="title3d">Three bodies, <em>one moving plane.</em></h1>
+      <p class="intro">Each body pulls on the other two. Join the dots and watch the triangle tilt.<br class="wide">
+        Drag to look around. Choose <strong>Down the axis</strong> to see the gold line turn one way.</p>
+      <div class="lab orbitLab" id="simulation">
+        <div class="stage">
+          <div class="space">
+            <canvas id="space" tabindex="0" role="img" aria-label="The paths of three gravitating bodies in space" aria-describedby="gesture viewHelp"></canvas>
+            <div class="viewBar">
+              <div class="views" role="group" aria-label="Camera presets">
+                <button data-view="home" aria-pressed="true">3D view</button>
+                <button data-view="above" aria-pressed="false">Down the axis</button>
+                <button data-view="face" aria-pressed="false">Face-on</button>
+                <button data-view="edge" aria-pressed="false">Edge-on</button>
+              </div>
+              <div class="zoom">
+                <button id="closer" aria-label="Zoom in" title="Zoom in">+</button>
+                <button id="farther" aria-label="Zoom out" title="Zoom out">−</button>
+              </div>
+            </div>
+            <span id="gesture">Drag to orbit · Pinch to zoom</span>
+          </div>
+          <div class="transport">
+            <button id="run3d" class="play" aria-label="Play orbit" title="Play orbit">
+              <svg class="playIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4 20 12 7 20z"/></svg>
+              <svg class="pauseIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+            </button>
+            <button id="restart3d" title="Replay from start" aria-label="Replay orbit">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3.5 10.5a8.6 8.6 0 1 1 1.8 7.2M3.5 4.5v6h6"/></svg>
+            </button>
+            <div class="timeline">
+              <input type="range" min="0" max="9" value="0" step="any" id="seek3d" aria-label="Orbit time">
+            </div>
+            <output class="mono time" id="time3d" for="seek3d" aria-live="off">t 0.00</output>
+            <select id="speed3d" aria-label="Orbit playback speed">
+              <option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option>
+            </select>
+          </div>
+        </div>
+        <aside class="orbitPanel" aria-label="Orbit and display controls">
+          <div class="bar"><h2 id="orbitName">Orbit</h2><button class="reset" id="restore3d">Reset</button></div>
+          <select id="scenario" aria-label="Choose an orbit"></select>
+          <fieldset class="layers">
+            <legend>Show</legend>
+            <label><input type="checkbox" id="triangle" checked>Triangle</label>
+            <label><input type="checkbox" id="plane" checked>Plane</label>
+            <label><input type="checkbox" id="trails" checked>Trails</label>
+            <label><input type="checkbox" id="past">Past triangles</label>
+            <label><input type="checkbox" id="line" checked>Gold line</label>
+            <label><input type="checkbox" id="labels" checked>Labels</label>
+          </fieldset>
+          <fieldset>
+            <legend>Follow</legend>
+            <div class="segment">
+              <label><input type="radio" name="follow" value="-1" checked><span>Center</span></label>
+              <label><input type="radio" name="follow" value="0"><span>A</span></label>
+              <label><input type="radio" name="follow" value="1"><span>B</span></label>
+              <label><input type="radio" name="follow" value="2"><span>C</span></label>
+            </div>
+          </fieldset>
+          <div class="meter">
+            <div class="bar"><h3 id="meterTitle">Gold line</h3><output class="mono" id="sweep" aria-live="off"></output></div>
+            <p id="lineStory"></p>
+            <div id="lineData">
+              <div><span>Turning speed</span><b id="turnSpeed"></b></div>
+              <div><span>Lower bound</span><b id="turnFloor"></b></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <p id="orbitWarning" role="alert" hidden></p>
+      <div class="caption orbitCaption"><span id="viewHelp">The cross marks the center of mass. Use the arrow keys to orbit and + or − to zoom when the scene has focus.</span><a href="#initial">Change masses &amp; motion ↓</a></div>
+
+      <details id="initial">
+        <summary>Starting positions, velocities and masses</summary>
+        <form id="inputs3d">
+          <p>Choose any three starting points and velocities in 3D. The axes stay fixed as the camera turns. The simulation uses dimensionless units with G = 1.</p>
+          <div id="stateInputs"></div>
+          <div class="actions">
+            <button class="action primary" type="submit">Run these values</button>
+            <button class="action" type="button" id="undo3d">Restore orbit preset</button>
+            <button class="action" type="button" id="trackCsv">Download current run</button>
+          </div>
+          <p id="formNote" role="status">The CSV includes position and velocity in the original frame for each body.</p>
+        </form>
+      </details>
+      <section class="analysis how" id="idea">
+        <div>
+          <p class="kicker">The whole system</p>
+          <h2>Two arrows are enough.</h2>
+          <p>Walk from A to B, then from B to C. The way home is already fixed. Keep the first two arrows and how fast they change. With the three masses, gravity tells you what happens next.</p>
+          <p>The center of mass coasts in a straight line. Add that motion back to the arrows and you have every position and velocity in ordinary 3D space.</p>
+          <p>Try following A, then B. The trails look different, but the distances stay the same. No body has a special place in the equations.</p>
+          <a class="textlink" href="__REPO__/docs/turning-plane.md">Read the equations and proof ↗</a>
+        </div>
+        <div class="data shape">
+          <div class="bar"><h3>Side lengths</h3><span class="unit">Live · model units</span></div>
+          <svg id="sides" role="img" aria-label="Three side lengths over the simulated time. The vertical marker follows the player." viewBox="0 0 470 184"></svg>
+          <div class="sideLegend mono"><span>AB <b id="lenAB"></b></span><span>BC <b id="lenBC"></b></span><span>CA <b id="lenCA"></b></span></div>
+          <p class="fine">The arrows carry direction as well as length. Knowing only the lengths can leave two opposite spins looking identical.</p>
+        </div>
+      </section>
+      <section class="limit how" id="turning">
+        <div>
+          <p class="kicker">A prediction you can check</p>
+          <h2>The line turns one way.</h2>
+          <p>Imagine a level table through the center of mass. Its upright axis is the total angular momentum, which stays fixed under gravity. The moving plane cuts this table along the gold line.</p>
+          <p>Look down the axis. In a genuinely 3D orbit, the line turns counterclockwise. It can speed up and slow down, but it cannot reverse. The stronger the spin and the tighter the group, the higher its minimum speed.</p>
+          <div class="actions">
+            <button id="above3d" class="action primary">Watch from above</button>
+            <button id="pass3d" class="action">See a lineup</button>
+          </div>
+        </div>
+        <div class="data inset">
+          <h3>How fast must it turn?</h3>
+          <div class="simpleRule"><span>Speed ≥</span><span><span>4 × angular momentum</span><span>total mass × longest side²</span></span></div>
+          <p>Speed means radians per time unit. The rule uses the magnitude of angular momentum about the center of mass. It applies between collisions, with no outside forces.</p>
+          <p id="example3d"></p>
+          <a href="academic_paper.pdf" class="textlink">See the one-page argument ↗</a>
+        </div>
+      </section>
+      <div class="nextLab">
+        <div><p class="kicker">A separate experiment</p><h2>What if you can only measure distances?</h2></div>
+        <a class="action" href="#spin">Try the spin experiment →</a>
+      </div>
+    </section>

@@ -1,60 +1,55 @@
-"""Generate the one-page paper's numbers and plotted data from the simulator."""
+"""Recreate the turning-plane figure with the independent Python simulation."""
 
 import math
-from itertools import combinations
 
-import camera_clock as camera
-import perfect_spin
-import spin_probe as probe
+import forced_motion as fm
+import triangle as tr
+
+
+def track(case, steps):
+    model = tr.model_for(case)
+    run = tr.simulate(tr.State.from_model(model), case["duration"], steps)
+    dt = case["duration"]/steps
+    rows = []
+    previous = None
+    accumulated = minimum = 0.
+    for t, state in run:
+        sample = state.plane()
+        if not rows:
+            j = state.momentum()
+            axis = tr.scale(j, 1/tr.norm(j))
+        if not sample or not 0 < sample.floor <= sample.rate:
+            raise ValueError("missing plane or speed below lower bound")
+        if previous is not None:
+            a = tr.dot(previous.line, sample.line)
+            b = tr.dot(axis, tr.cross(previous.line, sample.line))
+            turn = math.atan2(2*a*b, a*a-b*b)/2
+            if not 0 < turn < .1:
+                raise ValueError("unresolved line rotation")
+            accumulated += turn
+            minimum += (previous.floor+sample.floor)*dt/2
+        rows.append((t, math.degrees(accumulated), math.degrees(minimum)))
+        previous = sample
+    return rows, state
 
 
 def main():
-    epsilon, k, m = 1e-6, 1.0, probe.FINITE_JERK
-    print(rf"\def\residualcap{{{m:g}}}")
-    print(rf"\def\floorval{{{perfect_spin.SPEED:g}}}")
-    examples = camera.examples()
-    choices = list(combinations(camera.FRAMES, 5))
-    if not all(any(camera.hides(row, times) for row in examples.values()) for times in choices):
-        raise ValueError("missing a five-frame counterexample")
-    bound = camera.six_bound()
-    print(rf"\def\choices{{{len(choices)}}}")
-    print(rf"\def\clockradius{{{bound.numerator}/{bound.denominator}}}")
-    print(r"\def\spinrows{%")
-    cases = [(r"Flat, $0.003$", "box", .003),
-             (r"Triangle, $0.003\sqrt2$", "tent", .003*math.sqrt(2)),
-             (r"Flat, $0.020$", "box", perfect_spin.DURATION)]
-    for n, (label, shape, width) in enumerate(cases):
-        plan = probe.schedule(k, epsilon, m, width, shape)
-        if n < 2:
-            blind = probe.moment_schedule(k, epsilon, m, .003**2/12, width/2)
-            if math.dist(plan.times, blind.times) > 1e-14 or abs(plan.error-blind.error) > 1e-12:
-                raise ValueError("short-pulse rule and full-profile schedules disagree")
-        values = []
-        for sign in (1, -1):
-            true = probe.actual_rate(sign, k, True, width, shape)
-            values.append(plan.estimate(probe.readings(plan, sign, air=True)))
-            if abs(values[-1]-true) > plan.error or (abs(values[-1]) > plan.error) != (n < 2):
-                raise ValueError("unexpected result in the paper experiment")
-        # Outward rounding for the guarantee. The estimates and times are approximate.
-        bound = math.ceil(plan.error*10000)/10000
-        print(rf"{label} & {plan.near:.6f} & {plan.far:.6f} & "
-              rf"${values[0]:+.4f}$ & ${values[1]:+.4f}$ & {bound:.4f} \\")
-    print("}")
-
-    # Dimensionless lower-bound curve for the flat member of the matched pair.
-    plan = probe.schedule(k, epsilon, m, cases[0][2])
-    h = plan.scale
-    a, b, d = plan.near/h, plan.far/h, plan.duration/(2*h)
-    print(rf"\def\inneroffset{{{a:.8f}}}\def\outeroffset{{{b:.8f}}}")
-    print(rf"\def\halfwidth{{{d:.8f}}}")
-    print(r"\def\wavepoints{%")
-    for i in range(-80, 81):
-        x = b*i/80
-        g = probe.extremal(x, d)[0]
-        if abs(g) > 1+1e-12:
-            raise ValueError("curve exceeds the sensor envelope")
-        print(f"({x:.7f},{g:.7f})")
-    print("}")
+    case = tr.presets()["tilt"]
+    steps = math.ceil(case["duration"]*60)*8
+    rows, last = track(case, steps)
+    refined, _ = track(case, 2*steps)
+    ref = fm.simulate_state(tr.model_for(case), case["duration"], 2160)
+    discrepancy = max(math.dist(a, b) for a, b in zip(ref[0], last.bodies()[0]))
+    if discrepancy >= .0001 or max(abs(a-b) for a,b in zip(rows[-1], refined[-1])) >= .01:
+        raise ValueError("check simulated orbit convergence before publishing")
+    print(rf"\def\sweep{{{rows[-1][1]:.1f}}}")
+    print(rf"\def\sweepfloor{{{rows[-1][2]:.1f}}}")
+    print(rf"\def\coarseSteps{{{steps}}}")
+    for col, key in [(1, "observed"), (2, "guarantee")]:
+        print(rf"\def\{key}{{%")
+        for row in rows[::steps//180]:
+            print(f"({row[0]:.3f},{row[col]:.4f})")
+        print("}")
 
 
 if __name__ == "__main__":

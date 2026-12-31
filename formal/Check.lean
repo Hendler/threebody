@@ -7,7 +7,16 @@ import LongPulse
 import Perfect
 import Direction
 import Camera
+import Plane
 
+#print axioms PairMotion.Plane.sideLaw
+#print axioms PairMotion.Plane.recover
+#print axioms PairMotion.Plane.normalSquare
+#print axioms PairMotion.Plane.nodeNumerator
+#print axioms PairMotion.Plane.diameterBound
+#print axioms PairMotion.Plane.massBound
+#print axioms PairMotion.Plane.oneWay
+#print axioms PairMotion.Plane.crossing
 #print axioms PairMotion.oneBit
 #print axioms PairMotion.spinSplit
 #print axioms PairMotion.maskCost

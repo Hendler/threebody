@@ -4,6 +4,19 @@ Run `just proof` at the repository root using `just` and Lean 4.37.1 (pinned in 
 
 [Check.lean](Check.lean) prints the kernel axiom dependencies of each main theorem. Expected output contains only `propext`, `Classical.choice` and `Quot.sound`. The proofs are generic over algebraic structures, including linearly ordered fields with the indicated instances. They apply in particular to real coordinates.
 
+## Three bodies, one moving plane
+
+[Mathematical proof](../docs/turning-plane.md) · [Plane.lean](Plane.lean) · [One page](../academic_paper.pdf)
+
+| Theorems in `PairMotion.Plane` | What the kernel checks |
+|---|---|
+| `sideLaw`, `recover` | Subtracting two body accelerations gives the side equation. Two sides and a weighted center recover a vertex. Each scalar identity applies to any spatial component and cyclic labeling. |
+| `normalSquare`, `nodeNumerator` | Given $q\cdot n=0$ and $q\cdot\dot n=-v\cdot n$, a body's contribution to the precession numerator is a square. Its contribution to the intersection direction projects as claimed. A triple product gives the angular numerator. |
+| `diameterBound`, `oneWay` | The weighted moment of three projected coordinates within $[-D/2,D/2]$ has square at most $MD^2 S/4$. With the rate equation and strict positivity hypotheses this gives $\dot\phi>0$ and $MD^2\dot\phi\ge4J$. |
+| `massBound`, `crossing` | Ordered projections and zero mean normal velocity imply the sharper mass-dependent inequality. The straight-line scalar identities imply $I\dot\phi=J$. |
+
+The physical assumptions, differentiation, conservation, choice of coordinates, sorting, extension of the normal through a lineup, sharp examples and time integration are in the mathematical proof. Lean checks the algebraic implications. It does not certify the orbit integrator or the browser.
+
 ## Four readings and one push
 
 [Proof with calculus](../docs/four-readings.md) · [Physical assumptions](../docs/pulse-physics.md)

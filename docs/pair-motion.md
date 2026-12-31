@@ -162,7 +162,7 @@ python3 scripts/observation_time.py
 python3 -B -m unittest discover -s scripts -p 'test_pair*.py' -v
 ```
 
-The three-body demo computes both endpoints from the first three rows of the table. The [independent Cartesian calculation](../scripts/test_pair_cartesian.py) differentiates the vector forces directly and advances a Taylor expansion. Tests check derivatives through order five, both trajectories at all 701 times against Cartesian motion and a half-step run (absolute tolerance $10^{-8}$ in squared distance), and the first distinguishable sample. The many-body demo is a forward example, with a small CLI range of 3–32 bodies. Use `just pair-paper` with pdfLaTeX, Latin Modern and TikZ to regenerate the [one-page PDF](../academic_paper.pdf) and numerical table.
+The three-body demo computes both endpoints from the first three rows of the table. The [independent Cartesian calculation](../scripts/test_pair_cartesian.py) differentiates the vector forces directly and advances a Taylor expansion. Tests check derivatives through order five, both trajectories at all 701 times against Cartesian motion and a half-step run (absolute tolerance $10^{-8}$ in squared distance), and the first distinguishable sample. The many-body demo is a forward example, with a small CLI range of 3–32 bodies. The [current paper](../academic_paper.pdf) treats the full 3D motion.
 
 ```python
 from scripts import pair_motion as pm

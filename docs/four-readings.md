@@ -1,6 +1,6 @@
 # Four angles recover a hidden spin
 
-[One-page paper](../academic_paper.pdf) · [Physics and simulator bounds](pulse-physics.md) · [Lean checks](../formal/README.md) · [Sampling code](../scripts/angle_recovery.py)
+[One-page paper](archive/four-readings.pdf) · [Physics and simulator bounds](pulse-physics.md) · [Lean checks](../formal/README.md) · [Sampling code](../scripts/angle_recovery.py)
 
 A camera sees the angle $\theta=\angle BAC$. How well can it measure the rotation of **one** ray, $AB$, when $AC$ can turn too? A radial push gives $AB$ a distinctive change in angular acceleration. The following result gives the best possible worst-case precision under explicit error limits. It also says **when to take the pictures**.
 
