@@ -46,7 +46,7 @@ def orbit(page):
     page.mouse.move(x+75, y+55, steps=4)
     page.mouse.up()
     assert frame != pixels()
-    assert at(".views [aria-pressed=true]").count() == 0
+    assert at("#simulation .views [aria-pressed=true]").count() == 0
     for key in ("ArrowUp", "ArrowLeft", "+", "-"):
         frame = pixels()
         scene.press(key)
@@ -76,6 +76,20 @@ def orbit(page):
     assert "line up" in at("#lineStory").text_content()
     assert "0.93" in at("#turnSpeed").text_content()
     at("#restore3d").click()
+    assert at("#twoError").text_content() == "19,815 km"
+    assert at("#threeError").text_content() == "0.90 km"
+    at("#moonView").click()
+    assert at("#moonView").get_attribute("aria-pressed") == "true"
+    at("#lunarSeek").press("Home")
+    assert at("#threeError").text_content() == "0 km"
+    at("#lunarSeek").press("ArrowRight")
+    assert at("#threeError").text_content() == "0.004 km"
+    at("#lunarPlay").click()
+    page.wait_for_function("Number(document.querySelector('#lunarSeek').value)>=2")
+    at("#lunarPlay").click()
+    at("#lunarSeek").press("End")
+    assert at("#threeError").text_content() == "0.90 km"
+    at("#earthView").click()
     at(".orbitCaption a").click()
     at("#inputs3d").wait_for(state="visible")
     at("#body0-0").fill("1.01")

@@ -26,8 +26,39 @@ function triangleModel() {
 
   function acceleration(m,r) {
     const f=close(r).map(x=>mul(x,1/(dot(x,x)*norm(x))));
-    const common=sum(f);
-    return r.map((_,i)=>sub(mul(common,m[i]),mul(f[i],total(m))));
+    // Cancel the shared term before evaluating very unequal masses.
+    return r.map((_,i)=>{
+      const j=(i+1)%3,k=(i+2)%3;
+      return sub(mul(add(f[j],f[k]),m[i]),mul(f[i],m[j]+m[k]));
+    });
+  }
+
+  function step(m,r,u,h,accel) {
+    const mid=drift(u,accel || acceleration(m,r),h/2);
+    const next=drift(r,mid,h), force=acceleration(m,next);
+    return [next,drift(mid,force,h/2),force];
+  }
+
+  // Only the initial state enters the prediction. Distances are km,
+  // velocities km/s and m contains each body's gravitational parameter.
+  function january({m,x,v}) {
+    const dt=900, weight=1/(2-Math.cbrt(2));
+    const pieces=[weight,1-2*weight,weight].map(k=>k*dt);
+    let r=two(x), u=two(v), accel, moon=r[0], speed=u[0];
+    const frames=[];
+    const halfKick=h=>mul(moon,-.5*h*(m[1]+m[2])/norm(moon)**3);
+    for (let i=0;i<=30*96;i++) {
+      frames.push({three:r[0],two:moon,sun:add(r[0],r[1])});
+      if (i===30*96) break;
+      // Same fourth-order composition of Verlet for both models.
+      for (const h of pieces) {
+        [r,u,accel]=step(m,r,u,h,accel);
+        speed=add(speed,halfKick(h));
+        moon=add(moon,mul(speed,h));
+        speed=add(speed,halfKick(h));
+      }
+    }
+    return frames;
   }
 
   function momentum(m,x,v) {
@@ -99,10 +130,7 @@ function triangleModel() {
       }
       if (i===count*substeps) break;
       // Velocity Verlet, two half kicks around one drift.
-      const mid=drift(u,accel || acceleration(m,r),dt/2);
-      r=drift(r,mid,dt);
-      accel=acceleration(m,r);
-      u=drift(mid,accel,dt/2);
+      [r,u,accel]=step(m,r,u,dt,accel);
     }
     return {frames,m,J,origin,velocity,scale,dt,warning,end:frames.at(-1).t};
   }
@@ -111,7 +139,7 @@ function triangleModel() {
     const origin=add(result.origin,mul(result.velocity,frame.t));
     return {x:frame.q.map(q=>add(q,origin)),v:frame.v.map(v=>add(v,result.velocity))};
   }
-  return {add,sub,mul,dot,cross,norm,unit,solve,absolute,acceleration,restore,geometry,momentum};
+  return {add,sub,mul,dot,cross,norm,unit,solve,absolute,acceleration,restore,geometry,momentum,january};
 }
 
 if (typeof module!=="undefined") module.exports=triangleModel;

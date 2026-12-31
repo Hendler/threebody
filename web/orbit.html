@@ -119,6 +119,38 @@
           <a href="academic_paper.pdf" class="textlink">See the one-page argument ↗</a>
         </div>
       </section>
+      <section class="limit how" id="moon">
+        <div>
+          <p class="kicker">A test against JPL · January 2025</p>
+          <h2>Where will the Moon be?</h2>
+          <p>Start with the positions and velocities on January 1. Predict the next 30 days with Earth and Moon alone, then include the Sun. Neither run gets a correction.</p>
+          <p>Here the camera follows Earth. Earth still moves. The Sun pulls Earth and the Moon by slightly different amounts, and that difference changes the forecast.</p>
+          <h3 id="moonDate">Position error on January 31</h3>
+          <div class="errors">
+            <span>Earth + Moon <b id="twoError"></b></span>
+            <span>With the Sun <b id="threeError"></b></span>
+          </div>
+          <p class="fine">The error is the 3D distance from JPL’s predicted Moon position relative to Earth. JPL Horizons is a reference model. This month alone cannot establish general accuracy.</p>
+          <a class="textlink" href="__REPO__/docs/moon.md">Check the inputs and results ↗</a>
+        </div>
+        <div class="stage controlled">
+          <div class="space lunar">
+            <canvas id="moonSky" tabindex="0" role="img" aria-label="Predicted lunar orbits with and without solar gravity. Drag to rotate or use the arrow keys."></canvas>
+            <div class="viewBar">
+              <div class="views" role="group" aria-label="Moon camera">
+                <button id="earthView" aria-pressed="true">Earth view</button>
+                <button id="moonView" aria-pressed="false">Moon close-up</button>
+              </div>
+            </div>
+            <div class="moonLegend"><span>● With Sun</span><span>○ Without Sun</span><span>· JPL daily</span></div>
+          </div>
+          <div class="transport">
+            <button id="lunarPlay" class="pairPlay">Play month</button>
+            <div class="timeline"><input type="range" min="0" max="30" step="1" value="30" id="lunarSeek" aria-label="Days since January 1, 2025"></div>
+            <output id="lunarDay" class="mono time" for="lunarSeek" aria-live="off">Jan 31</output>
+          </div>
+        </div>
+      </section>
       <div class="nextLab">
         <div><p class="kicker">A separate experiment</p><h2>What if you can only measure distances?</h2></div>
         <a class="action" href="#spin">Try the spin experiment →</a>

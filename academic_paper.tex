@@ -15,7 +15,7 @@
 \definecolor{mint}{HTML}{DBF1E9}
 \newcommand{\labeltext}[1]{{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{sea}#1}}
 \newcommand{\subhead}[1]{{\sffamily\bfseries\fontsize{14}{16}\selectfont #1\par}\vspace{5pt}}
-\newcommand{\divider}{\par\vspace{9pt}{\color{line}\hrule height .6pt}\vspace{9pt}}
+\newcommand{\divider}{\par\vspace{7pt}{\color{line}\hrule height .6pt}\vspace{7pt}}
 \newcommand{\repo}[2]{\href{https://github.com/Hendler/threebody/blob/research/pair-motion/#1}{\textbf{#2}}}
 \newcommand{\lab}{\href{https://hendler.github.io/threebody/}{\textbf{hendler.github.io/threebody}}}
 \pagestyle{empty}
@@ -50,9 +50,9 @@ Join three gravitating bodies to make a triangle. Its plane can tumble, yet the 
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}[c]{.602\linewidth}
-Work in the center-of-mass frame. Imagine a level table with the system's angular momentum $\mathbf J$ pointing up. Look down from $+\mathbf J$ and follow the gold line, counting each half-turn.\par
+Set a table through the center of mass, perpendicular to angular momentum $\mathbf J$. Look down from $+\mathbf J$.\par
 \vspace{6pt}
-\textbf{The bound.} Let $M$ be total mass, $J=|\mathbf J|$ and $D$ the longest side right now. In any genuinely spatial orbit the line turns counterclockwise at a rate of at least
+\textbf{The bound.} Let $M$ be total mass, $J=|\mathbf J|$ and $D$ the longest side. In a nonplanar orbit the gold line turns counterclockwise in radians per time unit, with
 \par\vspace{5pt}
 {\centering\color{sea}\Large $\displaystyle \dot\phi\ \ge\ \frac{4J}{MD^2}\,.$\par}
 \vspace{5pt}
@@ -64,7 +64,9 @@ Keep the sides $e_A=C-B$ and $e_B=A-C$ and their velocities. The third side is $
 \par\vspace{4pt}
 {\centering\color{sea}\large $\displaystyle \ddot e_i=G\big[m_i(f_A+f_B+f_C)-M f_i\big].$\par}
 \vspace{4pt}
-The center coasts. Add its position to $(m_C e_B-m_B e_C)/M$ to recover A, then follow the sides to B and C. Differentiation gives the velocities. No body is fixed and no extra spatial dimension is used.
+The center coasts. Add its position to $(m_C e_B-m_B e_C)/M$ to recover A, then follow the sides to B and C. Differentiation gives the velocities. No body is fixed and no extra spatial dimension is used.\par
+\vspace{5pt}
+{\small\repo{docs/moon.md}{A test with the Moon.} Start January 1, 2025 and predict 30 days without corrections. The Moon's position relative to Earth misses the \href{https://ssd.jpl.nasa.gov/horizons/}{JPL Horizons} ephemeris by \earthonly{} km with Earth and Moon alone, \withsun{} km with the Sun.\par}
 \divider
 \subhead{Why the line cannot stall}
 Write $q_i,v_i$ for positions and velocities relative to the center, $n$ for a unit normal to the moving plane, $w_i=v_i\cdot n$ and $d=\mathbf J\times n$ along the gold line. Since $q_i\cdot n=0$, we have $q_i\cdot\dot n=-w_i$. Expand $\mathbf J=\sum m_i q_i\times v_i$ in the azimuth formula to get

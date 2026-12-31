@@ -68,9 +68,10 @@ def pulls(edges):
 
 def acceleration(m, pair):
     f = pulls(close(pair))
-    common = add(add(f[0], f[1]), f[2])
-    return tuple(sub(scale(common, mass), scale(edge, sum(m)))
-                 for mass, edge in zip(m, f[:2]))
+    # Cancel m_i*f_i symbolically first. In a tight pair with a distant
+    # heavy third body, two large floating-point terms would nearly cancel.
+    return tuple(sub(scale(add(f[j], f[k]), m[i]), scale(f[i], m[j]+m[k]))
+                 for i, (j, k) in enumerate(PAIRS[:2]))
 
 
 def shift(points, velocities, dt):

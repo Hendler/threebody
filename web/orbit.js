@@ -13,7 +13,11 @@ function startLab(config) {
     document.querySelector(".skip").href=spin ? "#experiment" : "#simulation";
     if (spin && !spinReady) {boot(config);spinReady=true;}
     if (!spin && !orbitReady) {
-      try {motionLab(config.orbits);orbitReady=true;}
+      try {
+        motionLab(config.orbits);
+        moonLab(config.january);
+        orbitReady=true;
+      }
       catch(error) {
         el("orbitWarning").textContent="Could not open the 3D experiment. "+error.message;
         el("orbitWarning").hidden=false;

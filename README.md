@@ -28,6 +28,12 @@ This follows by subtracting the Newtonian accelerations of two bodies. The cente
 
 Newton's equations determine the motion from exact initial data between collisions. Chaos can amplify small errors. Brownian motion introduces random increments. The 3D experiment uses deterministic gravity alone, with no privileged body or extra spatial dimension.
 
+## A test against the Moon
+
+[Play January 2025](https://hendler.github.io/threebody/#moon). Take only the starting positions, velocities and published gravity constants. After 30 days the two-body prediction of the Moon's position relative to Earth misses JPL Horizons by **19,815 km**. The three-body prediction that includes the Sun misses by **0.90 km**. Neither run gets corrections. The camera can follow Earth because the equations account for its acceleration too.
+
+This is one comparison against a reference ephemeris. [See all inputs, controls and limits](docs/moon.md), or run `python3 -B scripts/lunar_check.py` to score all 30 days offline.
+
 ## A speed limit you can test
 
 Let $D$ be the longest side right now and $J$ the magnitude of angular momentum about the center of mass. In a nonplanar orbit with positive masses, the gold line turns at least

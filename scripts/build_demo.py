@@ -9,6 +9,7 @@ import camera_clock as camera
 import perfect_spin as perfect
 import spin_probe as probe
 import triangle
+import lunar_check
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,8 @@ FILE = ROOT / "index.html"
 
 
 def configuration():
-    return {"orbits": triangle.presets(),
+    initial, check = lunar_check.reference()
+    return {"orbits": triangle.presets(), "january": {"initial": initial, "check": check},
             "medium": asdict(probe.system(1, air=True)), "jerk": probe.JERK,
             "finiteJerk": probe.FINITE_JERK, "window": probe.WINDOW,
             "clock": {"examples": camera.examples(), "cap": camera.CAP, "six": camera.SIX,
@@ -36,7 +38,7 @@ def render():
                                     for name in ("physics.js", "triangle.js")),
         "/*__APP__*/": "\n".join((WEB / script).read_text(encoding="utf-8")
                                 for script in ("view.js", "charts.js", "playback.js", "camera.js",
-                                               "app.js", "scene.js", "orbit.js")),
+                                               "app.js", "scene.js", "moon.js", "orbit.js")),
         "/*__CONFIG__*/": json.dumps(data, separators=(",", ":"), allow_nan=False),
         "__JERK__": f"{data['jerk']:g}",
         "__FINITE_JERK__": f"{data['finiteJerk']:g}",

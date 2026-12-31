@@ -124,3 +124,25 @@
   .simpleRule{font-size:15px}
   .sideLegend{font-size:11.5px}
 }
+#moon{scroll-margin-top:12px;align-items:center}
+.errors{display:flex;gap:clamp(20px,3.1vw,50px);margin:12px 0 14px;font-size:14px}
+.errors span:first-child{color:var(--rust)}
+.errors span+span{color:var(--teal)}
+.errors b{display:block;font:600 clamp(22px,2.1vw,29px)/1.35 ui-monospace,monospace;letter-spacing:-1px}
+#moon .fine{font-size:14px}
+.lunar{min-height:clamp(345px,31vw,450px)}
+#moonSky{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#moonSky:active{cursor:grabbing}
+#moonSky:focus-visible{outline-offset:-4px}
+.moonLegend{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:19px;font-size:13px;font-weight:550;pointer-events:none;padding:15px 0 13px;background:linear-gradient(transparent,#0d202be8 33%)}
+.moonLegend span:first-child{color:var(--foam)}
+.moonLegend span:nth-child(2){color:var(--sun)}
+#lunarSeek{--fill:#77e4cb;--rest:#49606a}
+#lunarSeek::-webkit-slider-thumb{box-shadow:none;width:14px;height:14px}
+#lunarSeek::-moz-range-thumb{width:12px;height:12px}
+@media(max-width:900px){.lunar{min-height:clamp(325px,77vw,425px)}}
+@media(max-width:450px){
+  .moonLegend{font-size:11px;gap:12px}
+  .errors b{font-size:20px}
+  #lunarPlay{min-width:85px}
+}

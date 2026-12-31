@@ -107,26 +107,30 @@ function orbitScene(canvas, math, changed) {
     e.preventDefault();
   });
 
+  function projection(target,span) {
+    const focal=.385*Math.min(width,height)*zoom/span;
+    const distance=span*5.4;
+    const center=[width/2,height*.51];
+    ctx.drawImage(sky,0,0,width,height);
+    ctx.lineCap="round";
+    ctx.lineJoin="round";
+    return p=>{
+      const delta=sub(p,target), z=dot(delta,eye);
+      const k=focal/(1-z/distance);
+      return [center[0]+k*dot(delta,right),center[1]-k*dot(delta,up),z,k];
+    };
+  }
+
   function draw(run,index,options) {
     if (!sky || !width) return;
     const {frames,J,scale,m}=run, frame=frames[index], {q,plane}=frame;
     const target=q[options.follow] || zero;
     const span=scale*(options.follow<0 ? 1 : 1.85);
-    const focal=.385*Math.min(width,height)*zoom/span;
-    const distance=span*5.4;
-    const center=[width/2,height*.51];
+    const project=projection(target,span), focal=project(target)[3];
     // Translate every trail sample by the reference body's position at
     // that sample. In A's frame, A should leave a single stationary dot.
     const pastPoint=(sample,k)=>options.follow<0 ? sample.q[k] :
       add(target,sub(sample.q[k],sample.q[options.follow]));
-    const project=p=>{
-      const delta=sub(p,target), z=dot(delta,eye);
-      const k=focal/(1-z/distance);
-      return [center[0]+k*dot(delta,right),center[1]-k*dot(delta,up),z,k];
-    };
-    ctx.drawImage(sky,0,0,width,height);
-    ctx.lineCap="round";
-    ctx.lineJoin="round";
     function path(points,stroke,weight=1,alpha=1,fill=null) {
       ctx.beginPath();
       points.forEach((p,i)=>{ const [x,y]=project(p); if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y); });
@@ -244,5 +248,5 @@ function orbitScene(canvas, math, changed) {
       ctx.fillStyle="#d0e5e9";ctx.fillText("xyz"[i],cx+x*(size+9),cy+y*(size+9)+3);
     });
   }
-  return {resize,draw,view,magnify};
+  return {resize,draw,view,magnify,projection};
 }
