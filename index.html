@@ -904,6 +904,7 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
           <div class="readingLinks">
             <a class="textlink" href="shared-gravity.pdf">One-page proof ↗</a>
             <a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/jupiter.md">Inputs and checks ↗</a>
+            <a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/shared-gravity-history.md">What was already known? ↗</a>
           </div>
         </div>
         <div class="skyLab">
@@ -979,12 +980,13 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
           <p class="fine" id="skyMiss" aria-live="polite"></p>
           <details id="sharedRule">
             <summary>How good can one pull be?</summary>
-            <p class="fine">Draw a ball around the two moons. Divide its radius by the distance from its center to the Sun to get <i>r</i>. Divide the center’s solar pull by <strong>1 + r²</strong>. This gives the smallest possible worst relative error for one vector over the ball.</p>
+            <p class="fine">Draw a ball around the moons. Let <i>r</i> be its radius divided by the distance from its center to the Sun. For any multiple of the central pull, the worst relative error occurs at the nearest or farthest point. Pólya’s 1950 rule for numbers balances those two errors.</p>
             <div class="bar"><label for="skyRadius">Radius as a share of distance</label><output id="radiusValue" for="skyRadius"></output></div>
             <input id="skyRadius" type="range" min="0" max=".9" step=".000001" value=".25">
-            <div class="gapStats">
-              <span>Use this much pull<b id="sharedFraction"></b></span>
-              <span>Worst relative error<b id="sharedWorst"></b></span>
+            <p class="fine">Divide the pull at the center by <strong>1 + r²</strong> to use <strong id="sharedFraction"></strong> of it.</p>
+            <div class="gapStats" role="group" aria-label="Worst relative acceleration error">
+              <span>Copy center · worst error<b id="centerWorst"></b></span>
+              <span>Scale pull · worst error<b id="sharedWorst"></b></span>
             </div>
             <button id="jupiterSize" class="textlink">Try Jupiter’s widest start</button>
             <p class="fine">This bounds one source’s acceleration at an instant. An orbit can drift over time. The slider changes the example only.</p>
@@ -3122,6 +3124,7 @@ function jupiterLab(data) {
     el("radiusValue").textContent=pct(r,4);
     slider.setAttribute("aria-valuetext",pct(r,4));
     el("sharedFraction").textContent=pct(1/(1+r*r),5);
+    el("centerWorst").textContent=pct(r*(2+r),4);
     el("sharedWorst").textContent=pct(2*r/(1+r*r),4);
   }
   slider.addEventListener("input",()=>update(slider.valueAsNumber));
