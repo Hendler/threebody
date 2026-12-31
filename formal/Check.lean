@@ -11,11 +11,17 @@ import Plane
 import Mass
 import Range
 import Omission
+import Shared
 
 #print axioms PairMotion.Range.worstCount
 #print axioms PairMotion.Range.rangeSwap
 #print axioms PairMotion.Omission.pairContribution
 #print axioms PairMotion.Omission.shortArc
+#print axioms PairMotion.Shared.scoreIdentity
+#print axioms PairMotion.Shared.upper
+#print axioms PairMotion.Shared.lower
+#print axioms PairMotion.Shared.minimax
+#print axioms PairMotion.Shared.unique
 #print axioms PairMotion.Mass.identifiable
 #print axioms PairMotion.Mass.radiusBound
 #print axioms PairMotion.Plane.sideLaw

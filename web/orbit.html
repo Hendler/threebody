@@ -3,9 +3,9 @@
       <div class="orbitIntro">
         <p class="intro">Each body pulls on the other two. Join the dots and watch the triangle tilt.<br class="wide">
           Drag to look around. Choose <strong>Down the axis</strong> to see the gold line turn one way.</p>
-        <div class="tryLinks" role="navigation" aria-label="Try two experiments">
-          <span class="kicker">Try two experiments</span>
-          <div><a href="#laser">Predict the Moon ↓</a><a href="#weigh">Weigh the bodies ↓</a></div>
+        <div class="tryLinks" role="navigation" aria-label="Try three experiments">
+          <span class="kicker">Try three experiments</span>
+          <div><a href="#laser">The Moon ↓</a><a href="#jupiter">Jupiter ↓</a><a href="#weigh">Weigh bodies ↓</a></div>
         </div>
       </div>
       <div class="lab orbitLab" id="simulation">
@@ -262,9 +262,111 @@
           </div>
         </div>
       </section>
+      <section class="limit how" id="jupiter" aria-labelledby="jupiterTitle">
+        <div>
+          <p class="kicker">Experiment 2 · Jupiter</p>
+          <h2 id="jupiterTitle">Can two moons share one pull?</h2>
+          <p>When Io and Europa cross in the sky, telescopes can measure how far apart their centers appear. Try predicting that separation with Jupiter, its four largest moons and the Sun.</p>
+          <p>Six bodies make 15 pairs. Keep the 12 touching Jupiter, Io or Europa. Now Ganymede and Callisto miss the Sun’s pull. Choose <strong>Share Sun</strong> to give both moons a scaled copy of Jupiter’s solar acceleration.</p>
+          <table id="skyTable" aria-label="Sky errors in milliarcseconds for 100 observations">
+            <thead><tr><th scope="col">Model</th><th scope="col">Median miss</th><th scope="col">Worst gap to all 15</th></tr></thead>
+            <tbody id="skyScores"></tbody>
+          </table>
+          <p class="fine">The median compares each model with <a href="https://nsdb.imcce.fr/obsphe/obsphe-en/Jmu/phemu15-astrom.html">100 measured offsets</a> on 39 dates. The last column compares predictions. One mas is a milliarcsecond, a tiny angle.</p>
+          <p class="fine">Each month starts from JPL data. The catalogue derives positions from light curves. Small score differences cannot rank the orbits. Simply copying Jupiter’s pull also gives 51.47 mas.</p>
+          <div class="readingLinks">
+            <a class="textlink" href="shared-gravity.pdf">One-page proof ↗</a>
+            <a class="textlink" href="__REPO__/docs/jupiter.md">Inputs and checks ↗</a>
+          </div>
+        </div>
+        <div class="skyLab">
+          <label class="sr" for="skyEvent">Observation number, UTC date and observatory code</label>
+          <div class="eventChooser">
+            <button id="skyBack" aria-label="Previous observation">‹</button>
+            <select id="skyEvent"></select>
+            <button id="skyNext" aria-label="Next observation">›</button>
+          </div>
+          <fieldset>
+            <legend class="sr">Choose which forces to calculate</legend>
+            <div class="segment">
+              <label><input type="radio" name="skyMode" value="twelve" id="dropSolar"><span>Drop 3 pairs</span></label>
+              <label><input type="radio" name="skyMode" value="minimax" id="shareSolar" checked><span>Share Sun</span></label>
+              <label><input type="radio" name="skyMode" value="six" id="allSolar"><span>All 15</span></label>
+            </div>
+          </fieldset>
+          <div class="stage controlled" id="skyStage">
+            <div class="bar">
+              <strong id="skyOrder"></strong>
+              <time id="skyTime"></time>
+            </div>
+            <svg id="pairSky" viewBox="0 0 480 260" role="img" aria-label="Io and Europa projected on the sky. The dashed circle at time zero marks the measured foreground position.">
+              <defs>
+                <radialGradient id="ioShade" cx="36%" cy="29%" r="77%">
+                  <stop stop-color="#ffe9a6"/><stop offset=".56" stop-color="#eab352"/><stop offset=".87" stop-color="#a76025"/><stop offset="1" stop-color="#522d24"/>
+                </radialGradient>
+                <radialGradient id="iceShade" cx="35%" cy="28%" r="77%">
+                  <stop stop-color="#fff9e7"/><stop offset=".63" stop-color="#d0dfe4"/><stop offset=".88" stop-color="#8ca5b7"/><stop offset="1" stop-color="#35495d"/>
+                </radialGradient>
+                <clipPath id="roundMoon"><circle r="50"/></clipPath>
+                <g id="ioDisk" clip-path="url(#roundMoon)">
+                  <circle r="50" fill="url(#ioShade)"/>
+                  <path d="M-54-9L-34-7-24-24-5-17 8-28 25-12 42-10 34-23 9-41-30-39Z M-27 43L-25 27-5 13 16 22 38 10 44 23 9 40-5 33Z" fill="#ab4921" opacity=".25"/>
+                  <path d="M-49 7Q-25 19-9-1T45 8M-26-42Q-8-31 11-38M-9 48Q8 30 35 39" fill="none" stroke="#ffe293" opacity=".45" stroke-width="4"/>
+                  <g fill="#6a371e" opacity=".65"><circle cx="-24" cy="-16" r="3.8"/><circle cx="19" cy="9" r="6"/><circle cx="30" cy="-19" r="2"/><circle cx="-14" cy="26" r="2.5"/><circle cx="10" cy="-34" r="3.2"/></g>
+                </g>
+                <g id="europaDisk" clip-path="url(#roundMoon)">
+                  <circle r="50" fill="url(#iceShade)"/>
+                  <g fill="none" stroke="#8f5940" opacity=".58" stroke-width="1.1">
+                    <path d="M-36-47Q-20-23 0-16L27-8 49 24M-44-22Q-6-4 7 20L45 43M-30 45Q-1 25 2-2T12-51M24-49Q42-12 4 19L-10 52"/>
+                    <path d="M-50 22L-23 12-10 13 33-34M-42-41Q-31 12-9 24L25 45M-45 33L-18 24-9 27 14 21 51-1M-46-10L-26-10 4 7 37 1 50-8" stroke-width=".6"/>
+                  </g>
+                </g>
+              </defs>
+              <g id="starDots"></g>
+              <path id="skyTrack" fill="none" stroke="#dfecee" stroke-opacity=".55" stroke-dasharray="3 5"/>
+              <use id="skyRear" href="#ioDisk"/>
+              <use id="skyFront" href="#europaDisk"/>
+              <g id="skyObserved" fill="none" stroke="#76ffdb" stroke-width="2">
+                <circle id="skyRing" stroke-dasharray="5 4"/>
+                <path id="skyDelta" stroke="#172935" stroke-width="1.5"/>
+                <path d="M-6 0H6M0-6V6" stroke="#112531" stroke-width="5"/>
+                <path d="M-6 0H6M0-6V6"/>
+              </g>
+              <circle id="skyDot" r="4" fill="white" stroke="#122c38" stroke-width="2"/>
+              <g fill="#bed3da" font-size="13">
+                <text x="18" y="23">N ↑</text>
+                <path id="skyScale" stroke="currentColor" fill="none"/>
+                <text id="skyScaleText" x="18" y="236">250 mas</text>
+              </g>
+            </svg>
+            <div class="skyKey"><span>● Predicted center</span><span id="skyLegend">◌ Measured at 0 s</span></div>
+            <div class="transport">
+              <button id="skyPlay" class="pairPlay">Play 4 min</button>
+              <div class="timeline">
+                <input type="range" min="-120" max="120" step="1" value="0" id="skySeek" aria-label="Seconds from the observation">
+              </div>
+              <output id="skySecond" class="mono" for="skySeek" aria-live="off"></output>
+              <button id="skyZero" title="Jump to observation">Compare</button>
+            </div>
+          </div>
+          <p class="fine" id="skyMiss" aria-live="polite"></p>
+          <details id="sharedRule">
+            <summary>How good can one pull be?</summary>
+            <p class="fine">Draw a ball around the two moons. Divide its radius by the distance from its center to the Sun to get <i>r</i>. Divide the center’s solar pull by <strong>1 + r²</strong>. This gives the smallest possible worst relative error for one vector over the ball.</p>
+            <div class="bar"><label for="skyRadius">Radius as a share of distance</label><output id="radiusValue" for="skyRadius"></output></div>
+            <input id="skyRadius" type="range" min="0" max=".9" step=".000001" value=".25">
+            <div class="gapStats">
+              <span>Use this much pull<b id="sharedFraction"></b></span>
+              <span>Worst relative error<b id="sharedWorst"></b></span>
+            </div>
+            <button id="jupiterSize" class="textlink">Try Jupiter’s widest start</button>
+            <p class="fine">This bounds one source’s acceleration at an instant. An orbit can drift over time. The slider changes the example only.</p>
+          </details>
+        </div>
+      </section>
       <section class="limit how estimate" id="weigh" aria-labelledby="weighTitle">
         <div>
-          <p class="kicker">Experiment 2 · Weigh the bodies</p>
+          <p class="kicker">Experiment 3 · Weigh the bodies</p>
           <h2 id="weighTitle">What can three frames tell us?</h2>
           <p>Hide the masses and velocities. Use only the first three sets of 3D positions and their times to estimate the masses, then predict the rest of the simulation.</p>
           <p><strong>Sides</strong> tracks the arrows between bodies. <strong>Paths</strong> tracks each body and assumes the camera never accelerates.</p>

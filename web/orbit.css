@@ -265,3 +265,60 @@
   .errors b{font-size:20px}
   #lunarPlay{min-width:85px}
 }
+
+#jupiter{align-items:start;scroll-margin-top:12px}
+#jupiter>div{min-width:0}
+#jupiter .fine{font-size:14px}
+#skyTable{width:100%;margin:0 0 15px}
+#skyTable :is(th,td){padding:9px 7px;line-height:1.36}
+#skyTable td{font-size:13px;white-space:nowrap}
+#skyTable th:first-child{width:38%}
+#skyTable .chosen{background:#e3f2eb;color:var(--teal)}
+#skyTable .chosen td{font-weight:700}
+.eventChooser{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:9px}
+.eventChooser select{width:100%;min-width:0;font-size:15px;font-variant-numeric:tabular-nums}
+.eventChooser button{border:1px solid #c1cfca;border-radius:8px;font:25px/1 var(--serif);height:40px}
+.eventChooser button:hover,#skyZero:hover{background:#c9e6db;color:var(--night)}
+.skyLab .segment{background:#e3ebe6;margin:12px 0}
+#skyStage{background:radial-gradient(ellipse at 32% 22%,#1a3d50,#0d212e 83%)}
+#skyStage .bar{padding:20px 24px 0;gap:8px;font-size:15px}
+#skyStage time{font-size:13px;color:#bbced8;font-variant-numeric:tabular-nums}
+#pairSky{display:block;width:100%;max-height:350px}
+.skyKey{display:flex;gap:20px;justify-content:center;font-size:13px;padding:5px 8px 16px}
+#skyLegend{color:var(--foam)}
+#skyStage .transport{gap:13px;height:68px;padding-inline:21px}
+#skySeek{--fill:var(--foam);--rest:#546c7a}
+#skySecond{font-size:13px;width:6ch;text-align:right}
+#skyZero{min-width:45px;padding:5px;border:1px solid #56747b;border-radius:7px;font-size:14px}
+#skyMiss{margin-top:12px}
+#sharedRule{border-block:1px solid var(--rule);padding:13px 0;font-size:14px}
+#sharedRule summary{font-weight:650;color:var(--teal);padding:4px 0;font-size:16px}
+#sharedRule summary~p{margin:13px 0}
+#sharedRule .gapStats{margin:7px 0 12px}
+#skyRadius{margin:4px 0}
+#radiusValue{font-variant-numeric:tabular-nums;font-weight:700}
+@media(max-width:900px){
+  #jupiter{gap:20px}
+  #skyStage .bar{padding-top:17px}
+}
+@media(max-width:480px){
+  #skyTable :is(td,th){font-size:12px;padding-inline:4px}
+  .eventChooser{grid-template-columns:34px 1fr 34px;gap:6px}
+  .eventChooser select{font-size:13px;padding-inline:8px 24px;background-position:right 8px center}
+  .skyLab .segment span{font-size:13px}
+  #skyStage .bar{padding-inline:14px;font-size:13px}
+  #skyStage time{font-size:12px}
+  .skyKey{font-size:12px;gap:13px}
+  #skyStage .transport{padding-inline:12px;height:60px;gap:9px}
+  #skySecond{font-size:12px}
+  #skyZero{min-width:36px;font-size:12px}
+}
+@media(max-width:365px){
+  #skyTable :is(td,th){font-size:11px;padding-inline:2px}
+  #skyStage .bar,.skyLab .segment span{font-size:12px}
+  #skyStage time,.skyKey{font-size:11px}
+  #skyStage .bar{padding-inline:10px}
+  .eventChooser select{font-size:12px}
+  #skyStage .transport{padding-inline:9px;gap:7px}
+  #sharedRule .bar{font-size:13px}
+}

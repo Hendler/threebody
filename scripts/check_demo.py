@@ -159,6 +159,45 @@ def orbit(page):
     at("#stationChoice").select_option("Grasse")
     at("#planets a[href='#moon']").click()
     assert page.url.endswith("#moon")
+    at(".tryLinks a[href='#jupiter']").click()
+    assert page.url.endswith("#jupiter")
+    assert at("#skyEvent option").count() == 100 and at("#skyEvent").input_value() == "82"
+    assert at("#skyOrder").text_content() == "Europa in front of Io"
+    assert at("#skyScores .chosen td").all_text_contents() == ["51.47 mas", "2.62 mas"]
+    assert "119.18 mas" in at("#skyMiss").text_content()
+    matching = at("#skyFront").get_attribute("transform")
+    at("#dropSolar").check()
+    assert "508.02 mas" in at("#skyMiss").text_content()
+    assert at("#skyScores .chosen td").all_text_contents() == ["84.91 mas", "610.26 mas"]
+    assert matching != at("#skyFront").get_attribute("transform")
+    at("#allSolar").check()
+    assert at("#skyScores .chosen td").first.text_content() == "51.31 mas"
+    at("#shareSolar").check()
+    assert matching == at("#skyFront").get_attribute("transform")
+    at("#skyPlay").click()
+    page.wait_for_function("()=>{const t=Number(document.querySelector('#skySeek').value);return t>-119&&t<0}")
+    at("#skyPlay").click()
+    assert at("#skyObserved").is_hidden()
+    assert matching != at("#skyFront").get_attribute("transform")
+    at("#skyZero").click()
+    assert at("#skyObserved").is_visible() and at("#skySeek").input_value() == "0"
+    at("#skyEvent").select_option("0")
+    assert at("#skyBack").is_disabled() and "23:43:08.80" in at("#skyTime").text_content()
+    at("#skyNext").click()
+    assert at("#skyEvent").input_value() == "1"
+    at("#skyBack").click()
+    assert at("#skyEvent").input_value() == "0"
+    at("#skyEvent").select_option("99")
+    assert at("#skyNext").is_disabled()
+    at("#sharedRule summary").click()
+    assert at("#sharedWorst").text_content() == "47.0588%"
+    at("#jupiterSize").click()
+    assert at("#radiusValue").text_content() == "0.2383%"
+    assert at("#sharedWorst").text_content() == "0.4765%"
+    at("#skyRadius").press("Home")
+    assert at("#sharedWorst").text_content() == "0%" and at("#sharedFraction").text_content() == "100%"
+    at("#sharedRule summary").click()
+    at("#skyEvent").select_option("82")
     at(".tryLinks a[href='#weigh']").click()
     assert page.url.endswith("#weigh")
     first = at("#estimates tr").first

@@ -4,6 +4,7 @@ import json
 import math
 
 import forced_motion as fm
+import jupiter_check
 import laser_check
 import omission
 import planet_check
@@ -65,6 +66,27 @@ def lunar_table():
     print(rf"\def\daylimit{{{math.ceil(common*1000)/1000:.3f}}}")
 
 
+def jovian_table():
+    data = json.loads(jupiter_check.RESULTS.read_text())
+    scores = data["scores"]
+    print(rf"\def\occultations{{{len(data['events'])}}}")
+    print(rf"\def\dates{{{data['dates']}}}")
+    print(r"\def\jovianrows{%")
+    for key, label in (("twelve", "Drop three pairs"), ("center", "Copy the central pull"),
+                       ("minimax", "Use the optimal constant"), ("six", "Calculate all 15 pairs"),
+                       ("jpl", "JPL JUP365"), ("lainey", "Lainey V2.0")):
+        row = scores[key]
+        gap = "---" if key == "six" else f"{row['vsFull']['maximum']:.2f}"
+        cells = [label, f"{row['miss']['median']:.2f}", f"{row['daily']:.2f}", gap]
+        if key == "minimax":
+            cells = [r"\textbf{" + cell + "}" for cell in cells]
+        print(" & ".join(cells) + r"\\")
+    print("}")
+    ratio = data["maxInitialRatio"]
+    bound = 200*ratio/(1+ratio**2)
+    print(rf"\def\jupiterlimit{{{math.ceil(bound*1000)/1000:.3f}}}")
+
+
 def main():
     case = tr.presets()["tilt"]
     steps = math.ceil(case["duration"]*60)*8
@@ -84,6 +106,7 @@ def main():
     print(rf"\def\earthonly{{{two/1000:,.0f}}}")
     print(rf"\def\withsun{{{three:.2f}}}")
     lunar_table()
+    jovian_table()
     for col, key in [(1, "observed"), (2, "guarantee")]:
         print(rf"\def\{key}{{%")
         for row in rows[::steps//180]:

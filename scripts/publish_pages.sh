@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Publish only the three committed artifacts, without changing branches.
+# Publish only the committed page and three notes, without changing branches.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 python3 -B scripts/build_demo.py --check
-artifacts=(index.html academic_paper.pdf lunar-forecast.pdf)
+artifacts=(index.html academic_paper.pdf lunar-forecast.pdf shared-gravity.pdf)
 git diff --exit-code --quiet HEAD -- "${artifacts[@]}" || {
-  echo 'Commit the regenerated HTML and both PDFs before publishing.' >&2
+  echo 'Commit the regenerated HTML and all three PDFs before publishing.' >&2
   exit 1
 }
 
@@ -16,12 +16,13 @@ tree="$({
   git ls-tree "$source_commit" -- "${artifacts[@]}"
 } | git mktree)"
 legacy=$'.nojekyll\nacademic_paper.pdf\nindex.html'
-expected="$legacy"$'\nlunar-forecast.pdf'
+lunar="$legacy"$'\nlunar-forecast.pdf'
+expected="$lunar"$'\nshared-gravity.pdf'
 if [[ "$(git ls-tree --name-only "$tree")" != "$expected" ]]; then
   echo 'Missing a committed page or paper. Check the source branch.' >&2
   exit 1
 fi
-message="Publish 3D simulation and both notes from $source_commit"
+message="Publish 3D simulation and three notes from $source_commit"
 remote_ref=refs/heads/gh-pages
 remote="$(git ls-remote --heads origin "$remote_ref")"
 if [[ -z "$remote" ]]; then
@@ -30,7 +31,7 @@ else
   git fetch --quiet origin "$remote_ref"
   previous="$(git rev-parse FETCH_HEAD)"
   contents="$(git ls-tree --name-only "$previous")"
-  if [[ "$contents" != "$legacy" && "$contents" != "$expected" ]]; then
+  if [[ "$contents" != "$legacy" && "$contents" != "$lunar" && "$contents" != "$expected" ]]; then
     echo 'Unexpected content on gh-pages. Inspect the branch before publishing.' >&2
     exit 1
   fi

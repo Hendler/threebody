@@ -147,7 +147,7 @@ console.log(JSON.stringify([m.earthAxes(d).z,m.moonAxes(d)]));
 
     def test_missing_pair_first_appears_in_fourth_derivative(self):
         # Five unit masses on a line, initially at rest. Only the 3-to-5
-        # interaction is removed. See docs/planets.md for the coefficient.
+        # interaction is removed. See docs/omission.md for the coefficient.
         states = [[x,0,0,0,0,0] for x in (0,1,-5,3,5)]
         jobs = [dict(states=states, mu=[1]*5, epochs=[1/64,1/32], j2000=0, options={"reduced": r})
                 for r in (False,True)]

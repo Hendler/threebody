@@ -2,8 +2,8 @@
 
 // Integrated from initial states only. See docs/planets.md for equations,
 // units, physical constants and the scope of the reduced force calculation.
-// State 0 is Earth, 1 is the Moon, 2 is the Sun. Each remaining
-// vector points from Earth, but Earth moves too. Units km, s, radians.
+// State 0 is Earth for the lunar test, Jupiter for the Io–Europa test.
+// All other vectors point from body 0, which moves too. Units km, s, radians.
 function lunarSystem() {
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   const times=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
@@ -39,6 +39,28 @@ function lunarSystem() {
     const t=d/36525;
     return axes(-.641*t*deg,(90-.557*t)*deg);
   }
+  // Mean pole from NAIF pck00011. Use Jupiter's two leading even
+  // zonal coefficients (Juno) and the same reaction rule as for Earth.
+  function jupiterAxes(d) {
+    const t=d/36525;
+    return axes((268.056595-.006499*t)*deg,(64.495303+.002413*t)*deg);
+  }
+  function jupiterFigure(r,pole) {
+    const radius=71492, j2=.014696572, j4=-.000586609;
+    const out=figure(r,pole,radius,j2);
+    const rr=dot(r,r), z=dot(r,pole.z), u=z*z/rr;
+    // Gradient of -J4 R^4 P4(z/r) / r^5, with P4(s)=(35s^4-30s²+3)/8.
+    const k=j4*radius**4/(8*rr**3*Math.sqrt(rr));
+    axpy(out,r,k*(315*u*u-210*u+15));
+    axpy(out,pole.z,-k*z*(140*u-60));
+    return out;
+  }
+  // Best constant field for relative acceleration error on a ball.
+  // Both squared distances are already known from the core pairs.
+  function sharedScale(radius2, distance2) {
+    if (!(radius2>=0 && radius2<distance2)) throw Error("Solar source must lie outside the ball.");
+    return distance2/(distance2+radius2);
+  }
   // Extra pull per unit GM from one body's quadrupole. The same
   // vector gives the reaction on the other body after mass weighting.
   function figure(r,pole,radius,j2,c22=0) {
@@ -65,17 +87,31 @@ function lunarSystem() {
     return corrected;
   }
   function rate(state,mu,date,options) {
-    // In the reduced version keep the three core pairs and the three
-    // links from each planet to the core. Each retained link acts both
-    // ways. The seven added planets do not interact with each other.
-    const n=mu.length, limit=options.reduced ? 3 : n;
+    // Keep all pairs touching one of the first 'limit' bodies. Each
+    // retained pair acts both ways. We can vary the core in the Jupiter test.
+    const n=mu.length, limit=options.jupiter ? options.core : options.reduced ? 3 : n;
     const q=state.slice(0,n); q[0]=[0,0,0];
     const w=state.slice(n);
     const a=q.map(()=>[0,0,0]), u=q.map(()=>0);
+    let solar=0, distance2=0, radius2=0;
     for(let i=0;i<limit;i++) for(let j=i+1;j<n;j++){
       const r=sub(q[j],q[i]), rr=dot(r,r), h=1/Math.sqrt(rr);
       axpy(a[i],r,mu[j]*h/rr); axpy(a[j],r,-mu[i]*h/rr);
       u[i]+=mu[j]*h; u[j]+=mu[i]*h;
+      if (options.share && i===0) {
+        if (j===3) { solar=h/rr; distance2=rr; }
+        if (j>3) radius2=Math.max(radius2,rr);
+      }
+    }
+    if (options.share) {
+      // One common solar acceleration for Ganymede and Callisto.
+      // Apply the opposite force to the Sun. This conserves linear
+      // momentum, but a shared direction need not conserve angular momentum.
+      const f=solar*(options.share==="center" ? 1 : sharedScale(radius2,distance2));
+      for (let i=4;i<n;i++) {
+        axpy(a[i],q[3],mu[3]*f);
+        axpy(a[3],q[3],-mu[i]*f);
+      }
     }
     // Eq. 27 uses barycentric velocities. The core's potential and
     // Newtonian acceleration include all selected planets in either mode.
@@ -92,6 +128,10 @@ function lunarSystem() {
       for(let j=0;j<limit;j++) if(j!==1)
         mutual(1,j,figure(sub(q[j],q[1]),frame,1738,.000203214360135,.000022380850528171017));
     }
+    if (options.jupiter && options.figure) {
+      const pole=jupiterAxes(date);
+      for(let j=1;j<n;j++) mutual(0,j,jupiterFigure(q[j],pole));
+    }
     // The reference body accelerates too. This is the arrow equation.
     for(let i=1;i<n;i++) acc[i]=sub(acc[i],acc[0]);
     return w.concat(acc);
@@ -99,7 +139,13 @@ function lunarSystem() {
   function run({states,mu,j2000,epochs,steps=192,options={}}) {
     if(states.length!==mu.length || mu.length<3 || !mu.every(m=>m>0 && Number.isFinite(m)) ||
        !Number.isFinite(j2000) || !states.every(p=>p.length===6 && p.every(Number.isFinite)))
-      throw Error("Expected Earth, Moon, Sun and optional planets with finite states and positive GM.");
+      throw Error("Expected at least three finite states and positive GM.");
+    if (options.jupiter && (!Number.isInteger(options.core) || options.core<3 ||
+        options.core>mu.length || options.earth || options.moon || options.gr || options.reduced))
+      throw Error("Invalid Jupiter model or number of core bodies.");
+    if (options.share && (!options.jupiter || options.core!==3 || mu.length!==6 ||
+        !["center","minimax"].includes(options.share)))
+      throw Error("A shared solar field needs the 12-pair Jupiter model.");
     if(!Number.isSafeInteger(steps) || steps<24)
       throw Error("Choose a whole number of at least 24 steps per day.");
     if(!epochs.every((t,i)=>t>=0 && t<=366*day && (!i || t>=epochs[i-1])))
@@ -125,11 +171,12 @@ function lunarSystem() {
       // An off-grid reading never changes the state used for the next one.
       const x=t>time ? step(t-time) : y;
       const sample=x[1].concat(x[mu.length+1]);
-      if (!sample.every(Number.isFinite)) throw Error("Non-finite Moon state");
+      if (options.jupiter) sample.push(...x[2],...x[mu.length+2]);
+      if (!sample.every(Number.isFinite)) throw Error("Non-finite relative state");
       return sample;
     });
   }
-  return {run,rate,moonAxes,earthAxes};
+  return {run,rate,moonAxes,earthAxes,jupiterAxes,jupiterFigure,sharedScale};
 }
 module.exports=lunarSystem;
 if (require.main===module) {

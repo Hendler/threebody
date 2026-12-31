@@ -36,6 +36,15 @@ In the [two-station test](../docs/planets.md), [`Range.rangeSwap`](Range.lean) c
 
 The calculus and the argument that both solutions stay in their enclosures are in the written proof. These checks give no bound for the extended model with shape and relativity, for numerical integration, or for absolute accuracy against the Moon.
 
+## The best constant acceleration for a group
+
+[Shared.lean](Shared.lean) treats every point in a closed three-dimensional ball and every choice of a single acceleration vector. It normalizes the source distance and the field magnitude at the center to one. The radius $r$ is between zero and one, excluding one. The vector and squared relative error are scaled by $1+r^2$ and $(1+r^2)^2$, respectively.
+
+- `Shared.scoreIdentity` checks the Euclidean expression for the scaled squared error. `Shared.upper` proves the bound over all points of the ball, including points off the central axis.
+- `Shared.lower` uses both axial endpoints to prove a lower bound with a penalty for every different vector. `Shared.minimax` and `Shared.unique` prove the sharp threshold and uniqueness.
+
+The [derivation and observation test](../docs/jupiter.md) explain the physical units and the application to Jupiter's moons. The result controls instantaneous relative error in the field of one point source. The catalogue selection, light travel, dynamics and replay are separate calculations.
+
 ## Four readings and one push
 
 [Proof with calculus](../docs/four-readings.md) · [Physical assumptions](../docs/pulse-physics.md)

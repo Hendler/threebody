@@ -1,6 +1,8 @@
 # Three bodies, one moving plane
 
-[**Run the 3D simulation**](https://hendler.github.io/threebody/) · [Predict the Moon](https://hendler.github.io/threebody/#planets) · [Lunar note](lunar-forecast.pdf) · [Weigh the bodies](https://hendler.github.io/threebody/#weigh) · [One-page paper](academic_paper.pdf) · [Full proof](docs/turning-plane.md) · [Lean](formal/README.md)
+[**Run the 3D simulation**](https://hendler.github.io/threebody/) · [Predict the Moon](https://hendler.github.io/threebody/#planets) · [Jupiter's moons](https://hendler.github.io/threebody/#jupiter) · [Weigh the bodies](https://hendler.github.io/threebody/#weigh)
+
+**One-page papers** · [The moving plane](academic_paper.pdf) · [Lunar forecasts](lunar-forecast.pdf) · [One pull for many moons](shared-gravity.pdf) · [Lean proofs](formal/README.md)
 
 Three points make a triangle. Two arrows give you the whole triangle. Keep the arrows, how fast they change, and the motion of the center of mass. With the three masses, that's enough to follow every body in 3D.
 
@@ -51,6 +53,24 @@ Newton's equations determine the motion from exact initial data between collisio
 
 See the [one-page lunar note](lunar-forecast.pdf), [data and methods](docs/planets.md) and [Lean checks](formal/README.md). Run `python3 -B scripts/planet_check.py --show` to inspect the table, `python3 -B scripts/planet_check.py --all` to recompute the comparisons with Node.js, and `python3 -B scripts/omission.py` for the first-day bound.
 
+## Can two moons share one pull?
+
+[Replay Io and Europa crossing](https://hendler.github.io/threebody/#jupiter). There are 15 pairs between Jupiter, its four largest moons and the Sun. Keeping only the 12 that touch Jupiter, Io or Europa leaves Ganymede and Callisto behind as Jupiter falls toward the Sun. Giving both moons a shared solar acceleration fixes most of the resulting error in the sky.
+
+| Model | Median miss against 100 measured sky offsets | Largest change from all 15 pairs |
+|---|---:|---:|
+| Drop three pairs | 84.91 mas | 610.26 mas |
+| Share one solar pull | **51.47 mas** | **2.62 mas** |
+| All 15 pairs | 51.31 mas | — |
+| JPL JUP365 | 51.80 mas | 3.00 mas |
+| Lainey V2.0 | 49.66 mas | 27.57 mas |
+
+One mas is a milliarcsecond. These [PHEMU15 observations](docs/jupiter.md) come from light curves on 39 dates. The computed orbits start from JPL states each month.
+
+**The rule.** Draw a ball around a group. Let $r<1$ be its radius divided by the distance from its center to a point source. Divide the source's pull at the center by $1+r^2$. This is the unique constant acceleration with the smallest worst relative error over the ball. That error is $2r/(1+r^2)$.
+
+The [one-page proof](shared-gravity.pdf) and [Lean formalization](formal/Shared.lean) concern a single source at an instant. Copying the unscaled pull also scores 51.47 mas here. Neither the theorem nor the observed scores bound accumulated orbital drift. Run `python3 -B scripts/jupiter_check.py` to reproduce the forecasts.
+
 ## Can three frames reveal the masses?
 
 [Try an accelerating camera](https://hendler.github.io/threebody/#weigh). In the tumbling example the first three position samples give mass and velocity estimates that predict **538 later frames**. With a stationary camera the largest body position error is **0.000291** model units. With an accelerating camera it grows to **2.02**, while the largest side-length error stays at **0.000163**.
@@ -83,10 +103,10 @@ just proof
 just paper
 ```
 
-- `just demo` rebuilds the standalone HTML from [web/](web/). `just paper` also regenerates the graph and both one-page PDFs, [the moving plane](academic_paper.pdf) and [the lunar forecast](lunar-forecast.pdf), with pdfLaTeX, Latin Modern and TikZ.
+- `just demo` rebuilds the standalone HTML from [web/](web/). `just paper` also regenerates the figures and all three one-page PDFs with pdfLaTeX, Latin Modern and TikZ.
 - `just proof` runs Lean 4.37.1 on one thread without Mathlib. The [formal scope](formal/README.md) lists the algebraic statements and their assumptions. Calculus, physical interpretation and numerical integration are separate.
 - Browser tests use Playwright. Run `python3 -B scripts/check_demo.py` with optional `--browser webkit` or `--browser firefox`. Add `--orbit-preview docs/plane.webp` to regenerate the animation with FFmpeg.
-- After committing the generated files, `just publish` publishes only the HTML, both PDFs and an empty `.nojekyll` to `origin/gh-pages`. GitHub Pages serves that branch from its root.
+- After committing the generated files, `just publish` publishes only the HTML, the three PDFs and an empty `.nojekyll` to `origin/gh-pages`. GitHub Pages serves that branch from its root.
 
 ## If you can only measure distances
 

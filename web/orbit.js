@@ -26,6 +26,7 @@ function startLab(config) {
         laserLab(config.grasse);
         planetLab(config.stations);
         moonLab(config.january);
+        jupiterLab(config.jupiter);
         orbitReady=true;
       }
       catch(error) {

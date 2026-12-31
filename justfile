@@ -91,7 +91,7 @@ proof:
   cd formal
   export LEAN_PATH=../results/formal
   mkdir -p "$LEAN_PATH"
-  for unit in Dependence Separation Four Plane Mass Range Omission OneBit Spin Mask Forecast Pulse FourReadings Moment Direction ShortPulse LongPulse Perfect Camera; do
+  for unit in Dependence Separation Four Plane Mass Range Omission Shared OneBit Spin Mask Forecast Pulse FourReadings Moment Direction ShortPulse LongPulse Perfect Camera; do
     lean -j1 -DwarningAsError=true -o "$LEAN_PATH/$unit.olean" "$unit.lean"
   done
   lean -j1 -DwarningAsError=true "$PWD/Grasse.lean"
@@ -102,22 +102,23 @@ proof:
 demo:
   python3 -B scripts/build_demo.py
 
-# Keep both one-page notes and the interactive experiment in sync.
+# Keep the one-page notes and the interactive experiments in sync.
 paper: demo
   #!/usr/bin/env bash
   set -euo pipefail
   export PATH="$PATH:/Library/TeX/texbin"
   mkdir -p results/pair-paper
   python3 -B scripts/paper_data.py > results/pair-paper/values.tex
-  pdflatex -halt-on-error -interaction=nonstopmode -output-directory=results/pair-paper academic_paper.tex
-  grep -q '(1 page,' results/pair-paper/academic_paper.log || { echo 'Expected a single page' >&2; exit 1; }
-  pdflatex -halt-on-error -interaction=nonstopmode -output-directory=results/pair-paper docs/lunar-forecast.tex
-  grep -q '(1 page,' results/pair-paper/lunar-forecast.log || { echo 'Expected a single lunar page' >&2; exit 1; }
-  cp results/pair-paper/academic_paper.pdf results/pair-paper/lunar-forecast.pdf .
+  for source in academic_paper.tex docs/lunar-forecast.tex docs/shared-gravity.tex; do
+    pdflatex -halt-on-error -interaction=nonstopmode -output-directory=results/pair-paper "$source"
+    name=$(basename "$source" .tex)
+    grep -q '(1 page,' "results/pair-paper/$name.log" || { echo "Expected a single page for $name" >&2; exit 1; }
+  done
+  cp results/pair-paper/{academic_paper,lunar-forecast,shared-gravity}.pdf .
 
 pair-paper: paper
 
-# Run explicitly after committing the regenerated lab and both notes.
+# Run explicitly after committing the regenerated lab and all three notes.
 publish:
   bash scripts/publish_pages.sh
 

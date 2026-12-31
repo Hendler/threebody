@@ -71,6 +71,10 @@ The solver also tracks Earth's barycentric motion. No body is nailed down. Each 
 
 **An advance bound.** In Newtonian point gravity alone, the 21 missing links initially change the added planets' accelerations. Those planets move before the effect reaches the core. The first possible change in the Moon's relative position is proportional to the fourth power of time. For each of the 24 monthly starts, the [first-day proof](omission.md) bounds the effect of removing those links by less than **4 µm** throughout the first day. This bound excludes shape, relativity and numerical error. The monthly and yearly results above are experiments.
 
+## Does this work for other systems?
+
+[Io and Europa](jupiter.md) provide a counterexample to blindly keeping only the pairs that touch three chosen bodies. That would let Jupiter accelerate toward the Sun while two of its moons miss that pull. A shared acceleration restores much of the lost accuracy. The [one-page proof](../shared-gravity.pdf) gives a sharp rule for sharing a single point source's pull.
+
 ## Reproduce it
 
 Only the two optional source scripts need a network connection and SpiceyPy. The public page and Python summary use [frozen scores](../examples/lunar-comparison.json). The computations use [archived states](../examples/lunar-states.json) and [Grasse geometry](../examples/grasse-geometry.json).

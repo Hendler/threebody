@@ -12,6 +12,7 @@ import spin_probe as probe
 import triangle
 import lunar_check
 import planet_check
+import jupiter_check
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,9 +29,13 @@ def configuration():
               "records": [[p.utc, p.target, p.ticks, *row, *year[:2]]
                           for p, row, year in zip(points, predictions, annual, strict=True)]}
     solar = json.loads(planet_check.SUMMARY.read_text(encoding="utf-8"))
+    jupiter = json.loads(jupiter_check.RESULTS.read_text(encoding="utf-8"))
+    for event in jupiter["events"]:
+        event["forecasts"] = {k: event["forecasts"][k] for k in jupiter_check.PLAYBACK}
     return {"orbits": triangle.presets(), "january": {"initial": initial, "check": check,
                                                       "residuals": solar["january"]},
             "stations": solar["stations"],
+            "jupiter": jupiter,
             "grasse": grasse,
             "medium": asdict(probe.system(1, air=True)), "jerk": probe.JERK,
             "finiteJerk": probe.FINITE_JERK, "window": probe.WINDOW,
@@ -50,7 +55,8 @@ def render():
                                     for name in ("physics.js", "triangle.js")),
         "/*__APP__*/": "\n".join((WEB / script).read_text(encoding="utf-8")
                                 for script in ("view.js", "charts.js", "playback.js", "camera.js",
-                                               "app.js", "scene.js", "moon.js", "laser.js", "planets.js", "orbit.js")),
+                                               "app.js", "scene.js", "moon.js", "laser.js", "planets.js",
+                                               "jupiter.js", "orbit.js")),
         "/*__CONFIG__*/": json.dumps(data, separators=(",", ":"), allow_nan=False),
         "__JERK__": f"{data['jerk']:g}",
         "__FINITE_JERK__": f"{data['finiteJerk']:g}",
