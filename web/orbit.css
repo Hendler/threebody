@@ -1,5 +1,46 @@
-.orbitIntro{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:14px 0 30px}
-.orbitIntro .intro{margin:0}
+.finding{display:grid;grid-template-columns:1.26fr 1fr;gap:22px 5%;align-items:center}
+.findingText{max-width:665px}
+.findingText h1{font-size:clamp(37px,4.22vw,60px);margin:9px 0 18px}
+.findingText h1 em{display:block}
+.findingText p:not(.kicker){font-size:clamp(16px,1.25vw,18px);line-height:1.55;color:#40595c}
+.findingText p+p{margin-top:12px}
+.findingText a{color:var(--teal)}
+.findingText strong{color:var(--ink);font-weight:650}
+.lineupSketch{grid-column:2;grid-row:1 / span 2;width:100%;max-width:520px;justify-self:center}
+.findingLinks.tryLinks,.evidence.tryLinks{border:0;padding:0;margin:0}
+.findingLinks{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(14px,1.6vw,26px)}
+.finding .findingLinks a.primary{padding:11px 17px}
+.findingLinks a,.evidence a{color:var(--teal);font-size:15px;font-weight:600}
+.evidence.tryLinks{border-top:1px solid var(--rule);margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:5%;padding-block:22px}
+.evidence p{color:#40595c;font-size:15px;line-height:1.55}
+.evidence a:first-child{margin-right:6px}
+.evidence a{white-space:nowrap}
+.evidence sup{line-height:0}
+.orbitIntro{border-top:1px solid var(--rule);padding-top:44px}
+.orbitIntro em{color:var(--teal)}
+@media(max-width:950px){
+  .finding{grid-template-columns:1.3fr 1fr;column-gap:3%}
+  .findingLinks{grid-column:1 / -1}
+  .lineupSketch{grid-row:1}
+}
+@media(max-width:790px){
+  .finding{grid-template-columns:1fr;gap:20px}
+  .findingText{max-width:none}
+  .findingText h1{font-size:clamp(27px,8.35vw,50px)}
+  .lineupSketch{grid-column:1;grid-row:auto;max-width:420px}
+  .findingLinks{justify-content:center}
+  .evidence.tryLinks{grid-template-columns:1fr;gap:13px;margin-top:22px}
+  .orbitIntro{padding-top:32px}
+}
+@media(max-width:540px){
+  .findingLinks{justify-content:space-between;gap:6px 10px}
+  .findingLinks a,.evidence p,.evidence a{font-size:14px}
+  .finding .findingLinks a.primary{padding:10px 13px}
+  .findingText h1{margin-bottom:13px}
+  .findingText .kicker{font-size:11px}
+  .findingText a{white-space:nowrap}
+  .findingText p:not(.kicker){font-size:15px}
+}
 .tryLinks{border-left:1px solid #bfcfc7;padding-left:clamp(18px,2vw,34px);flex:none}
 .tryLinks .kicker{display:block;color:var(--quiet);font-size:11px}
 .tryLinks>div{display:flex;gap:22px;margin-top:2px;color:var(--teal);font-size:15px;font-weight:600}
@@ -126,7 +167,6 @@
   .simpleRule{font-size:17px}
 }
 @media(max-width:900px){
-  .orbitIntro{display:block;margin-bottom:22px}
   .tryLinks{border:0;padding:0;margin-top:8px}
   .tryLinks .kicker{display:none}
   #laser,.estimate{gap:20px}
@@ -184,6 +224,9 @@
   .views button:nth-child(2){flex:1.5}
 }
 @media(max-width:365px){
+  .finding .findingLinks a.primary{padding-inline:9px}
+  .findingLinks a{font-size:13px}
+  .findingLinks{column-gap:6px}
   .laserStart .segment span{font-size:13px}
   .tryLinks>div{font-size:13px;gap:12px}
   .reading{padding-inline:12px}

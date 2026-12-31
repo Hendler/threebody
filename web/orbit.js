@@ -26,7 +26,7 @@ function startLab(config) {
     el("spin").hidden=!spin;
     el("motion").hidden=!!spin;
     el("ideaLink").href=spin ? "#readings" : "#idea";
-    el("otherLab").href=spin ? "#top" : "#spin";
+    el("otherLab").href=spin ? "#simulation" : "#spin";
     el("otherLab").textContent=spin ? "3D orbit" : "Spin experiment";
     document.querySelector(".skip").href=spin ? "#experiment" : "#simulation";
     if (spin && !spinReady) {boot(config);spinReady=true;}

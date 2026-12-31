@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Drop three masses and predict the first lineup. Explore a collision bracket, a moving triangle in 3D and the best push for a quantum cloud.">
-  <title>Three bodies, two arrows · Threebody</title>
+  <meta name="description" content="Predict the first lineup of three bodies released from rest using the order of their side lengths and one mass comparison. Test the rule in 3D and check the proof.">
+  <title>Predict the first lineup · Threebody</title>
   <style>
 :root{
   color-scheme:light;
@@ -275,8 +275,49 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
   .bitTest .action{font-size:13px;padding-inline:8px}
 }
 
-.orbitIntro{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:14px 0 30px}
-.orbitIntro .intro{margin:0}
+.finding{display:grid;grid-template-columns:1.26fr 1fr;gap:22px 5%;align-items:center}
+.findingText{max-width:665px}
+.findingText h1{font-size:clamp(37px,4.22vw,60px);margin:9px 0 18px}
+.findingText h1 em{display:block}
+.findingText p:not(.kicker){font-size:clamp(16px,1.25vw,18px);line-height:1.55;color:#40595c}
+.findingText p+p{margin-top:12px}
+.findingText a{color:var(--teal)}
+.findingText strong{color:var(--ink);font-weight:650}
+.lineupSketch{grid-column:2;grid-row:1 / span 2;width:100%;max-width:520px;justify-self:center}
+.findingLinks.tryLinks,.evidence.tryLinks{border:0;padding:0;margin:0}
+.findingLinks{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(14px,1.6vw,26px)}
+.finding .findingLinks a.primary{padding:11px 17px}
+.findingLinks a,.evidence a{color:var(--teal);font-size:15px;font-weight:600}
+.evidence.tryLinks{border-top:1px solid var(--rule);margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:5%;padding-block:22px}
+.evidence p{color:#40595c;font-size:15px;line-height:1.55}
+.evidence a:first-child{margin-right:6px}
+.evidence a{white-space:nowrap}
+.evidence sup{line-height:0}
+.orbitIntro{border-top:1px solid var(--rule);padding-top:44px}
+.orbitIntro em{color:var(--teal)}
+@media(max-width:950px){
+  .finding{grid-template-columns:1.3fr 1fr;column-gap:3%}
+  .findingLinks{grid-column:1 / -1}
+  .lineupSketch{grid-row:1}
+}
+@media(max-width:790px){
+  .finding{grid-template-columns:1fr;gap:20px}
+  .findingText{max-width:none}
+  .findingText h1{font-size:clamp(27px,8.35vw,50px)}
+  .lineupSketch{grid-column:1;grid-row:auto;max-width:420px}
+  .findingLinks{justify-content:center}
+  .evidence.tryLinks{grid-template-columns:1fr;gap:13px;margin-top:22px}
+  .orbitIntro{padding-top:32px}
+}
+@media(max-width:540px){
+  .findingLinks{justify-content:space-between;gap:6px 10px}
+  .findingLinks a,.evidence p,.evidence a{font-size:14px}
+  .finding .findingLinks a.primary{padding:10px 13px}
+  .findingText h1{margin-bottom:13px}
+  .findingText .kicker{font-size:11px}
+  .findingText a{white-space:nowrap}
+  .findingText p:not(.kicker){font-size:15px}
+}
 .tryLinks{border-left:1px solid #bfcfc7;padding-left:clamp(18px,2vw,34px);flex:none}
 .tryLinks .kicker{display:block;color:var(--quiet);font-size:11px}
 .tryLinks>div{display:flex;gap:22px;margin-top:2px;color:var(--teal);font-size:15px;font-weight:600}
@@ -403,7 +444,6 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
   .simpleRule{font-size:17px}
 }
 @media(max-width:900px){
-  .orbitIntro{display:block;margin-bottom:22px}
   .tryLinks{border:0;padding:0;margin-top:8px}
   .tryLinks .kicker{display:none}
   #laser,.estimate{gap:20px}
@@ -461,6 +501,9 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
   .views button:nth-child(2){flex:1.5}
 }
 @media(max-width:365px){
+  .finding .findingLinks a.primary{padding-inline:9px}
+  .findingLinks a{font-size:13px}
+  .findingLinks{column-gap:6px}
   .laserStart .segment span{font-size:13px}
   .tryLinks>div{font-size:13px;gap:12px}
   .reading{padding-inline:12px}
@@ -783,15 +826,132 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
   </header>
   <main id="top">
     <noscript>This simulation needs JavaScript. The <a href="academic_paper.pdf">one-page paper</a> explains the first lineup.</noscript>
-        <section id="motion" aria-labelledby="title3d">
-      <h1 id="title3d">Three bodies, <em>two arrows.</em></h1>
-      <div class="orbitIntro">
-        <p class="intro">Start at C. Draw one arrow to A and one to B. That gives the whole triangle.<br class="wide">
-          Predict who ends up in the middle, then see how a push steers a quantum wave.</p>
-        <div class="tryLinks" role="navigation" aria-label="Explore the model">
-          <span class="kicker">Explore the experiments</span>
-          <div><a href="#lineup">Lineup ↓</a><a href="#response">Best push ↓</a><a href="#quantum">Quantum ↓</a></div>
+        <section id="motion" aria-labelledby="finding">
+      <div class="finding">
+        <div class="findingText">
+          <p class="kicker">Three-body problem · Preprint</p>
+          <h1 id="finding">Predict the first lineup <em>without tracing the orbit.</em></h1>
+          <p>Drop three bodies from rest under Newtonian gravity, with BC longest, AC next and AB shortest. <strong>If B is at least as heavy as A, then A will be in the middle</strong> when they first line up, whatever C weighs.</p>
+          <p>We extend the <a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/three-body-history.md">equal-mass result</a> to unequal masses and show exactly where the guarantee ends. If A is heavier, the same masses and side order can yield A in the middle, B in the middle, or a collision.</p>
         </div>
+        <svg class="lineupSketch" viewBox="0 0 460 206" role="img" aria-labelledby="sketchTitle sketchDesc">
+          <title id="sketchTitle">From a triangle to a straight line</title>
+          <desc id="sketchDesc">BC is the longest side and AB the shortest. When B has at least the mass of A, the first lineup is B, A, C, with all three bodies distinct.</desc>
+          <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M32 145 136 23 141 145Z" fill="#dceee6" stroke="#65867f" stroke-width="2"/>
+            <path d="M32 145 136 23" stroke="#006c62" stroke-width="3"/>
+            <path d="M193 101H259m-9-8 9 8-9 8" stroke="#728584" stroke-width="2"/>
+            <path d="M294 99H432" stroke="#006c62" stroke-width="2.5"/>
+          </g>
+          <circle cx="352" cy="99" r="22" fill="#c7e8d9"/>
+          <g fill="#006c62"><circle cx="141" cy="145" r="9"/><circle cx="352" cy="99" r="9"/></g>
+          <g fill="#ac431d"><circle cx="32" cy="145" r="12"/><circle cx="294" cy="99" r="12"/></g>
+          <g fill="#655db0"><circle cx="136" cy="23" r="9"/><circle cx="432" cy="99" r="9"/></g>
+          <g text-anchor="middle" fill="currentColor">
+            <g font-size="19" font-weight="600">
+              <text x="164" y="151">A</text><text x="10" y="134">B</text><text x="110" y="28">C</text>
+              <text x="294" y="71">B</text><text x="352" y="71" fill="#006c62">A</text><text x="432" y="71">C</text>
+            </g>
+            <text x="225" y="80" font-size="23" fill="#006c62" font-family="Georgia,serif">m<tspan dy="5" font-size="14">B</tspan><tspan dy="-5"> ≥ m</tspan><tspan dy="5" font-size="14">A</tspan></text>
+            <g font-size="17" fill="#40595c"><text x="87" y="193">At release</text><text x="363" y="193">First lineup</text></g>
+          </g>
+        </svg>
+        <div class="findingLinks tryLinks" role="navigation" aria-label="Check the result">
+          <a class="action primary" href="#lineup">Test the rule ↓</a>
+          <a href="#simulation">3D orbit ↓</a>
+          <a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/side-order.md">Full proof ↗</a>
+        </div>
+      </div>
+      <div class="evidence tryLinks">
+        <p><a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/lineup-certificate.md">Collision bound ↗</a> Start A and B one unit apart. For masses 4, 1 and 1, we proved they collide for at least one starting position of C in an interval just 10<sup>−11</sup> units wide.</p>
+        <p><a href="#response">Quantum limit ↓</a> For a Gaussian wave with equal springs, the best unit quadratic push gives a <strong>90.92%</strong> chance that C is closer to A than to B. It remains optimal at every normalized margin. <a href="#quantum">Try gravity ↓</a></p>
+      </div>
+            <section id="lineup" aria-labelledby="dropTitle">
+        <div class="waveHeading">
+          <div>
+            <p class="kicker">Free fall · 3D experiment</p>
+            <h2 id="dropTitle">Test the mass rule.</h2>
+          </div>
+          <p>Choose <b>B weighs 4</b> and jump to <b>Lineup</b>. A lands in the middle. Now give A the extra mass and move C. Can you change who lands in the middle while keeping the initial side order?</p>
+        </div>
+        <div class="lab waveLab">
+          <div class="stage">
+            <div class="space">
+              <canvas id="dropSpace" tabindex="0" role="img" aria-label="Three masses falling from rest. Drag or use arrow keys to turn the view."></canvas>
+              <div id="dropBar"><span id="dropNow"></span><span>Drag to rotate</span></div>
+            </div>
+            <div class="transport">
+              <button id="dropPlay" class="play" aria-label="Play free fall" title="Play free fall">
+                <svg class="playIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4 20 12 7 20z"/></svg>
+                <svg class="pauseIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+              </button>
+              <button id="dropZero" class="clockLink">Start</button>
+              <input id="dropSeek" type="range" min="0" max="1" step=".005" value="0" aria-label="Free fall playback, slower near lineup">
+              <button id="dropEnd" class="clockLink">Lineup</button>
+              <output class="mono" id="dropTime" for="dropSeek" aria-live="off"></output>
+            </div>
+          </div>
+          <aside class="waveControls" aria-label="Compare first lineups">
+            <fieldset>
+              <legend>Choose the masses</legend>
+              <div class="segment">
+                <label><input type="radio" id="dropHeavyB" name="heavy" checked><span>B weighs 4</span></label>
+                <label><input type="radio" id="dropHeavyA" name="heavy"><span>A weighs 4</span></label>
+              </div>
+              <p class="fine">The other two weigh 1 each.</p>
+            </fieldset>
+            <div class="pushSliders">
+              <label for="dropOffset">Shift C toward A <output id="dropX" class="mono" for="dropOffset"></output></label>
+              <input type="range" id="dropOffset" min=".001" max=".5" step=".001" value=".02">
+            </div>
+            <div class="shapePicker">
+              <svg id="closeUp" viewBox="-70 -87 140 157" aria-label="Magnified view of A and B, with C always above" role="img">
+                <circle r="60" fill="#eef5f0" stroke="#bfd1cb"/>
+                <path d="M0 58V-62" stroke="#859b98" stroke-dasharray="3 3"/>
+                <text y="-69">Toward C ↑</text>
+                <path id="closeLine" stroke="#3d5456" stroke-width="2"/>
+                <g id="closeA"><circle r="14" fill="#79e6c7"/><text y="5">A</text></g>
+                <g id="closeB"><circle r="14" fill="#ffac80"/><text y="5">B</text></g>
+              </svg>
+              <div>
+                <h3>Close-up</h3>
+                <p class="mono">AB <span id="dropDistance"></span></p>
+                <p class="fine">Zoom follows the pair. The higher dot ends up in the middle at lineup.</p>
+              </div>
+            </div>
+            <div aria-live="polite">
+              <p class="fine">Simulated first lineup</p>
+              <h3 id="dropResult"></h3>
+              <p class="fine" id="dropRule"></p>
+            </div>
+            <div id="dropOrder" class="fine"></div>
+            <button id="dropSwap" class="action">Compare offsets 0.020 and 0.050</button>
+            <div class="waveJumps">
+              <label class="traceSwitch"><input type="checkbox" id="dropSides" checked>Triangle</label>
+              <label class="traceSwitch"><input type="checkbox" id="dropPlane" checked>Plane</label>
+            </div>
+          </aside>
+        </div>
+        <div class="caption waveCaption">The clock slows near the first lineup. A and B start one unit apart. C starts 1.2 units above their midpoint, shifted right by the slider.</div>
+        <div class="waveExplanation">
+          <div>
+            <h3>Where does the answer change?</h3>
+            <p>Give A four times the mass of B. Press <b>Compare</b> twice. The initial side ranking stays the same, yet B and A take turns in the middle. At 0.050 the lead changes twice. A separate calculation with rounding bounds proves that A and B collide for at least one shift between <b>0.03354879058</b> and <b>0.03354879059</b>. The slider samples either side. Uniqueness is open.</p>
+            <div class="readingLinks"><a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/lineup-lab.md">Slow clock ↗</a><a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/lineup-certificate.md">Check the interval ↗</a></div>
+          </div>
+          <div>
+            <h3>What if the masses are unknown?</h3>
+            <p>Move the slider all the way right. A now has a right angle. Any right or obtuse triangle keeps its longest side until the first lineup, whatever the three positive masses. For every acute scalene triangle, some mass choice can change the lead before then.</p>
+            <div class="readingLinks"><a class="textlink" href="academic_paper.pdf">One-page paper ↗</a><a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/side-order.md">Mass proof ↗</a><a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/shape-order.md">Angle proof ↗</a></div>
+          </div>
+        </div>
+      </section>
+      <div class="orbitIntro waveHeading">
+        <div>
+          <p class="kicker">Explore the full motion</p>
+          <h2 id="title3d">Three bodies, <em>two arrows.</em></h2>
+        </div>
+        <p>Draw an arrow from C to A and one from C to B. Their difference gives the third side. Here you can give the bodies starting velocities, change their masses and turn the view in 3D.</p>
       </div>
       <div class="lab orbitLab" id="simulation">
         <div class="stage">
@@ -893,86 +1053,6 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
           <svg id="sides" role="img" aria-label="Three side lengths over the simulated time. The vertical marker follows the player." viewBox="0 0 470 184"></svg>
           <div class="sideLegend mono"><span>AB <b id="lenAB"></b></span><span>BC <b id="lenBC"></b></span><span>CA <b id="lenCA"></b></span></div>
           <p class="fine">The arrows carry direction as well as length. Knowing only the lengths can leave two opposite spins looking identical.</p>
-        </div>
-      </section>
-            <section id="lineup" aria-labelledby="dropTitle">
-        <div class="waveHeading">
-          <div>
-            <p class="kicker">Gravity · Drop all three from rest</p>
-            <h2 id="dropTitle">Who lands in the middle?</h2>
-          </div>
-          <p>Start with <b>BC longest, AC next, AB shortest.</b> If B weighs at least as much as A, the first lineup has A in the middle. If B also weighs at least as much as C, all three sides keep their rank. Try swapping the heavy body.</p>
-        </div>
-        <div class="lab waveLab">
-          <div class="stage">
-            <div class="space">
-              <canvas id="dropSpace" tabindex="0" role="img" aria-label="Three masses falling from rest. Drag or use arrow keys to turn the view."></canvas>
-              <div id="dropBar"><span id="dropNow"></span><span>Drag to rotate</span></div>
-            </div>
-            <div class="transport">
-              <button id="dropPlay" class="play" aria-label="Play free fall" title="Play free fall">
-                <svg class="playIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4 20 12 7 20z"/></svg>
-                <svg class="pauseIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
-              </button>
-              <button id="dropZero" class="clockLink">Start</button>
-              <input id="dropSeek" type="range" min="0" max="1" step=".005" value="0" aria-label="Free fall playback, slower near lineup">
-              <button id="dropEnd" class="clockLink">Lineup</button>
-              <output class="mono" id="dropTime" for="dropSeek" aria-live="off"></output>
-            </div>
-          </div>
-          <aside class="waveControls" aria-label="Compare first lineups">
-            <fieldset>
-              <legend>Choose the masses</legend>
-              <div class="segment">
-                <label><input type="radio" id="dropHeavyB" name="heavy" checked><span>B weighs 4</span></label>
-                <label><input type="radio" id="dropHeavyA" name="heavy"><span>A weighs 4</span></label>
-              </div>
-              <p class="fine">The other two weigh 1 each.</p>
-            </fieldset>
-            <div class="pushSliders">
-              <label for="dropOffset">Shift C toward A <output id="dropX" class="mono" for="dropOffset"></output></label>
-              <input type="range" id="dropOffset" min=".001" max=".5" step=".001" value=".02">
-            </div>
-            <div class="shapePicker">
-              <svg id="closeUp" viewBox="-70 -87 140 157" aria-label="Magnified view of A and B, with C always above" role="img">
-                <circle r="60" fill="#eef5f0" stroke="#bfd1cb"/>
-                <path d="M0 58V-62" stroke="#859b98" stroke-dasharray="3 3"/>
-                <text y="-69">Toward C ↑</text>
-                <path id="closeLine" stroke="#3d5456" stroke-width="2"/>
-                <g id="closeA"><circle r="14" fill="#79e6c7"/><text y="5">A</text></g>
-                <g id="closeB"><circle r="14" fill="#ffac80"/><text y="5">B</text></g>
-              </svg>
-              <div>
-                <h3>Close-up</h3>
-                <p class="mono">AB <span id="dropDistance"></span></p>
-                <p class="fine">Zoom follows the pair. The higher dot ends up in the middle at lineup.</p>
-              </div>
-            </div>
-            <div aria-live="polite">
-              <p class="fine">Simulated first lineup</p>
-              <h3 id="dropResult"></h3>
-              <p class="fine" id="dropRule"></p>
-            </div>
-            <div id="dropOrder" class="fine"></div>
-            <button id="dropSwap" class="action">Compare offsets 0.020 and 0.050</button>
-            <div class="waveJumps">
-              <label class="traceSwitch"><input type="checkbox" id="dropSides" checked>Triangle</label>
-              <label class="traceSwitch"><input type="checkbox" id="dropPlane" checked>Plane</label>
-            </div>
-          </aside>
-        </div>
-        <div class="caption waveCaption">The clock slows near the first lineup. A and B start one unit apart. C starts 1.2 units above their midpoint, shifted right by the slider.</div>
-        <div class="waveExplanation">
-          <div>
-            <h3>Where does the answer change?</h3>
-            <p>Give A four times the mass of B. Press <b>Compare</b> twice. The initial side ranking stays the same, yet B and A take turns in the middle. At 0.050 the lead changes twice. A separate calculation with rounding bounds proves that A and B collide for at least one shift between <b>0.03354879058</b> and <b>0.03354879059</b>. The slider samples either side. Uniqueness is open.</p>
-            <div class="readingLinks"><a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/lineup-lab.md">Slow clock ↗</a><a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/lineup-certificate.md">Check the interval ↗</a></div>
-          </div>
-          <div>
-            <h3>What if the masses are unknown?</h3>
-            <p>Move the slider all the way right. A now has a right angle. Any right or obtuse triangle keeps its longest side until the first lineup, whatever the three positive masses. For every acute scalene triangle, some mass choice can change the lead before then.</p>
-            <div class="readingLinks"><a class="textlink" href="academic_paper.pdf">One-page paper ↗</a><a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/side-order.md">Mass proof ↗</a><a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/shape-order.md">Angle proof ↗</a></div>
-          </div>
         </div>
       </section>
             <section id="response" aria-labelledby="pushTitle">
@@ -1520,7 +1600,7 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
       </details>
     </section>
     <section id="spin" hidden>
-    <a class="textlink back3d" href="#top">← Back to the 3D orbit</a>
+    <a class="textlink back3d" href="#simulation">← Back to the 3D orbit</a>
     <h1>Which way is it <em>spinning?</em></h1>
     <p class="intro">Two triangles spin in opposite directions. Their side lengths can look identical.<br class="wide">
       Push B away from A and four readings of angle A can reveal the spin.</p>
@@ -4178,7 +4258,7 @@ function startLab(config) {
     el("spin").hidden=!spin;
     el("motion").hidden=!!spin;
     el("ideaLink").href=spin ? "#readings" : "#idea";
-    el("otherLab").href=spin ? "#top" : "#spin";
+    el("otherLab").href=spin ? "#simulation" : "#spin";
     el("otherLab").textContent=spin ? "3D orbit" : "Spin experiment";
     document.querySelector(".skip").href=spin ? "#experiment" : "#simulation";
     if (spin && !spinReady) {boot(config);spinReady=true;}

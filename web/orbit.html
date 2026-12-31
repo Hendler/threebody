@@ -1,12 +1,50 @@
-    <section id="motion" aria-labelledby="title3d">
-      <h1 id="title3d">Three bodies, <em>two arrows.</em></h1>
-      <div class="orbitIntro">
-        <p class="intro">Start at C. Draw one arrow to A and one to B. That gives the whole triangle.<br class="wide">
-          Predict who ends up in the middle, then see how a push steers a quantum wave.</p>
-        <div class="tryLinks" role="navigation" aria-label="Explore the model">
-          <span class="kicker">Explore the experiments</span>
-          <div><a href="#lineup">Lineup ↓</a><a href="#response">Best push ↓</a><a href="#quantum">Quantum ↓</a></div>
+    <section id="motion" aria-labelledby="finding">
+      <div class="finding">
+        <div class="findingText">
+          <p class="kicker">Three-body problem · Preprint</p>
+          <h1 id="finding">Predict the first lineup <em>without tracing the orbit.</em></h1>
+          <p>Drop three bodies from rest under Newtonian gravity, with BC longest, AC next and AB shortest. <strong>If B is at least as heavy as A, then A will be in the middle</strong> when they first line up, whatever C weighs.</p>
+          <p>We extend the <a href="__REPO__/docs/three-body-history.md">equal-mass result</a> to unequal masses and show exactly where the guarantee ends. If A is heavier, the same masses and side order can yield A in the middle, B in the middle, or a collision.</p>
         </div>
+        <svg class="lineupSketch" viewBox="0 0 460 206" role="img" aria-labelledby="sketchTitle sketchDesc">
+          <title id="sketchTitle">From a triangle to a straight line</title>
+          <desc id="sketchDesc">BC is the longest side and AB the shortest. When B has at least the mass of A, the first lineup is B, A, C, with all three bodies distinct.</desc>
+          <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M32 145 136 23 141 145Z" fill="#dceee6" stroke="#65867f" stroke-width="2"/>
+            <path d="M32 145 136 23" stroke="#006c62" stroke-width="3"/>
+            <path d="M193 101H259m-9-8 9 8-9 8" stroke="#728584" stroke-width="2"/>
+            <path d="M294 99H432" stroke="#006c62" stroke-width="2.5"/>
+          </g>
+          <circle cx="352" cy="99" r="22" fill="#c7e8d9"/>
+          <g fill="#006c62"><circle cx="141" cy="145" r="9"/><circle cx="352" cy="99" r="9"/></g>
+          <g fill="#ac431d"><circle cx="32" cy="145" r="12"/><circle cx="294" cy="99" r="12"/></g>
+          <g fill="#655db0"><circle cx="136" cy="23" r="9"/><circle cx="432" cy="99" r="9"/></g>
+          <g text-anchor="middle" fill="currentColor">
+            <g font-size="19" font-weight="600">
+              <text x="164" y="151">A</text><text x="10" y="134">B</text><text x="110" y="28">C</text>
+              <text x="294" y="71">B</text><text x="352" y="71" fill="#006c62">A</text><text x="432" y="71">C</text>
+            </g>
+            <text x="225" y="80" font-size="23" fill="#006c62" font-family="Georgia,serif">m<tspan dy="5" font-size="14">B</tspan><tspan dy="-5"> ≥ m</tspan><tspan dy="5" font-size="14">A</tspan></text>
+            <g font-size="17" fill="#40595c"><text x="87" y="193">At release</text><text x="363" y="193">First lineup</text></g>
+          </g>
+        </svg>
+        <div class="findingLinks tryLinks" role="navigation" aria-label="Check the result">
+          <a class="action primary" href="#lineup">Test the rule ↓</a>
+          <a href="#simulation">3D orbit ↓</a>
+          <a href="__REPO__/docs/side-order.md">Full proof ↗</a>
+        </div>
+      </div>
+      <div class="evidence tryLinks">
+        <p><a href="__REPO__/docs/lineup-certificate.md">Collision bound ↗</a> Start A and B one unit apart. For masses 4, 1 and 1, we proved they collide for at least one starting position of C in an interval just 10<sup>−11</sup> units wide.</p>
+        <p><a href="#response">Quantum limit ↓</a> For a Gaussian wave with equal springs, the best unit quadratic push gives a <strong>90.92%</strong> chance that C is closer to A than to B. It remains optimal at every normalized margin. <a href="#quantum">Try gravity ↓</a></p>
+      </div>
+      <!--__LINEUP__-->
+      <div class="orbitIntro waveHeading">
+        <div>
+          <p class="kicker">Explore the full motion</p>
+          <h2 id="title3d">Three bodies, <em>two arrows.</em></h2>
+        </div>
+        <p>Draw an arrow from C to A and one from C to B. Their difference gives the third side. Here you can give the bodies starting velocities, change their masses and turn the view in 3D.</p>
       </div>
       <div class="lab orbitLab" id="simulation">
         <div class="stage">
@@ -110,7 +148,6 @@
           <p class="fine">The arrows carry direction as well as length. Knowing only the lengths can leave two opposite spins looking identical.</p>
         </div>
       </section>
-      <!--__LINEUP__-->
       <!--__PUSH__-->
       <!--__WAVE__-->
       <section class="limit how" id="turning">

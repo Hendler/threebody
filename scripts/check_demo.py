@@ -20,6 +20,22 @@ def load(page):
         page.goto(FILE.as_uri())
 
 
+def findings(page):
+    at = page.locator
+    result = at(".finding")
+    assert result.is_visible() and result.bounding_box()["y"] < 160
+    assert "Predict the first lineup" in at("#finding").text_content()
+    assert "B is at least as heavy as A" in result.locator("strong").text_content()
+    assert "If A is heavier" in result.text_content()
+    assert result.locator("a[href$='/docs/side-order.md']").is_visible()
+    assert result.locator("a[href$='/docs/three-body-history.md']").is_visible()
+    assert at(".evidence a[href$='/docs/lineup-certificate.md']").is_visible()
+    assert "90.92%" in at(".evidence").text_content()
+    assert at("#lineup").bounding_box()["y"] < at("#simulation").bounding_box()["y"]
+    at(".findingLinks a[href='#simulation']").click()
+    assert page.url.endswith("#simulation")
+
+
 def lineup(page):
     at = page.locator
     at(".tryLinks a[href='#lineup']").click()
@@ -486,6 +502,8 @@ def orbit(page):
     for w in (1360, 910, 810, 660, 440, 390, 320):
         page.set_viewport_size({"width":w,"height":900})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), w
+        assert at(".findingLinks").bounding_box()["height"] < 62, w
+        assert at(".lineupSketch").bounding_box()["width"] > 270, w
         assert scene.bounding_box()["height"] >= 300
         assert at("#waveMap").bounding_box()["height"] >= 170
         assert at("#wavePlay").bounding_box()["width"] >= 30
@@ -502,6 +520,7 @@ def check(page):
     page.on("request", lambda r: network.append(r.url) if r.url.startswith("http") else None)
     page.set_default_timeout(5000)
     load(page)
+    findings(page)
     orbit(page)
     at = page.locator
     ids = page.locator("[id]").evaluate_all("nodes=>nodes.map(n=>n.id)")
