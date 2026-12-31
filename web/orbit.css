@@ -55,6 +55,13 @@
 .sideLegend b{font-weight:400}
 .how .data{padding:26px;border:1px solid #dce1da;border-radius:14px;background:#fcfdf9}
 .how .inset{background:#e6f0e9;border-color:#d4e0d9}
+.estimate{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(32px,7.2vw,114px);align-items:start;padding-bottom:30px}
+.estimate a.action{text-decoration:none}
+.estimate table{margin-top:12px}
+.estimate tbody th{color:var(--teal)}
+.estimate td{overflow-wrap:anywhere}
+.movingObserver{display:flex;align-items:center;gap:10px;font-weight:550;font-size:15px;cursor:pointer;margin:18px 0}
+.movingObserver input{margin:0;width:18px;height:18px;accent-color:var(--teal);flex:none}
 .simpleRule{display:flex;gap:18px;justify-content:center;align-items:center;color:var(--teal);
   font:clamp(18px,1.8vw,26px)/1.45 var(--serif);margin:18px 0 23px}
 .simpleRule>span:last-child>span{display:block;text-align:center;padding:3px 7px}
@@ -71,6 +78,7 @@
   .simpleRule{font-size:17px}
 }
 @media(max-width:900px){
+  .estimate{grid-template-columns:1fr;gap:20px}
   .orbitLab{grid-template-columns:1fr}
   .space{min-height:clamp(340px,58vw,468px)}
   .orbitPanel{display:grid;grid-template-columns:1fr 1fr;gap:16px 23px}

@@ -100,6 +100,29 @@
           <p class="fine">The arrows carry direction as well as length. Knowing only the lengths can leave two opposite spins looking identical.</p>
         </div>
       </section>
+      <details id="weigh">
+        <summary>Can three frames reveal the masses?</summary>
+        <div class="how estimate">
+          <div>
+            <p>Hide the masses and velocities. Use just the first three sets of 3D positions and their times. How much does each path bend?</p>
+            <p><strong>Sides</strong> uses the changing arrows between bodies. <strong>Paths</strong> uses the motion of each body and assumes the camera never accelerates.</p>
+            <label class="movingObserver"><input type="checkbox" id="accelerating"> Simulate an accelerating camera for these readings</label>
+            <div class="actions">
+              <button id="weighSwap" class="action">Try the equilateral orbit</button>
+              <a href="#simulation" class="action">View this orbit ↑</a>
+            </div>
+          </div>
+          <div class="data" aria-live="polite">
+            <h3 id="weighName">Mass estimates</h3>
+            <table aria-labelledby="weighName">
+              <thead><tr><th scope="col">Body</th><th scope="col">Input</th><th scope="col">Sides</th><th scope="col">Paths</th></tr></thead>
+              <tbody id="estimates"></tbody>
+            </table>
+            <p class="fine" id="weighStory"></p>
+            <p class="fine">These are estimates from a noiseless simulation. Small position errors can swamp the result. <a href="__REPO__/docs/weighing.md">Check the limits&nbsp;↗</a></p>
+          </div>
+        </div>
+      </details>
       <section class="limit how" id="turning">
         <div>
           <p class="kicker">A prediction you can check</p>

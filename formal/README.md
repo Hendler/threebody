@@ -17,6 +17,8 @@ Run `just proof` at the repository root using `just` and Lean 4.37.1 (pinned in 
 
 The physical assumptions, differentiation, conservation, choice of coordinates, sorting, extension of the normal through a lineup, sharp examples and time integration are in the mathematical proof. Lean checks the algebraic implications. It does not certify the orbit integrator or the browser.
 
+[`Mass.identifiable`](Mass.lean) checks the necessary and sufficient condition for side accelerations to identify the three masses, for any collection of coordinates and times. `Mass.radiusBound` checks the scalar inequality for the mass error given the least-squares decomposition. [The inverse problem](../docs/weighing.md) explains that decomposition, sharpness, the geometric exceptions and the assumptions behind the three-frame estimates.
+
 ## Four readings and one push
 
 [Proof with calculus](../docs/four-readings.md) · [Physical assumptions](../docs/pulse-physics.md)

@@ -28,6 +28,8 @@ This follows by subtracting the Newtonian accelerations of two bodies. The cente
 
 Newton's equations determine the motion from exact initial data between collisions. Chaos can amplify small errors. Brownian motion introduces random increments. The 3D experiment uses deterministic gravity alone, with no privileged body or extra spatial dimension.
 
+**Can three frames reveal the masses?** [Try an accelerating camera](https://hendler.github.io/threebody/#weigh). The paths bend, yet the sides still give the same estimates. Run `python3 -B scripts/weigh_triangle.py` or give it a CSV downloaded from the lab. It uses three frames of positions, then predicts the rest. The [derivation](docs/weighing.md) explains the ambiguous shapes and gives a sharp error bound for exact geometry and bounded acceleration errors.
+
 ## A test against the Moon
 
 [Play January 2025](https://hendler.github.io/threebody/#moon). Take only the starting positions, velocities and published gravity constants. After 30 days the two-body prediction of the Moon's position relative to Earth misses JPL Horizons by **19,815 km**. The three-body prediction that includes the Sun misses by **0.90 km**. Neither run gets corrections. The camera can follow Earth because the equations account for its acceleration too.

@@ -139,7 +139,39 @@ function triangleModel() {
     const origin=add(result.origin,mul(result.velocity,frame.t));
     return {x:frame.q.map(q=>add(q,origin)),v:frame.v.map(v=>add(v,result.velocity))};
   }
-  return {add,sub,mul,dot,cross,norm,unit,solve,absolute,acceleration,restore,geometry,momentum,january};
+
+  // Three equally spaced position samples only. The moving camera is irrelevant.
+  // Compare the information in the sides to the full inertial paths.
+  function weigh([left,middle,right]) {
+    if (!right) throw Error("This run stopped before it could record three frames.");
+    const h=middle.t-left.t;
+    if (!(h>0 && Math.abs(right.t-middle.t-h)<1e-9*h)) throw Error("Use equally spaced frames.");
+    const acc=middle.x.map((p,i)=>mul(add(sub(left.x[i],p),sub(right.x[i],p)),1/(h*h)));
+    const f=close(two(middle.x)).map(x=>mul(x,1/norm(x)**3));
+    const a=close(two(acc)), s=sum(f), ss=dot(s,s);
+    const product=(x,y)=>total(x.map((v,i)=>dot(v,y[i])));
+    const energy=product(f,f);
+    const positive=m=>m.every(x=>Number.isFinite(x) && x>0) ? m : null;
+
+    // Crossing each body's acceleration with one of its pull directions
+    // removes the corresponding unknown. The other coefficient is a mass.
+    const paths=positive(f.map((v,i)=>{
+      const j=(i+1)%3,k=(i+2)%3;
+      const u=cross(f[k],v), w=cross(v,f[j]), den=dot(u,u)+dot(w,w);
+      return den<=1e-18*energy*energy ? NaN :
+        (dot(u,cross(v,acc[j]))+dot(w,cross(v,acc[k])))/den;
+    }));
+    if (ss<=1e-18*energy) {
+      return {paths,sides:null,equilateral:true,mass:-product(f,a)/energy};
+    }
+    const beta=f.map(x=>dot(x,s)/ss);
+    const p=f.map((x,i)=>sub(x,mul(s,beta[i]))), size=product(p,p);
+    if (size<=1e-18*energy) return {paths,sides:null,collinear:true};
+    const mass=-product(p,a)/size;
+    const sides=positive(a.map((x,i)=>beta[i]*mass+dot(x,s)/ss));
+    return {paths,sides,mass};
+  }
+  return {add,sub,mul,dot,cross,norm,unit,solve,absolute,acceleration,restore,geometry,momentum,january,weigh};
 }
 
 if (typeof module!=="undefined") module.exports=triangleModel;

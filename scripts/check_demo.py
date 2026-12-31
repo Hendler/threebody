@@ -76,6 +76,19 @@ def orbit(page):
     assert "line up" in at("#lineStory").text_content()
     assert "0.93" in at("#turnSpeed").text_content()
     at("#restore3d").click()
+    page.evaluate("location.hash = 'weigh'")
+    first = at("#estimates tr").first
+    first.wait_for()
+    assert first.locator("td").all_text_contents() == ["1", "0.999981", "0.999983"]
+    at("#accelerating").check()
+    assert first.locator("td").all_text_contents() == ["1", "0.999981", "1.185905"]
+    at("#weighSwap").click()
+    assert at("#scenario").input_value() == "ring"
+    assert "total near 3.0000" in at("#weighStory").text_content()
+    at("#accelerating").uncheck()
+    assert first.locator("td").all_text_contents() == ["1", "—", "0.999987"]
+    at("#weighSwap").click()
+    assert at("#scenario").input_value() == "tilt"
     assert at("#twoError").text_content() == "19,815 km"
     assert at("#threeError").text_content() == "0.90 km"
     at("#moonView").click()
@@ -95,6 +108,8 @@ def orbit(page):
     at("#body0-0").fill("1.01")
     at("#inputs3d [type=submit]").click()
     assert at("#orbitName").text_content() == "Custom"
+    assert at("#weighName").text_content() == "Custom orbit"
+    assert abs(float(first.locator("td").nth(1).text_content())-1.01) < .0001
     play.click()
     with page.expect_download() as save:
         at("#trackCsv").click()

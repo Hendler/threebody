@@ -25,7 +25,7 @@ function startLab(config) {
       }
     }
     if (destination) {
-      if (destination===el("initial")) destination.open=true;
+      if (destination.matches("details")) destination.open=true;
       if (destination===el("top") || destination===el("spin")) window.scrollTo(0,0);
       else destination.scrollIntoView({block:"start"});
     }
@@ -47,7 +47,7 @@ function motionLab(cases) {
   const choice=el("scenario");
   const degrees=angle=>(angle*180/Math.PI).toFixed(1)+"°";
   const current=()=>run.frames[index];
-  let run,index=0,dirty=0,options;
+  let run,runName,index=0,dirty=0,options;
   function selectView(name) {
     for (const button of buttons) button.setAttribute("aria-pressed",String(button.dataset.view===name));
   }
@@ -133,6 +133,41 @@ function motionLab(cases) {
     }
     return data;
   }
+  function weigh() {
+    const moving=el("accelerating").checked;
+    const data=run.frames.slice(0,3).map(frame=>{
+      // The observer accelerates at 0.05 along x. Only its readings change.
+      const offset=[moving ? .025*frame.t**2 : 0,0,0];
+      return {t:frame.t,x:math.absolute(run,frame).x.map(p=>math.sub(p,offset))};
+    });
+    const table=el("estimates");
+    table.replaceChildren();
+    set("weighName",runName);
+    set("weighSwap",choice.value==="ring" ? "Try the tumbling triangle" : "Try the equilateral orbit");
+    if (data.length<3) {
+      set("weighStory","This orbit stopped before it could record three frames.");
+      return;
+    }
+    const {sides,paths,equilateral,collinear,mass}=math.weigh(data);
+    for (let i=0;i<3;i++) {
+      const row=table.insertRow(), header=document.createElement("th");
+      header.scope="row";
+      header.textContent="ABC"[i];
+      row.append(header);
+      row.insertCell().textContent=Number(run.m[i].toPrecision(6)).toString();
+      for (const value of [sides,paths]) {
+        row.insertCell().textContent=value ? value[i].toFixed(6) : "—";
+      }
+    }
+    let story="Small differences come from the time between frames.";
+    if (equilateral) story="The sides give a total near "+mass.toFixed(4)+
+      ". Every split of that total gives the same relative accelerations in an equilateral triangle.";
+    else if (collinear) story="At a straight lineup one snapshot of accelerations leaves the masses ambiguous.";
+    else if (!sides || !paths) story="A dash means these readings could not resolve three positive masses.";
+    else if (moving) story="The side estimates stay the same because a shared acceleration cancels.";
+    if (moving) story+=" The camera accelerates by 0.05 along x. The path calculation mistakes this for gravity.";
+    set("weighStory",story);
+  }
   function load(input,autoplay,custom=false) {
     run=math.solve(input);
     const last=run.frames.at(-1);
@@ -144,6 +179,8 @@ function motionLab(cases) {
     el("orbitWarning").hidden=!run.warning;
     set("formNote",run.warning || "The CSV includes position and velocity in the original frame for each body.");
     set("orbitName",custom ? "Custom" : "Orbit");
+    runName=custom ? "Custom orbit" : cases[choice.value].name;
+    if (el("weigh").open) weigh();
     writeInputs(input);
     updateOptions();
     plot();
@@ -214,6 +251,7 @@ function motionLab(cases) {
   el("undo3d").addEventListener("click",()=>preset(false));
   el("restore3d").addEventListener("click",()=>{
     choice.value="tilt";
+    el("accelerating").checked=false;
     el("speed3d").value="1";
     for (const input of [...layers,...follows]) input.checked=input.defaultChecked;
     preset(!reduced.matches);
@@ -225,6 +263,12 @@ function motionLab(cases) {
   el("closer").addEventListener("click",()=>scene.magnify(1.22));
   el("farther").addEventListener("click",()=>scene.magnify(1/1.22));
   el("trackCsv").addEventListener("click",csv);
+  el("weigh").addEventListener("toggle",()=>{if (el("weigh").open) weigh();});
+  el("accelerating").addEventListener("change",weigh);
+  el("weighSwap").addEventListener("click",()=>{
+    choice.value=choice.value==="ring" ? "tilt" : "ring";
+    preset(!reduced.matches);
+  });
   document.querySelector(".orbitCaption a").addEventListener("click",()=>{el("initial").open=true;});
   el("above3d").addEventListener("click",()=>featured("tilt"));
   el("pass3d").addEventListener("click",()=>featured("pass"));

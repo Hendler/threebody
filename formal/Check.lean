@@ -8,7 +8,10 @@ import Perfect
 import Direction
 import Camera
 import Plane
+import Mass
 
+#print axioms PairMotion.Mass.identifiable
+#print axioms PairMotion.Mass.radiusBound
 #print axioms PairMotion.Plane.sideLaw
 #print axioms PairMotion.Plane.recover
 #print axioms PairMotion.Plane.normalSquare
