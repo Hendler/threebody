@@ -34,4 +34,33 @@ private def verifyData (source : String) : Bool := Id.run do
 
 #guard verifyData (include_str "../examples/grasse-2024.csv")
 
+-- Compare the two forecasts with the source they start from. The table
+-- uses six decimal places in metres. No observed range enters the check.
+private def micrometres (s : String) : Option Nat := do
+  let [m, u] := s.splitOn "." | none
+  guard (u.length == 6)
+  return (← m.toNat?) * 1000000 + (← u.toNat?)
+
+private def difference (a b : String) : Option Nat := do
+  let x ← micrometres a
+  let y ← micrometres b
+  return (x - y) + (y - x)
+
+private def checkSwaps (source : String) : Bool := Id.run do
+  let lines := (source.trimAscii.toString.splitOn "\n").drop 1
+  let mut grasse := 0
+  let mut apache := 0
+  let mut largest := 0
+  for line in lines do
+    let [station, _, _, jpl, jm, _, inpop, im, _] := line.splitOn "," | return false
+    if station == "Grasse" then grasse := grasse + 1
+    else if station == "Apache Point" then apache := apache + 1
+    else return false
+    let some j ← pure (difference jpl jm) | return false
+    let some i ← pure (difference inpop im) | return false
+    largest := max largest (max j i)
+  return grasse == 963 && apache == 131 && 26000 < largest && largest < 27000
+
+#guard checkSwaps (include_str "../examples/lunar-ranges.csv")
+
 end PairMotion.Range

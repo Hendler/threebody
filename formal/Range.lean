@@ -55,4 +55,23 @@ theorem worstCount {b : K} (radius : 0 ≤ b) (xs : List (K × K))
         dsimp [t]
         split <;> grind
 
+def distance (a b : K) : K :=
+  if a < b then b - a else a - b
+
+/-- A bound on the change of a predicted range holds for the change in
+absolute miss against every common reading. It is sharp, since the reading
+can equal either prediction. This does not bound the miss itself. -/
+theorem rangeSwap (a b allowance : K) :
+    (∀ reading : K,
+      distance (distance a reading) (distance b reading) ≤ allowance) ↔
+    distance a b ≤ allowance := by
+  constructor
+  · intro h
+    specialize h a
+    unfold distance at *
+    grind
+  · intro h reading
+    unfold distance at *
+    grind
+
 end PairMotion.Range

@@ -10,8 +10,12 @@ import Camera
 import Plane
 import Mass
 import Range
+import Omission
 
 #print axioms PairMotion.Range.worstCount
+#print axioms PairMotion.Range.rangeSwap
+#print axioms PairMotion.Omission.pairContribution
+#print axioms PairMotion.Omission.shortArc
 #print axioms PairMotion.Mass.identifiable
 #print axioms PairMotion.Mass.radiusBound
 #print axioms PairMotion.Plane.sideLaw

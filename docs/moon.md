@@ -4,6 +4,8 @@
 
 **What is the reference?** This replay measures 3D agreement with JPL Horizons. To check our forecasts and JPL against measured round-trip times, see the [Grasse laser comparison](laser.md). A laser range constrains only one direction.
 
+**Which planets matter?** The [extended replay](planets.md) measures the shift from adding each planet separately and compares both JPL and INPOP21a with two observatories. In the live view, choose a planet and drag the magnified **Gap to JPL**. Each dot shows the 3D difference on one day. The ring radius adapts to each model.
+
 The Earth can sit still **on the screen** while the Sun pulls on it. In a frame following Earth, the Moon's acceleration includes the difference between the Sun's pulls on the Moon and Earth. Ignoring the Sun loses that difference.
 
 Start with the same Earth and Moon position and velocity on January 1, 2025. Predict forward without correcting the trajectories. Measure the three-dimensional separation between our Moon-from-Earth vector and the corresponding [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) vector. A miss along the orbit counts even if the Earth–Moon distance happens to agree.

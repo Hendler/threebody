@@ -2,7 +2,7 @@
  * read a single one of the 30 later Horizons positions. */
 function moonLab(config) {
   "use strict";
-  const {initial,check}=config;
+  const {initial,check,residuals}=config;
   const math=triangleModel(), {add,sub,mul,norm,cross}=math;
   const frames=math.january(initial), references=[frames[0].three,...check];
   const axis=cross(frames[0].three,sub(initial.v[2],initial.v[1]));
@@ -11,7 +11,55 @@ function moonLab(config) {
   const canvas=el("moonSky"),ctx=canvas.getContext("2d");
   const scene=orbitScene(canvas,math,()=>{if (!pending) pending=requestAnimationFrame(render);});
   const colors={three:"#76edd0",two:"#ffab74"};
-  let close=false,index=frames.length-1,pending=0,day=-1;
+  let close=false,gap=false,index=frames.length-1,pending=0,day=-1;
+  const option=el("extraPlanet");
+  function distance(m) {
+    if (m===0) return "0 m";
+    if (m<.01) return (1000*m).toFixed(2)+" mm";
+    if (m<1) return (100*m).toFixed(2)+" cm";
+    return m.toLocaleString("en-US",{maximumFractionDigits:2,minimumFractionDigits:2})+" m";
+  }
+  function scoreSelection() {
+    const p=residuals[option.value][day];
+    el("planetShift").textContent=distance(norm(sub(p,residuals.three[day])));
+    el("planetError").textContent=distance(norm(p));
+  }
+
+  // The origin is the contemporaneous JPL state. Each point is a daily
+  // three-dimensional difference, in metres. Lines only connect samples.
+  function drawOffsets() {
+    const points=residuals[option.value], origin=[0,0,0];
+    const radius=Math.max(...points.map(p=>norm(p)));
+    const project=scene.projection(origin,radius*1.22);
+    const dot=(p,size,color)=>{
+      const [x,y]=project(p);
+      ctx.beginPath(); ctx.arc(x,y,size,0,Math.PI*2);
+      ctx.fillStyle=color; ctx.fill();
+    };
+    // Orient the three rings in the reference coordinate planes.
+    ctx.lineWidth=1;
+    for(let k=0;k<3;k++) {
+      ctx.beginPath();
+      for(let i=0;i<=100;i++) {
+        const t=i*Math.PI/50, p=[0,0,0];
+        p[k]=radius*Math.cos(t); p[(k+1)%3]=radius*Math.sin(t);
+        const [x,y]=project(p);
+        if (i) ctx.lineTo(x,y); else ctx.moveTo(x,y);
+      }
+      ctx.strokeStyle="#9fc5d044"; ctx.stroke();
+    }
+    const [cx,cy]=project(origin), [px,py]=project(points[day]);
+    ctx.strokeStyle=colors.two;ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(px,py);ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();
+    for(let i=0;i<points.length;i++){
+      const [x,y]=project(points[i]);
+      if (i) ctx.lineTo(x,y); else ctx.moveTo(x,y);
+    }
+    ctx.strokeStyle="#75e6cf60";ctx.stroke();
+    for(let i=1;i<points.length;i++) dot(points[i],i===day ? 5.5 : 2.25,i<=day ? colors.three : "#58988e");
+    dot(origin,3.3,"white");
+  }
   function km(x) {
     const digits=x===0 || x>=100 ? 0 : x<.1 ? 3 : 2;
     return x.toLocaleString("en-US",{minimumFractionDigits:digits,maximumFractionDigits:digits})+" km";
@@ -20,6 +68,7 @@ function moonLab(config) {
   function render() {
     pending=0;
     if (!canvas.clientWidth) return;
+    if (gap) {drawOffsets();return;}
     const current=frames[index];
     const target=close ? mul(add(current.three,current.two),.5) : [0,0,0];
     const span=close ? 42000 : 475000;
@@ -69,6 +118,7 @@ function moonLab(config) {
     if (date!==day) {
       day=date;
       const frame=frames[day*96], ref=references[day];
+      scoreSelection();
       el("twoError").textContent=km(norm(sub(frame.two,ref)));
       el("threeError").textContent=km(norm(sub(frame.three,ref)));
       el("moonDate").textContent=day ? "Distance from JPL on January "+(day+1) : "Starting positions · January 1";
@@ -79,22 +129,34 @@ function moonLab(config) {
     el("lunarSeek").setAttribute("aria-valuetext","January "+(day+1)+", 2025");
     render();
   }
-  function focus(onMoon) {
-    close=onMoon;
+  function focus(view) {
+    close=view==="moon";
+    gap=view==="gap";
     el("moonView").setAttribute("aria-pressed",String(close));
-    el("earthView").setAttribute("aria-pressed",String(!close));
+    el("earthView").setAttribute("aria-pressed",String(!close && !gap));
+    el("residualView").setAttribute("aria-pressed",String(gap));
+    el("offsetLegend").hidden=!gap;
+    el("orbitLegend").hidden=gap;
+    if (gap) {
+      const radius=Math.max(...residuals[option.value].map(p=>norm(p)));
+      el("offsetLegend").textContent="JPL at center · Ring radius "+distance(radius);
+    }
+    canvas.setAttribute("aria-label",(gap ? "Daily 3D differences from JPL for "+option.selectedOptions[0].textContent :
+      "Predicted lunar orbits with and without solar gravity")+". Drag to rotate or use the arrow keys.");
     scene.view("home",null,axis);
-    scene.view("above",null,axis);
+    if (!gap) scene.view("above",null,axis);
     render();
   }
   scene.resize();
-  focus(false);
+  focus("earth");
   const clock=playback({
     stage:canvas,seek:el("lunarSeek"),play:el("lunarPlay"),output:el("lunarDay"),
     reduced:window.matchMedia("(prefers-reduced-motion: reduce)"),speed:()=>2,paint,label:"month"
   });
-  el("earthView").addEventListener("click",()=>focus(false));
-  el("moonView").addEventListener("click",()=>focus(true));
+  el("earthView").addEventListener("click",()=>focus("earth"));
+  el("moonView").addEventListener("click",()=>focus("moon"));
+  el("residualView").addEventListener("click",()=>focus("gap"));
+  option.addEventListener("change",()=>{ scoreSelection(); focus("gap"); });
   for (const button of checks) button.addEventListener("click",()=>clock.scrub(Number(button.dataset.day)));
   new ResizeObserver(()=>{scene.resize();render();}).observe(canvas);
   clock.draw();

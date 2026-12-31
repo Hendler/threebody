@@ -107,7 +107,7 @@
             <tbody id="laserScores"></tbody>
           </table>
           <p id="laserVerdict"><span aria-live="polite"></span> <button id="showException">See an exception</button></p>
-          <p class="fine"><span id="laserScope"></span> All three range errors include our approximate light-time calculation and atmospheric correction.</p>
+          <p class="fine"><span id="laserScope"></span> All three range errors include our approximate light-time calculation and atmospheric correction. <a href="#planets">See what changes with ten bodies ↓</a></p>
           <div class="readingLinks"><a href="__REPO__/docs/laser.md" class="textlink">Method and checks&nbsp;↗</a><button class="textlink" id="laserCsv">Download readings ↓</button></div>
         </div>
         <div class="laserPlayground">
@@ -160,11 +160,57 @@
           </div>
         </div>
       </section>
+      <section class="limit how" id="planets" aria-labelledby="planetTitle">
+        <div>
+          <p class="kicker">Two telescopes · 2024</p>
+          <h2 id="planetTitle">Which forces close the gap?</h2>
+          <p>Start with the Sun, Earth and Moon. Add the other seven planets, then Earth’s bulge, relativity and the Moon’s uneven gravity as it turns. Each “+” row keeps the previous changes.</p>
+          <div class="stationInputs">
+            <label>Observatory
+              <select id="stationChoice"><option>Grasse</option><option>Apache Point</option></select>
+            </label>
+            <label>Starting orbit
+              <select id="orbitSource"><option value="de440">JPL DE440</option><option value="inpop21a">INPOP21a</option></select>
+            </label>
+          </div>
+          <fieldset>
+            <legend class="sr">When to restart the ten-body calculation</legend>
+            <div class="segment">
+              <label><input type="radio" name="planetStart" id="planetMonthly" checked><span>Restart monthly</span></label>
+              <label><input type="radio" name="planetStart" id="planetAnnual"><span>Start once on Jan 1</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="data">
+          <h3 id="stationTitle"></h3>
+          <table aria-label="Absolute errors in measured range">
+            <thead><tr><th scope="col">Model</th><th scope="col">Median miss</th><th scope="col">95th percentile</th></tr></thead>
+            <tbody id="planetScores"></tbody>
+          </table>
+          <p class="fine"><strong>Can we skip 21 pairs?</strong> Let each added planet interact only with the Sun, Earth and Moon. Keep the detailed corrections within the original trio.</p>
+          <p id="pairResult" aria-live="polite"></p>
+          <div class="gapStats">
+            <span>Largest range gap<b id="maxRange"></b></span>
+            <span>Largest 3D gap<b id="maxSpace"></b></span>
+          </div>
+          <p class="fine" id="gapScope"></p>
+        </div>
+        <div class="planetNotes">
+          <p class="fine">The starting orbit supplies positions, velocities and gravity constants. Every model uses the same approximate telescope and timing calculation. Similar misses along one line of sight can hide a larger difference in space.</p>
+          <p class="fine">With point masses alone, skipping the 21 pairs between added planets changes the Earth–Moon vector by <strong>less than 4 µm on day one</strong> for all 24 monthly starts. <a href="__REPO__/docs/omission.md">Check the bound ↗</a></p>
+          <div class="readingLinks">
+            <a class="textlink" href="lunar-forecast.pdf">One-page results ↗</a>
+            <a class="textlink" href="__REPO__/docs/planets.md">How it works ↗</a>
+            <a class="textlink" href="__REPO__/examples/lunar-ranges.csv">All 1,094 readings ↗</a>
+            <a class="textlink" href="#moon">Try one planet at a time ↓</a>
+          </div>
+        </div>
+      </section>
       <section class="limit how" id="moon">
         <div>
           <p class="kicker">Orbit replay · January 2025</p>
           <h2>What does the Sun change?</h2>
-          <p>Start from JPL’s January 1 positions and velocities. Predict the Moon’s position relative to Earth for 30 days without corrections. The Sun pulls on both bodies by slightly different amounts.</p>
+          <p>Start with JPL’s January 1 positions and velocities. Predict the Moon’s position relative to Earth for 30 days from that single start. The Sun pulls on both bodies by slightly different amounts.</p>
           <h3 id="moonDate">Distance from JPL on January 31</h3>
           <div class="errors">
             <span>Earth + Moon <b id="twoError"></b></span>
@@ -174,7 +220,26 @@
             <button data-day="0">Jan 1</button><button data-day="7">Jan 8</button>
             <button data-day="14">Jan 15</button><button data-day="30">Jan 31</button>
           </div>
-          <p class="fine">Here we compare two predicted orbits with <a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a>. The numbers measure agreement in 3D. Only the <a href="#laser">laser test</a> above compares predictions with measurements.</p>
+          <label class="planetOption" for="extraPlanet">Change the three-body prediction
+            <select id="extraPlanet">
+              <optgroup label="Add just one planet">
+                <option>Mercury</option><option>Venus</option><option>Mars</option><option>Jupiter</option>
+                <option>Saturn</option><option>Uranus</option><option>Neptune</option>
+              </optgroup>
+              <optgroup label="All seven other planets">
+                <option value="planets">Ten point masses</option>
+                <option value="earth">Also Earth’s bulge</option>
+                <option value="gr">Also relativity</option>
+                <option value="full">Also the Moon’s shape · 45 pairs</option>
+                <option value="reduced" selected>Simplified model · 24 pairs</option>
+              </optgroup>
+            </select>
+          </label>
+          <div class="gapStats">
+            <span>Shift from three bodies<b id="planetShift"></b></span>
+            <span>Gap to JPL<b id="planetError"></b></span>
+          </div>
+          <p class="fine">Choose <strong>Gap to JPL</strong> to magnify the selected model’s daily 3D offsets from <a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a>. The scale changes with the model. The <a href="#laser">laser tests</a> compare predictions with measurements.</p>
           <a class="textlink" href="__REPO__/docs/moon.md">Check the inputs and results&nbsp;↗</a>
         </div>
         <div class="stage controlled">
@@ -184,9 +249,11 @@
               <div class="views" role="group" aria-label="Moon camera">
                 <button id="earthView" aria-pressed="true">Earth view</button>
                 <button id="moonView" aria-pressed="false">Moon close-up</button>
+                <button id="residualView" aria-pressed="false">Gap to JPL</button>
               </div>
             </div>
-            <div class="moonLegend"><span>● With Sun</span><span>○ Without Sun</span><span>· JPL daily</span></div>
+            <div class="moonLegend" id="orbitLegend"><span>● With Sun</span><span>○ Without Sun</span><span>· JPL daily</span></div>
+            <div class="moonLegend" id="offsetLegend" hidden></div>
           </div>
           <div class="transport">
             <button id="lunarPlay" class="pairPlay">Play month</button>

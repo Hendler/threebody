@@ -38,10 +38,10 @@ MIRRORS = (
 )
 
 
-def fetch(directory):
+def fetch(directory, sources=SOURCES):
     directory.mkdir(exist_ok=True, parents=True)
     paths = []
-    for url, digest in SOURCES.items():
+    for url, digest in sources.items():
         path = directory / url.rsplit("/", 1)[-1]
         if not path.exists():
             print("Fetching", path.name, flush=True)
@@ -69,10 +69,10 @@ def check_hash(path, expected):
             raise ValueError(f"unexpected source contents in {path.name}")
 
 
-def records(lines):
-    """Select every 2024 Grasse normal point before computing any residual."""
+def records(lines, station=1910):
+    """Select every 2024 normal point at one station before computing any residual."""
     for s in lines:
-        if s[2:6] != "2024" or int(s[38:43]) != 1910:
+        if s[2:6] != "2024" or int(s[38:43]) != station:
             continue
         if s[0] != "5":
             raise ValueError("expected POLAC MINI format")
@@ -82,7 +82,7 @@ def records(lines):
         )
 
 
-def build(spice, measurements):
+def build(spice, measurements, site=GRASSE):
     def state(body, t, origin="0"):
         # Geometric vectors. Light travel is modeled in laser_check, exactly once.
         return spice.spkezr(str(body), t, "J2000", "NONE", origin)[0].tolist()
@@ -102,7 +102,7 @@ def build(spice, measurements):
             start = spice.str2et(month + "-01 00:00:00 TDB")
             starts[month] = [state(body, start) for body in (10, 399, 301)]
         t = spice.str2et(measurement.utc)
-        ground = fixed("ITRF93", GRASSE, t)
+        ground = fixed("ITRF93", site, t)
         reflector = fixed("MOON_PA_DE440", MIRRORS[measurement.target], t)
         # Millimetres for positions. The velocity is used for a few seconds.
         digits = [6] * 3 + [9] * 3

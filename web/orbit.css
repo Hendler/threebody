@@ -196,7 +196,54 @@
   .simpleRule{font-size:15px}
   .sideLegend{font-size:11.5px}
 }
-#moon{scroll-margin-top:12px;align-items:center}
+#planets,#moon{scroll-margin-top:12px;align-items:center}
+#planets{row-gap:0}
+@media(min-width:901px) {
+  #planets>div:first-child{align-self:end}
+  #planets .data{grid-column:2;grid-row:1/3}
+  #planets .planetNotes{align-self:start}
+}
+@media(max-width:900px) {
+  #planets .planetNotes{margin-top:18px}
+}
+#planets .fine{font-size:14px}
+#planets fieldset{margin:16px 0}
+#planets .segment{background:#e3ebe6}
+.stationInputs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.stationInputs label,.planetOption{display:block;min-width:0;font-size:14px;font-weight:600}
+.stationInputs select,.planetOption select{display:block;width:100%;margin-top:6px}
+#planets table{margin-top:12px}
+#planets td{font:13px ui-monospace,monospace;white-space:nowrap;padding-left:6px}
+#planets th{line-height:1.3}
+#planets th:first-child{width:45%}
+#planetScores [data-model=reduced]{color:var(--teal);background:#e7f3ec}
+#planetScores [data-model=reduced] td{font-weight:650}
+#planetScores [data-model=reference]{background:#eff0eb}
+#planetScores :is(th,td){padding-block:9px}
+#planetScores>tr>:first-child{padding-left:6px}
+#planetScores>tr>:last-child,#planets thead th:last-child{padding-right:6px}
+#planets #pairResult{margin-top:4px;font-size:14px;font-weight:600;color:var(--ink)}
+.gapStats{display:flex;gap:clamp(17px,3.3vw,52px);margin-top:14px}
+.gapStats span{color:var(--quiet);font-size:14px}
+.gapStats b{font:600 clamp(18px,1.62vw,23px)/1.5 ui-monospace,monospace;letter-spacing:-.05em;display:block;color:var(--teal)}
+#moon .gapStats{margin:9px 0 14px}
+.planetOption{border-top:1px solid var(--rule);padding-top:16px}
+#offsetLegend{color:var(--foam);text-align:center;line-height:1.4;padding-inline:16px}
+@media(max-width:480px){
+  .stationInputs{gap:10px}
+  .stationInputs select{font-size:13px;padding-left:7px;padding-right:20px;background-position:right 6px center}
+  #planets .segment span,.gapStats span{font-size:13px}
+  #planets td{font-size:12px}
+  #planets th{font-size:12px}
+  #planets .data{padding:18px 12px}
+  .gapStats b{font-size:17px}
+  #moon .views button{padding:7px 6px;font-size:11.5px}
+}
+@media(max-width:360px) {
+  #planets .segment span{font-size:12px}
+  #planets table :is(td,th){font-size:11px;padding-inline:3px}
+  #moon .views button{padding-inline:4px;font-size:11px}
+}
 .errors{display:flex;gap:clamp(20px,3.1vw,50px);margin:12px 0 14px;font-size:14px}
 .errors span:first-child{color:var(--rust)}
 .errors span+span{color:var(--teal)}

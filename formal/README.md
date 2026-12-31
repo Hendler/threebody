@@ -25,6 +25,17 @@ In the [lunar laser test](../docs/laser.md), each row lists two absolute misses.
 
 [Grasse.lean](Grasse.lean) separately runs an executable `#guard` check on the 963 CSV records. It converts round-trip ticks and millimetre predictions to integer units of $1/(2\times 10^{13})$ metres and checks both starting rules at six allowances, including the two majority transitions. This calculation uses the archived numbers. The theorem takes bounds as hypotheses. Neither check establishes a real-world error allowance or certifies the original orbit calculation.
 
+In the [two-station test](../docs/planets.md), [`Range.rangeSwap`](Range.lean) checks a different statement. The largest change in absolute error over every possible common measurement equals the distance between the predictions. A second `#guard` in [Grasse.lean](Grasse.lean) reads [1,094 paired ranges](../examples/lunar-ranges.csv) in integer micrometres. It checks that the largest change across the two sources with monthly starts is between 26 and 27 mm.
+
+## How much do the 21 omitted interactions matter?
+
+[The derivation](../docs/omission.md) bounds the change in the 3D Earth-to-Moon vector during the first day from identical starting data. This comparison uses only Newtonian point masses.
+
+- [`Omission.pairContribution`](Omission.lean) collects the two contributions from each omitted pair to one component of the fourth derivative. `Omission.shortArc` eliminates the unknown constants from the two integral estimates to obtain the finite-time bound.
+- [Enclosures.lean](Enclosures.lean) reads the initial data as exact decimals. Its executable checks cover all 24 starts, including separation along straight paths, the bounds on accelerations and their sensitivities, and the common limit below 4 µm. [Python](../scripts/omission.py) repeats the checks with rational arithmetic.
+
+The calculus and the argument that both solutions stay in their enclosures are in the written proof. These checks give no bound for the extended model with shape and relativity, for numerical integration, or for absolute accuracy against the Moon.
+
 ## Four readings and one push
 
 [Proof with calculus](../docs/four-readings.md) · [Physical assumptions](../docs/pulse-physics.md)

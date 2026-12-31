@@ -91,17 +91,18 @@ proof:
   cd formal
   export LEAN_PATH=../results/formal
   mkdir -p "$LEAN_PATH"
-  for unit in Dependence Separation Four Plane Mass Range OneBit Spin Mask Forecast Pulse FourReadings Moment Direction ShortPulse LongPulse Perfect Camera; do
+  for unit in Dependence Separation Four Plane Mass Range Omission OneBit Spin Mask Forecast Pulse FourReadings Moment Direction ShortPulse LongPulse Perfect Camera; do
     lean -j1 -DwarningAsError=true -o "$LEAN_PATH/$unit.olean" "$unit.lean"
   done
   lean -j1 -DwarningAsError=true "$PWD/Grasse.lean"
+  lean -j1 -DwarningAsError=true "$PWD/Enclosures.lean"
   lean -j1 -DwarningAsError=true Check.lean
 
 # Rebuild the single offline file with the same model as the Python experiment.
 demo:
   python3 -B scripts/build_demo.py
 
-# Keep the paper and the interactive experiment in sync.
+# Keep both one-page notes and the interactive experiment in sync.
 paper: demo
   #!/usr/bin/env bash
   set -euo pipefail
@@ -110,11 +111,13 @@ paper: demo
   python3 -B scripts/paper_data.py > results/pair-paper/values.tex
   pdflatex -halt-on-error -interaction=nonstopmode -output-directory=results/pair-paper academic_paper.tex
   grep -q '(1 page,' results/pair-paper/academic_paper.log || { echo 'Expected a single page' >&2; exit 1; }
-  cp results/pair-paper/academic_paper.pdf .
+  pdflatex -halt-on-error -interaction=nonstopmode -output-directory=results/pair-paper docs/lunar-forecast.tex
+  grep -q '(1 page,' results/pair-paper/lunar-forecast.log || { echo 'Expected a single lunar page' >&2; exit 1; }
+  cp results/pair-paper/academic_paper.pdf results/pair-paper/lunar-forecast.pdf .
 
 pair-paper: paper
 
-# Run explicitly after committing the regenerated lab and one-page paper.
+# Run explicitly after committing the regenerated lab and both notes.
 publish:
   bash scripts/publish_pages.sh
 

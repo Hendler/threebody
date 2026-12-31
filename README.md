@@ -1,6 +1,6 @@
 # Three bodies, one moving plane
 
-[**Run the 3D simulation**](https://hendler.github.io/threebody/) · [Predict the Moon](https://hendler.github.io/threebody/#laser) · [Weigh the bodies](https://hendler.github.io/threebody/#weigh) · [One-page paper](academic_paper.pdf) · [Full proof](docs/turning-plane.md) · [Lean](formal/README.md)
+[**Run the 3D simulation**](https://hendler.github.io/threebody/) · [Predict the Moon](https://hendler.github.io/threebody/#planets) · [Lunar note](lunar-forecast.pdf) · [Weigh the bodies](https://hendler.github.io/threebody/#weigh) · [One-page paper](academic_paper.pdf) · [Full proof](docs/turning-plane.md) · [Lean](formal/README.md)
 
 Three points make a triangle. Two arrows give you the whole triangle. Keep the arrows, how fast they change, and the motion of the center of mass. With the three masses, that's enough to follow every body in 3D.
 
@@ -28,17 +28,28 @@ This follows by subtracting the Newtonian accelerations of two bodies. The cente
 
 Newton's equations determine the motion from exact initial data between collisions. Chaos can amplify small errors. Brownian motion introduces random increments. The 3D experiment uses deterministic gravity alone, with no privileged body or extra spatial dimension.
 
-## Which orbit matches the laser measurements?
+## How close can a small model get to the Moon?
 
-[Replay a measured round trip](https://hendler.github.io/threebody/#laser). JPL DE440 matched the lunar laser data from Grasse more closely than our three-body model on **952 of 963** readings from 2024. The median absolute range miss was **2,722 km** with Earth and Moon alone, **70.8 m** with the Sun included and **0.44 m** with JPL DE440.
+[Try one planet at a time in 3D](https://hendler.github.io/threebody/#moon). After 30 days in January 2025 the predicted Earth-to-Moon position differed from JPL Horizons by **19,815 km** with two bodies and **902 m** with the Sun. Adding seven more point masses made it **1,049 m**. Adding Earth's bulge, relativity and the Moon's rotating, uneven gravity brought it to **6.3 cm** with 24 pairs. That measures agreement with a [published orbit](docs/moon.md) from a shared start.
 
-Those scores use JPL starting positions and velocities each month. Choose **Start once on Jan 1** to see the three-body median miss grow to **224 m**. JPL comes closer on **960 of 963** readings in that comparison.
+### Compare predictions with real measurements
 
-Laser timing measures range along one line of sight. Our approximate light-time calculation and surface geometry contribute to all three errors. [Check the measurements and limitations](docs/laser.md) or run `python3 -B scripts/laser_check.py` offline. Add `--one-start` for the January start.
+[Replay a laser pulse](https://hendler.github.io/threebody/#laser). At Grasse in 2024, JPL DE440 came closer than the three-body model on **952 of 963** readings with monthly restarts. The median absolute range miss fell from **2,722 km** with Earth and Moon to **70.85 m** with the Sun. The [uncertainty slider](docs/laser.md) shows how many comparisons survive a chosen allowance for errors.
 
-**Could those errors change the result?** Try the uncertainty slider. Even if each reported miss were off by 10 m, JPL would still come closer on at least **539 readings** with monthly starts. The [Lean proof](formal/Range.lean) checks why a gap larger than twice the allowance survives. The 10 m is a hypothetical test.
+[Switch between two telescopes and two published orbits](https://hendler.github.io/threebody/#planets). We restarted each month with the named source's positions, velocities and gravity constants. These are median absolute errors in **metres** against the same 2024 laser data for each station.
 
-[Play January 2025 in 3D](https://hendler.github.io/threebody/#moon) to isolate the effect of the Sun. After 30 days the predicted Moon position relative to Earth differs from JPL Horizons by **19,815 km** with two bodies and **0.90 km** with three. This [separate experiment](docs/moon.md) measures agreement with JPL, using no laser data. Run `python3 -B scripts/lunar_check.py` to reproduce it.
+| Station | Readings | Source | Ten point masses | With corrections, 24 pairs | Published orbit |
+|---|---:|---|---:|---:|---:|
+| Grasse | 963 | JPL DE440 | 60.769 | **0.445** | 0.443 |
+| Apache Point | 131 | JPL DE440 | 89.587 | **0.476** | 0.477 |
+| Grasse | 963 | INPOP21a | 60.690 | **0.418** | 0.422 |
+| Apache Point | 131 | INPOP21a | 89.671 | **0.535** | 0.541 |
+
+**Why 24 pairs?** Keep the triangle and connect each of seven planets to its three corners. All ten bodies move. Going from 45 pairs to 24 and keeping the detailed corrections within the trio changed every monthly range prediction by **less than 1 mm**. For pure Newtonian gravity the [first-day proof](docs/omission.md) bounds the effect of skipping those 21 interactions on the Earth-to-Moon vector by **less than 4 µm** at all 24 starts.
+
+**What the scores mean.** The 24-pair forecast stayed within **27 mm in range** and **10 cm in 3D** of the source at all 1,094 observation times with monthly restarts. Starting just once in January grew the largest 3D gap to **3.54 m**. A laser measures one direction. Shared errors in our approximate telescope and timing model can hide orbit differences. Similar scores here cannot establish equal accuracy.
+
+See the [one-page lunar note](lunar-forecast.pdf), [data and methods](docs/planets.md) and [Lean checks](formal/README.md). Run `python3 -B scripts/planet_check.py --show` to inspect the table, `python3 -B scripts/planet_check.py --all` to recompute the comparisons with Node.js, and `python3 -B scripts/omission.py` for the first-day bound.
 
 ## Can three frames reveal the masses?
 
@@ -62,7 +73,7 @@ In the default orbit, the line sweeps **582.6°** in nine time units. Integratin
 
 ## Reproduce and verify
 
-Python 3.11+ uses the standard library. The [two-arrow solver](scripts/triangle.py) integrates the two sides with velocity Verlet. Tests compare it to an independent [Cartesian solver](scripts/forced_motion.py) and the [browser implementation](web/triangle.js). The fixed-step solvers stop before close encounters they detect as too fast to resolve. Numerical error can still accumulate.
+The Python scripts run on 3.11+ with the standard library. Install Node.js to include the JavaScript integrations in the tests. The [two-arrow solver](scripts/triangle.py) integrates the two sides with velocity Verlet. Tests compare it to an independent [Cartesian solver](scripts/forced_motion.py) and the [browser implementation](web/triangle.js). The fixed-step solvers stop before close encounters they detect as too fast to resolve. Numerical error can still accumulate.
 
 ```sh
 python3 -B scripts/triangle.py --case tilt --steps 4320
@@ -72,10 +83,10 @@ just proof
 just paper
 ```
 
-- `just demo` rebuilds the standalone HTML from [web/](web/). `just paper` also regenerates the graph and the [one-page PDF](academic_paper.pdf) with pdfLaTeX, Latin Modern and TikZ.
+- `just demo` rebuilds the standalone HTML from [web/](web/). `just paper` also regenerates the graph and both one-page PDFs, [the moving plane](academic_paper.pdf) and [the lunar forecast](lunar-forecast.pdf), with pdfLaTeX, Latin Modern and TikZ.
 - `just proof` runs Lean 4.37.1 on one thread without Mathlib. The [formal scope](formal/README.md) lists the algebraic statements and their assumptions. Calculus, physical interpretation and numerical integration are separate.
 - Browser tests use Playwright. Run `python3 -B scripts/check_demo.py` with optional `--browser webkit` or `--browser firefox`. Add `--orbit-preview docs/plane.webp` to regenerate the animation with FFmpeg.
-- After committing the generated files, `just publish` publishes only the HTML, PDF and an empty `.nojekyll` to `origin/gh-pages`. GitHub Pages serves that branch from its root.
+- After committing the generated files, `just publish` publishes only the HTML, both PDFs and an empty `.nojekyll` to `origin/gh-pages`. GitHub Pages serves that branch from its root.
 
 ## If you can only measure distances
 

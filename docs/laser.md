@@ -2,7 +2,9 @@
 
 [Replay a laser pulse](https://hendler.github.io/threebody/#laser) · [Measurements and predictions](../examples/grasse-2024.csv) · [Calculate the ranges](../scripts/laser_check.py) · [Tests](../scripts/test_pair_laser.py)
 
-**JPL DE440 came closest.** A telescope at Grasse, France, recorded how long light took to reach a reflector on the Moon and return. For each reading, we asked what the same clock would have recorded for three different orbits. We express the timing error as a distance by multiplying by the speed of light and dividing by two.
+**JPL DE440 came closest among these three orbits.** A telescope at Grasse, France, recorded how long light took to reach a reflector on the Moon and return. For each reading, we asked what the same clock would have recorded for three different orbits. We express the timing error as a distance by multiplying by the speed of light and dividing by two.
+
+The [ten-body comparison](planets.md) adds the other seven planets, body shape, relativity, a second telescope and a second published orbit. For three bodies with monthly JPL starts, its separate integration gives a median of 70.852 m, within 5 mm of the 70.847 m calculated here.
 
 ## What the clock tells us
 

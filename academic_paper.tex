@@ -66,7 +66,7 @@ Keep the sides $e_A=C-B$ and $e_B=A-C$ and their velocities. The third side is $
 \vspace{4pt}
 The center coasts. Add its position to $(m_C e_B-m_B e_C)/M$ to recover A, then follow the sides to B and C. Differentiation gives the velocities. No body is fixed and no extra spatial dimension is used.\par
 \vspace{5pt}
-{\small\repo{docs/laser.md}{Lunar laser test.} With monthly JPL starts and a shared approximate timing model, median absolute range errors on \readings{} \href{https://polac.obspm.fr/llrdatae.html}{Grasse readings in 2024} were \earthonly{} km (Earth and Moon), \withsun{} m (add the Sun) and \jplrange{} m (JPL DE440). Even if each error shifts by up to 10 m, JPL beats three bodies on \repo{formal/Range.lean}{at least \minwins{} readings}.\par}
+{\small\repo{docs/laser.md}{Lunar laser test.} With monthly JPL starts and common approximate timing, median absolute range errors on \readings{} \href{https://polac.obspm.fr/llrdatae.html}{Grasse readings in 2024} were \earthonly{} km (Earth and Moon), \withsun{} m (add the Sun), \compactrange{} m (\href{https://hendler.github.io/threebody/lunar-forecast.pdf}{ten bodies with shape and relativity}) and \publishedrange{} m (JPL DE440). A range constrains one line of sight.\par}
 \divider
 \subhead{Why the line cannot stall}
 Write $q_i,v_i$ for positions and velocities relative to the center, $n$ for a unit normal to the moving plane, $w_i=v_i\cdot n$ and $d=\mathbf J\times n$ along the gold line. Since $q_i\cdot n=0$, we have $q_i\cdot\dot n=-w_i$. Expand $\mathbf J=\sum m_i q_i\times v_i$ in the azimuth formula to get

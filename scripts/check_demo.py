@@ -133,6 +133,32 @@ def orbit(page):
     assert abs(float(records[928]["measured_m"])-383539517.4293) < .0001
     assert sum(abs(float(row["de440_m"])-float(row["measured_m"])) <
                abs(float(row["sun_earth_moon_m"])-float(row["measured_m"])) for row in records) == 952
+    at("#laser a[href='#planets']").click()
+    assert page.url.endswith("#planets")
+    assert at("#planets a[href='lunar-forecast.pdf']").is_visible()
+    assert "963 readings on 67 dates" in at("#stationTitle").text_content()
+    def scores(key):
+        return at(f"#planetScores [data-model='{key}'] td").all_text_contents()
+    assert scores("three") == ["70.852 m", "243.162 m"]
+    assert scores("reduced") == ["0.445 m", "1.131 m"]
+    assert scores("reference") == ["0.443 m", "1.137 m"]
+    assert "0.96 mm" in at("#pairResult").text_content()
+    assert at("#maxRange").text_content() == "2.53 cm"
+    assert at("#maxSpace").text_content() == "9.74 cm"
+    at("#planetAnnual").check()
+    assert scores("reduced")[0] == "0.466 m" and at("#maxSpace").text_content() == "3.54 m"
+    at("#stationChoice").select_option("Apache Point")
+    assert "131 readings on 23 dates" in at("#stationTitle").text_content()
+    at("#orbitSource").select_option("inpop21a")
+    assert scores("reduced")[0] == "0.503 m"
+    assert scores("reference")[0] == "0.541 m"
+    at("#planetMonthly").check()
+    assert scores("reduced")[0] == "0.535 m"
+    at("#orbitSource").select_option("de440")
+    assert scores("reduced")[0] == "0.476 m"
+    at("#stationChoice").select_option("Grasse")
+    at("#planets a[href='#moon']").click()
+    assert page.url.endswith("#moon")
     at(".tryLinks a[href='#weigh']").click()
     assert page.url.endswith("#weigh")
     first = at("#estimates tr").first
@@ -156,6 +182,23 @@ def orbit(page):
     assert at("#forecastCheck").is_visible()
     assert at("#twoError").text_content() == "19,815 km"
     assert at("#threeError").text_content() == "0.90 km"
+    assert at("#planetError").text_content() == "6.26 cm"
+    at("#residualView").click()
+    assert "7.11 cm" in at("#offsetLegend").text_content()
+    sky = at("#moonSky")
+    def lunar_pixels():
+        page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(0))))")
+        return sky.evaluate("e=>e.toDataURL()")
+    snapshot = lunar_pixels()
+    sky.press("ArrowLeft")
+    assert lunar_pixels() != snapshot
+    at("#extraPlanet").select_option("Venus")
+    assert at("#planetShift").text_content() == "135.57 m"
+    assert at("#planetError").text_content() == "1,023.02 m"
+    assert at("#orbitLegend").is_hidden()
+    at("#extraPlanet").select_option("Mars")
+    assert at("#planetShift").text_content() == "21.00 m"
+    at("#extraPlanet").select_option("reduced")
     at("[data-day='7']").click()
     assert at("#threeError").text_content() == "0.17 km"
     assert at("[data-day='7']").get_attribute("aria-pressed") == "true"
@@ -164,8 +207,11 @@ def orbit(page):
     assert at("#threeError").text_content() == "0.64 km"
     at("#moonView").click()
     assert at("#moonView").get_attribute("aria-pressed") == "true"
+    assert at("#offsetLegend").is_hidden()
     at("#lunarSeek").press("Home")
     assert at("#threeError").text_content() == "0 km"
+    assert at("#planetShift").text_content() == "0 m"
+    assert at("#planetError").text_content() == "0 m"
     at("#lunarSeek").press("ArrowRight")
     assert at("#threeError").text_content() == "0.004 km"
     at("#lunarPlay").click()
