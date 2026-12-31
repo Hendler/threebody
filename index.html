@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Follow three bodies in 3D with two relative arrows. Switch quantum phase to see which triangles become more likely under the same gravitational attraction.">
+  <meta name="description" content="Drop three masses and predict the first lineup. Explore a collision bracket, a moving triangle in 3D and the best push for a quantum cloud.">
   <title>Three bodies, two arrows · Threebody</title>
   <style>
 :root{
@@ -603,7 +603,7 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
 .hamiltonian,.beatEquation{font:italic clamp(20px,1.73vw,25px)/1.5 var(--serif);color:var(--teal)}
 .hamiltonian{margin:5px 0 16px}
 .hamiltonian span{display:inline-block}
-#quantum,#response{border-top:1px solid var(--rule);padding:45px 0 48px;scroll-margin-top:8px}
+#quantum,#response,#lineup{border-top:1px solid var(--rule);padding:45px 0 48px;scroll-margin-top:8px}
 .waveHeading,.waveExplanation{display:grid;grid-template-columns:1fr 1.06fr;align-items:center;gap:clamp(22px,4vw,65px)}
 .waveHeading{margin-bottom:24px}
 .waveHeading h2{font-size:clamp(32px,3.3vw,48px);margin-top:8px}
@@ -695,7 +695,7 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
   .waveControls{gap:13px}
 }
 @media(max-width:900px){
-  #quantum,#response{padding:32px 0}
+  #quantum,#response,#lineup{padding:32px 0}
   .waveLab{grid-template-columns:1fr}
   .waveHeading,.waveExplanation{grid-template-columns:1fr;gap:13px}
   .waveControls{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;align-items:center}
@@ -732,6 +732,30 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
   .shapePicker h3{font-size:14px}
   .traceSwitch{font-size:13px}
 }
+
+#dropSpace{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#dropSpace:focus-visible{outline-offset:-4px}
+#dropBar{position:absolute;top:16px;left:5%;right:5%;display:flex;justify-content:space-between;pointer-events:none;font-size:14px}
+#dropNow{font-weight:600;color:var(--foam)}
+#dropSeek{--fill:var(--foam);--rest:#49606a;flex:1;min-width:30px}
+#dropTime{font-size:14px;width:10ch}
+#lineup .segment label{flex:1}
+#lineup .segment{margin:6px 0}
+#lineup .waveJumps{gap:24px}
+#dropResult{font-size:21px;color:var(--teal)}
+#closeUp{width:100%;max-height:177px}
+#closeUp text{text-anchor:middle;fill:var(--ink);font-size:14px;font-weight:600}
+#dropRule{min-height:2.8em}
+@media(max-width:480px){
+  #lineup .transport{gap:9px;padding-inline:12px}
+  #dropBar,#dropTime,#lineup .clockLink{font-size:12px}
+  #lineup .shapePicker .mono{font-size:13px}
+}
+
+.capControl{margin-top:18px;width:min(82%,355px)}
+.capControl label{display:flex;justify-content:space-between;font-size:14px;gap:10px;flex-wrap:wrap}
+#capMargin{--fill:var(--foam);--rest:#49606a;width:100%}
+#maxReport{margin-top:-6px}
   </style>
 </head>
 <body>
@@ -758,15 +782,15 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
     </nav>
   </header>
   <main id="top">
-    <noscript>This simulation needs JavaScript. The <a href="academic_paper.pdf">one-page paper</a> explains both models.</noscript>
+    <noscript>This simulation needs JavaScript. The <a href="academic_paper.pdf">one-page paper</a> explains the first lineup.</noscript>
         <section id="motion" aria-labelledby="title3d">
       <h1 id="title3d">Three bodies, <em>two arrows.</em></h1>
       <div class="orbitIntro">
         <p class="intro">Start at C. Draw one arrow to A and one to B. That gives the whole triangle.<br class="wide">
-          Drag to turn the 3D view, then see what happens when a wave replaces the orbit.</p>
+          Predict who ends up in the middle, then see how a push steers a quantum wave.</p>
         <div class="tryLinks" role="navigation" aria-label="Explore the model">
-          <span class="kicker">One energy, two ways to evolve</span>
-          <div><a href="#idea">Equation ↓</a><a href="#response">First push ↓</a><a href="#quantum">Quantum ↓</a></div>
+          <span class="kicker">Explore the experiments</span>
+          <div><a href="#lineup">Lineup ↓</a><a href="#response">Best push ↓</a><a href="#quantum">Quantum ↓</a></div>
         </div>
       </div>
       <div class="lab orbitLab" id="simulation">
@@ -871,18 +895,98 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
           <p class="fine">The arrows carry direction as well as length. Knowing only the lengths can leave two opposite spins looking identical.</p>
         </div>
       </section>
+            <section id="lineup" aria-labelledby="dropTitle">
+        <div class="waveHeading">
+          <div>
+            <p class="kicker">Gravity · Drop all three from rest</p>
+            <h2 id="dropTitle">Who lands in the middle?</h2>
+          </div>
+          <p>Start with <b>BC longest, AC next, AB shortest.</b> If B weighs at least as much as A, the first lineup has A in the middle. If B also weighs at least as much as C, all three sides keep their rank. Try swapping the heavy body.</p>
+        </div>
+        <div class="lab waveLab">
+          <div class="stage">
+            <div class="space">
+              <canvas id="dropSpace" tabindex="0" role="img" aria-label="Three masses falling from rest. Drag or use arrow keys to turn the view."></canvas>
+              <div id="dropBar"><span id="dropNow"></span><span>Drag to rotate</span></div>
+            </div>
+            <div class="transport">
+              <button id="dropPlay" class="play" aria-label="Play free fall" title="Play free fall">
+                <svg class="playIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4 20 12 7 20z"/></svg>
+                <svg class="pauseIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+              </button>
+              <button id="dropZero" class="clockLink">Start</button>
+              <input id="dropSeek" type="range" min="0" max="1" step=".005" value="0" aria-label="Free fall playback, slower near lineup">
+              <button id="dropEnd" class="clockLink">Lineup</button>
+              <output class="mono" id="dropTime" for="dropSeek" aria-live="off"></output>
+            </div>
+          </div>
+          <aside class="waveControls" aria-label="Compare first lineups">
+            <fieldset>
+              <legend>Choose the masses</legend>
+              <div class="segment">
+                <label><input type="radio" id="dropHeavyB" name="heavy" checked><span>B weighs 4</span></label>
+                <label><input type="radio" id="dropHeavyA" name="heavy"><span>A weighs 4</span></label>
+              </div>
+              <p class="fine">The other two weigh 1 each.</p>
+            </fieldset>
+            <div class="pushSliders">
+              <label for="dropOffset">Shift C toward A <output id="dropX" class="mono" for="dropOffset"></output></label>
+              <input type="range" id="dropOffset" min=".001" max=".5" step=".001" value=".02">
+            </div>
+            <div class="shapePicker">
+              <svg id="closeUp" viewBox="-70 -87 140 157" aria-label="Magnified view of A and B, with C always above" role="img">
+                <circle r="60" fill="#eef5f0" stroke="#bfd1cb"/>
+                <path d="M0 58V-62" stroke="#859b98" stroke-dasharray="3 3"/>
+                <text y="-69">Toward C ↑</text>
+                <path id="closeLine" stroke="#3d5456" stroke-width="2"/>
+                <g id="closeA"><circle r="14" fill="#79e6c7"/><text y="5">A</text></g>
+                <g id="closeB"><circle r="14" fill="#ffac80"/><text y="5">B</text></g>
+              </svg>
+              <div>
+                <h3>Close-up</h3>
+                <p class="mono">AB <span id="dropDistance"></span></p>
+                <p class="fine">Zoom follows the pair. The higher dot ends up in the middle at lineup.</p>
+              </div>
+            </div>
+            <div aria-live="polite">
+              <p class="fine">Simulated first lineup</p>
+              <h3 id="dropResult"></h3>
+              <p class="fine" id="dropRule"></p>
+            </div>
+            <div id="dropOrder" class="fine"></div>
+            <button id="dropSwap" class="action">Compare offsets 0.020 and 0.050</button>
+            <div class="waveJumps">
+              <label class="traceSwitch"><input type="checkbox" id="dropSides" checked>Triangle</label>
+              <label class="traceSwitch"><input type="checkbox" id="dropPlane" checked>Plane</label>
+            </div>
+          </aside>
+        </div>
+        <div class="caption waveCaption">The clock slows near the first lineup. A and B start one unit apart. C starts 1.2 units above their midpoint, shifted right by the slider.</div>
+        <div class="waveExplanation">
+          <div>
+            <h3>Where does the answer change?</h3>
+            <p>Give A four times the mass of B. Press <b>Compare</b> twice. The initial side ranking stays the same, yet B and A take turns in the middle. At 0.050 the lead changes twice. A separate calculation with rounding bounds proves that A and B collide for at least one shift between <b>0.03354879058</b> and <b>0.03354879059</b>. The slider samples either side. Uniqueness is open.</p>
+            <div class="readingLinks"><a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/lineup-lab.md">Slow clock ↗</a><a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/lineup-certificate.md">Check the interval ↗</a></div>
+          </div>
+          <div>
+            <h3>What if the masses are unknown?</h3>
+            <p>Move the slider all the way right. A now has a right angle. Any right or obtuse triangle keeps its longest side until the first lineup, whatever the three positive masses. For every acute scalene triangle, some mass choice can change the lead before then.</p>
+            <div class="readingLinks"><a class="textlink" href="academic_paper.pdf">One-page paper ↗</a><a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/side-order.md">Mass proof ↗</a><a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/shape-order.md">Angle proof ↗</a></div>
+          </div>
+        </div>
+      </section>
             <section id="response" aria-labelledby="pushTitle">
         <div class="waveHeading">
           <div>
             <p class="kicker">Classical and quantum · Three equal springs</p>
-            <h2 id="pushTitle">Can we steer the odds?</h2>
+            <h2 id="pushTitle">How far can one push go?</h2>
           </div>
-          <p>Start with a cloud of triangles, equally likely in every orientation. Give them a push. It changes classical velocities or quantum phase. For the kind of push below, <b>two numbers</b> tell us how the whole shape distribution starts to change.</p>
+          <p>Start with a round Gaussian cloud. Push A toward C and B away. At unit strength the best possible chance that C is nearer A is <b>90.92%</b> for the quantum wave. The same push and time win even if you move the finish line.</p>
         </div>
         <div class="lab waveLab pushLab">
           <div class="stage">
             <div id="pushScene">
-              <div class="diskKey"><b>Chance C is nearer A</b><span>Right half of each disk</span></div>
+              <div class="diskKey"><b id="capGoal">Chance C is nearer A</b><span>To the right of the dashed line</span></div>
               <div class="pushDisks">
                 <div>
                   <span class="plus">Classical</span><strong class="mono" id="classicalChance"></strong>
@@ -895,6 +999,10 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
               </div>
               <div class="densityLegend">Low density <span></span> High · log scale</div>
               <p id="springKey">Each point is one shape. The center is equilateral. The rim is a lineup.</p>
+              <div class="capControl">
+                <label for="capMargin">Move the finish line <output class="mono" id="marginValue" for="capMargin"></output></label>
+                <input type="range" id="capMargin" min="0" max=".90" step=".01" value="0">
+              </div>
             </div>
             <div class="transport">
               <button id="pushPlay" class="play" aria-label="Play comparison" title="Play comparison">
@@ -927,7 +1035,7 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
             </div>
             <p class="fine" id="pushReport" aria-live="polite"></p>
             <div class="pushPlot">
-              <div class="bar"><h3>Chance C is nearer A</h3><span class="unit">vs. time</span></div>
+              <div class="bar"><h3>Chance right of the line</h3><span class="unit">vs. time</span></div>
               <svg id="pushPlot" viewBox="0 0 340 140" role="img" aria-label="Classical and quantum chances in the equal-spring system">
                 <g fill="#4a6266" font-size="12">
                   <text x="1" y="14">100%</text><text x="8" y="66">50%</text><text x="15" y="118">0%</text>
@@ -943,6 +1051,8 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
               </svg>
               <div class="curveKey"><span>Classical</span><span>Quantum</span></div>
             </div>
+            <button type="button" class="action primary" id="bestPush">Show the quantum optimum</button>
+            <p class="fine" id="maxReport"></p>
             <label class="traceSwitch"><input type="checkbox" id="matchSpread">Match the momentum spread</label>
             <p id="spreadNote" class="fine"></p>
           </aside>
@@ -952,13 +1062,13 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
             <h3>What survives a change of force?</h3>
             <p>A push can couple every direction of both arrows. For a quadratic phase or the same linear velocity change, only two components <i>h</i> affect shape probabilities at the start. At disk point <i>d</i>, the mean change in shape velocity is</p>
             <p class="beatEquation">2 [ h − (h · d) d ]</p>
-            <p>For this cloud and a push of strength <i>k</i>, no shape event can gain probability faster at launch than <b>4k/π</b> per time unit. Aim right to reach that limit. This pulls A toward C and pushes B away from C. The same limit holds under gravity.</p>
+            <p>For this cloud and a push of strength <i>k</i>, no shape event can gain probability faster at launch than <b>4k/π</b> per time unit. Aim right with the line at zero to reach that limit. This pulls A toward C and pushes B away from C. The same limit holds under gravity.</p>
             <button type="button" id="pushOrbit" class="action">Try this push on one triangle under gravity ↑</button>
           </div>
           <div>
-            <h3>What happens later?</h3>
-            <p>Here three equal masses are joined in pairs by ideal springs. The curves are exact for the Gaussian clouds we chose. Both start at 50% with the same slope. Match the spreads and watch what happens to the rest of the curves.</p>
-            <div class="readingLinks"><a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/shape-response.md" class="textlink">The two numbers ↗</a><a href="#quantum" class="textlink">Try gravity ↓</a></div>
+            <h3>One optimum for every margin</h3>
+            <p>Three equal masses are joined by equal ideal springs. For this cloud the optimum holds across every time and all 21 coefficients of a quadratic phase at fixed energy. The controls explore two of those coefficients. Match the spreads to see the classical and quantum curves agree. With Newtonian gravity the optimum is open. A much stronger push, k = 25, guarantees over 99.35% at a zero margin by t = 0.040 in the stated units.</p>
+            <div class="readingLinks"><a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/focus.md" class="textlink">Sharp bound ↗</a><a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/focus-gravity.md" class="textlink">Bounds under gravity ↗</a></div>
           </div>
         </div>
       </section>
@@ -1068,7 +1178,7 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
           <div>
             <h3>What the bound covers</h3>
             <p>For these two starting waves, the formula stays within <b>0.5 percentage points</b> of the exact probability through t = 10.2. The model uses three distinguishable particles with Newtonian attraction and sets ℏ = 1. The 3D controls change only the optional white trace.</p>
-            <div class="readingLinks"><a href="academic_paper.pdf" class="textlink">One-page paper ↗</a><a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/triangle-wave.md" class="textlink">Derivation ↗</a><a href="https://github.com/Hendler/threebody/blob/research/pair-motion/formal/Wave.lean" class="textlink">Lean proof ↗</a></div>
+            <div class="readingLinks"><a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/focus-gravity.md" class="textlink">Gravity bounds ↗</a><a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/triangle-wave.md" class="textlink">Derivation ↗</a><a href="https://github.com/Hendler/threebody/blob/research/pair-motion/formal/Wave.lean" class="textlink">Lean proof ↗</a></div>
           </div>
         </div>
       </section>
@@ -2171,17 +2281,24 @@ if (typeof module!=="undefined") module.exports=triangleWave;
 
 /* Jacobi oscillators of frequency one. Each starting position component
  * has variance 1/2. Spread is the ratio of random momentum to position width. */
-function springCloud(t,u,v,spread) {
-  "use strict";
-  if (![t,u,v,spread].every(Number.isFinite) || spread<=0) {
-    throw new RangeError("Expected finite parameters and positive spread");
+function springCloud(t,u,v,spread,margin=0) {
+  if (![t,u,v,spread].every(Number.isFinite) || spread<=0 || !(Math.abs(margin)<1)) {
+    throw new RangeError("Expected finite parameters, positive spread and a margin inside the disk");
   }
   const c=Math.cos(t), s=Math.sin(t);
   const scale=2*c*s/(c*c+(u*u+v*v+spread*spread)*s*s);
   const x=u*scale, y=v*scale;
-  const r=x/Math.sqrt(1-y*y);
+  // The signs of the two eigenvalues of the threshold quadratic form
+  // are opposite. Their sum divided by their difference determines the odds.
+  const r=(x-margin)/Math.hypot(x-margin,Math.sqrt((1-margin**2)*Math.max(0,1-x*x-y*y)));
   const a=.5+(Math.asin(r)+r*Math.sqrt(Math.max(0,1-r*r)))/Math.PI;
   return {x,y,a};
+}
+
+function bestSpring(k,spread,margin) {
+  const lambda=Math.hypot(k,spread), b=k/lambda;
+  const r=(b-margin)/(1-b*margin);
+  return {time:Math.atan(1/lambda),a:.5+(Math.asin(r)+r*Math.sqrt(1-r*r))/Math.PI};
 }
 
 // Apply the same push to a triangle of Jacobi radius four in the Newtonian solver.
@@ -2196,7 +2313,7 @@ function pushOrbit(u,v,vertices=null) {
   return {name,m:[1,1,1],x,v:velocity,duration:.75,fromDisk:!!vertices};
 }
 
-if (typeof module!=="undefined") module.exports={springCloud,pushOrbit};
+if (typeof module!=="undefined") module.exports={springCloud,pushOrbit,bestSpring};
 </script>
 <script>
 /* Renderer shared by both trials. All positions come from the integrated paths. */
@@ -3113,6 +3230,137 @@ function orbitScene(canvas, math, changed) {
   return {resize,draw,view,magnify,projection};
 }
 
+/* Levi-Civita coordinates for one family of releases. See first_lineup.py.
+ * In the plane write A-B=w², y=C-CM_AB. Integrate with dt/ds=|w|².
+ * State = [w, dw/ds, y, dy/dt, specific energy of AB, t] in real pairs. */
+function dropTriangle(heavyA,offset) {
+  "use strict";
+  if (!(offset>=.001 && offset<=.5)) throw new RangeError("Offset outside the drop experiment");
+  const a=heavyA?4:1, b=5-a, m=[a,b,1];
+  const initial=[1,0,0,0,offset-(a-b)/10,1.2,0,0,-5,0];
+  function rate([x,z,p,q,y,h,v,l,e]) {
+    const r=x*x+z*z, u=x*x-z*z, w=2*x*z;
+    const ax=y-b*u/5, ay=h-b*w/5, bx=y+a*u/5, by=h+a*w/5;
+    const ar=Math.hypot(ax,ay)**-3, br=Math.hypot(bx,by)**-3;
+    const f=ax*ar-bx*br, g=ay*ar-by*br;
+    return [p,q,(e*x+r*(x*f+z*g))/2,(e*z+r*(x*g-z*f))/2,r*v,r*l,
+      -1.2*r*(a*ax*ar+b*bx*br),-1.2*r*(a*ay*ar+b*by*br),
+      2*((x*p-z*q)*f+(x*q+z*p)*g),r];
+  }
+  function step(s,d) {
+    const shift=(v,h)=>s.map((x,i)=>x+h*v[i]);
+    const k=rate(s), l=rate(shift(k,d/2)), p=rate(shift(l,d/2)), q=rate(shift(p,d));
+    return s.map((x,i)=>x+d*(k[i]+2*l[i]+2*p[i]+q[i])/6);
+  }
+  // Either factor of the area can vanish first. Testing the factors
+  // separately avoids stepping right over two very close zeros.
+  function before([x,z,,,y,h]) {
+    const t=.5*Math.atan2(h,y), c=Math.cos(t), s=Math.sin(t);
+    return x*c+z*s>0 && x*s-z*c>0;
+  }
+  const dt=1/128;
+  let s=initial, end=0;
+  while (end<2) {
+    const next=step(s,dt);
+    if (!before(next)) break;
+    end+=dt;
+    s=next;
+  }
+  if (end>=2) throw Error("Could not resolve the first lineup.");
+  let lo=0,hi=dt;
+  for (let i=0;i<42;i++) {
+    const mid=(lo+hi)/2;
+    if (before(step(s,mid))) lo=mid;
+    else hi=mid;
+  }
+  const last=step(s,hi);
+  end+=hi;
+  // Retain the physical clock and use smaller display intervals near lineup.
+  const frames=[];
+  let now=0;
+  s=initial;
+  for(let i=0;i<=200;i++) {
+    const target=end*(1-(1-i/200)**3);
+    while (now+dt<target) { s=step(s,dt); now+=dt; }
+    const [x,z,,,y,h,,,,t]=i===200 ? last : step(s,target-now);
+    const u=x*x-z*z, w=2*x*z, c=x*x+z*z;
+    const q=[b/5,-a/5].map(k=>[u*k-y/6,w*k-h/6,0]);
+    q.push([5*y/6,5*h/6,0]);
+    const vx=y+(a-b)*u/10, vy=h+(a-b)*w/10;
+    const norm=c*Math.hypot(vx,vy);
+    frames.push({t,q,c,plane:{n:[0,0,1],lineup:i===200},
+      right:(u*vy-w*vx)/norm, up:(u*vx+w*vy)/norm});
+  }
+  return {m,frames,scale:1.25,J:[0,0,0],middle:frames.at(-1).up>0?"A":"B"};
+}
+
+if (typeof module!=="undefined") module.exports=dropTriangle;
+
+function lineupLab() {
+  "use strict";
+  const el=id=>document.getElementById(id), canvas=el("dropSpace");
+  const offset=el("dropOffset"), mass=el("dropHeavyA");
+  const scene=orbitScene(canvas,triangleModel(),draw);
+  const dots=[el("closeA"),el("closeB")];
+  let run, index=0;
+  function draw() {
+    if (!run) return;
+    const frame=run.frames[index];
+    scene.draw(run,index,{follow:-1,triangle:el("dropSides").checked,plane:el("dropPlane").checked,
+      trails:true,labels:frame.c>.17});
+  }
+  function paint(fraction) {
+    if (!run) return;
+    index=Math.round(fraction*200);
+    const {t,c,right,up}=run.frames[index];
+    for (const [i,sign] of [1,-1].entries()) {
+      dots[i].setAttribute("transform","translate("+sign*39*right+" "+(-sign*39*up)+")");
+    }
+    el("closeLine").setAttribute("d","M"+(-39*right)+" "+39*up+"L"+39*right+" "+(-39*up));
+    el("dropDistance").textContent=c<.0001 ? c.toExponential(3) : c.toPrecision(4);
+    el("dropTime").textContent="t "+t.toFixed(6);
+    el("dropSeek").setAttribute("aria-valuetext","Time "+t.toFixed(6)+", AB "+c.toPrecision(4));
+    el("dropNow").textContent=index===200 ? run.middle+" in the middle" :
+      index===0 ? "At rest" : (up>0?"BC > AC":"AC > BC");
+    draw();
+  }
+  const clock=playback({stage:canvas,seek:el("dropSeek"),play:el("dropPlay"),
+    jump:el("dropZero"),output:el("dropTime"),reduced:window.matchMedia("(prefers-reduced-motion: reduce)"),
+    speed:()=>.17,paint,label:"free fall"});
+  function reset(fraction) {
+    const x=Number(offset.value);
+    run=dropTriangle(mass.checked,x);
+    el("dropX").textContent=x.toFixed(3);
+    offset.style.setProperty("--at",100*(x-.001)/.499+"%");
+    el("dropResult").textContent=run.middle+" between "+(run.middle==="A"?"B":"A")+" and C";
+    const order=["BC"];
+    for(const frame of run.frames) {
+      const lead=frame.up>0?"BC":"AC";
+      if (lead!==order.at(-1)) order.push(lead);
+    }
+    el("dropOrder").textContent="Longest side in sampled frames · "+order.join(" → ");
+    el("dropRule").textContent=!mass.checked ? "B is heaviest. Every triangle with this ranking keeps all three ranks." :
+      x===.5 ? "A starts at a right angle. Every choice of masses keeps BC longest." :
+      x>=.3 ? "The position of C relative to the center of mass of AB guarantees A in the middle." :
+      "A outweighs B. The initial ranking alone cannot tell us who finishes in the middle.";
+    clock.scrub(fraction);
+  }
+  for(const control of [mass,el("dropHeavyB"),offset]) {
+    control.addEventListener("input",()=>reset(index/200));
+  }
+  for(const layer of [el("dropSides"),el("dropPlane")]) layer.addEventListener("change",draw);
+  el("dropEnd").addEventListener("click",()=>clock.scrub(1));
+  el("dropSwap").addEventListener("click",()=>{
+    mass.checked=true;
+    offset.value=Number(offset.value)<.034?".050":".020";
+    reset(1);
+  });
+  new ResizeObserver(()=>{scene.resize();draw();}).observe(canvas);
+  reset(0);
+  scene.view("above",run.frames[0],run.J);
+  draw();
+}
+
 /* An independent check. Both predictions run to completion before we
  * read a single one of the 30 later Horizons positions. */
 function moonLab(config) {
@@ -3793,7 +4041,8 @@ function responseLab(tryPush) {
   const plotX=t=>44+286*t/horizon, plotY=p=>114-104*p;
   const clean=x=>Math.abs(x)<1e-8?0:x;
   const pct=p=>(100*p).toFixed(2)+"%";
-  let u,v,spread,time=0;
+  const cap=el("capMargin");
+  let u,v,spread,margin,time=0;
 
   function drawMap(canvas,{x,y,a}) {
     const ctx=canvas.getContext("2d"), r=canvas.width/2;
@@ -3810,14 +4059,15 @@ function responseLab(tryPush) {
     ctx.fillStyle=gradient;
     ctx.beginPath(); ctx.arc(r,r,r-1,0,2*Math.PI); ctx.fill();
     ctx.strokeStyle="#d2eeef"; ctx.lineWidth=1; ctx.stroke();
-    ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(r,1); ctx.lineTo(r,2*r-1); ctx.stroke();
+    const edge=r*(1+margin), dh=r*Math.sqrt(1-margin*margin)-1;
+    ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(edge,r-dh); ctx.lineTo(edge,r+dh); ctx.stroke();
     ctx.setLineDash([]);
-    canvas.setAttribute("aria-label","Shape density. C is closer to A with probability "+pct(a)+".");
+    canvas.setAttribute("aria-label","Shape density. Probability to the right of the line "+pct(a)+".");
   }
   function paint(t) {
     time=t;
     for (const [name,dot,width] of [["classical","classic",spread],["quantum","quantum",1]]) {
-      const cloud=springCloud(t,u,v,width);
+      const cloud=springCloud(t,u,v,width,margin);
       drawMap(el(name+"Disk"),cloud);
       el(name+"Chance").textContent=pct(cloud.a);
       el(dot+"Dot").setAttribute("cx",plotX(t));
@@ -3828,7 +4078,7 @@ function responseLab(tryPush) {
   function curve(width) {
     let d="";
     for(let i=0;i<=200;i++) {
-      const t=horizon*i/200, p=springCloud(t,u,v,width).a;
+      const t=horizon*i/200, p=springCloud(t,u,v,width,margin).a;
       d+=(i?"L":"M")+plotX(t).toFixed(2)+" "+plotY(p).toFixed(2);
     }
     return d;
@@ -3837,6 +4087,13 @@ function responseLab(tryPush) {
     const degrees=Number(angle.value), strength=Number(magnitude.value), radians=degrees*Math.PI/180;
     u=clean(strength*Math.cos(radians));
     v=clean(strength*Math.sin(radians));
+    margin=Number(cap.value);
+    cap.style.setProperty("--at",100*margin/.9+"%");
+    el("marginValue").textContent="x > "+margin.toFixed(2);
+    el("capGoal").textContent=margin?"Chance of beating the margin":"Chance C is nearer A";
+    const best=bestSpring(strength,1,margin);
+    el("maxReport").textContent="Quantum limit "+pct(best.a)+" at t = "+best.time.toFixed(4)+
+      " with a rightward push at this strength.";
     spread=match.checked ? 1 : .5;
     angle.style.setProperty("--at",(degrees+180)/3.6+"%");
     magnitude.style.setProperty("--at",100*strength+"%");
@@ -3846,7 +4103,7 @@ function responseLab(tryPush) {
     el("aimEnd").setAttribute("cy",-48*v);
     el("aimLine").setAttribute("d","M0 0L"+(48*u)+" "+(-48*v));
     el("pushReport").textContent="h = ("+u.toFixed(2)+", "+v.toFixed(2)+"). Initial rate for both "+
-      (u>0?"+":"")+(400*u/Math.PI).toFixed(1)+" percentage points per unit time.";
+      (u>0?"+":"")+(400*u*(1-margin**2)**1.5/Math.PI).toFixed(1)+" percentage points per unit time.";
     el("spreadNote").textContent=match.checked ?
       "Both models now have the same spread. Their shape probabilities agree at every time." :
       "The classical momentum spread around the push is half the quantum spread.";
@@ -3863,12 +4120,18 @@ function responseLab(tryPush) {
     setup();
     clock.scrub(time);
   }
+  cap.addEventListener("input",update);
   angle.addEventListener("input",update);
   magnitude.addEventListener("input",update);
   match.addEventListener("change",update);
   el("pushOrbit").addEventListener("click",()=>tryPush(u,v));
+  el("bestPush").addEventListener("click",()=>{
+    angle.value=0;
+    setup();
+    clock.scrub(bestSpring(Number(magnitude.value),1,margin).time);
+  });
   el("restorePush").addEventListener("click",()=>{
-    angle.value=0; magnitude.value=1; match.checked=false;
+    cap.value=0; angle.value=0; magnitude.value=1; match.checked=false;
     setup();
     clock.scrub(.5);
   });
@@ -3924,6 +4187,7 @@ function startLab(config) {
         const wave=waveLab(config.wave);
         const tryPush=motionLab(config.orbits,wave);
         wave.connect(tryPush);
+        lineupLab();
         responseLab(tryPush);
         orbitReady=true;
       }
