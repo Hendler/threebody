@@ -97,7 +97,7 @@ enum Commands {
         /// Disable EM.
         #[arg(long)]
         no_em: bool,
-        /// EM model override: quasistatic | darwin.
+        /// EM model override: quasistatic | heaviside (legacy alias darwin).
         #[arg(long)]
         em_model: Option<String>,
         /// Disable gravity.
@@ -137,7 +137,7 @@ enum Commands {
         em: bool,
         #[arg(long)]
         no_em: bool,
-        /// EM model override: quasistatic | darwin.
+        /// EM model override: quasistatic | heaviside (legacy alias darwin).
         #[arg(long)]
         em_model: Option<String>,
         #[arg(long)]
@@ -256,7 +256,7 @@ enum Commands {
         /// Held-out IC rollouts for the selected best EM-heavy equation.
         #[arg(long, default_value_t = 2)]
         heldout: usize,
-        /// EM model override for the oracle: quasistatic | darwin.
+        /// EM model override for the oracle: quasistatic | heaviside (legacy alias darwin).
         #[arg(long)]
         em_model: Option<String>,
         /// Do not attempt to build PDFs via pdflatex.
@@ -301,7 +301,7 @@ enum Commands {
         /// Disable EM.
         #[arg(long)]
         no_em: bool,
-        /// EM model override: quasistatic | darwin.
+        /// EM model override: quasistatic | heaviside (legacy alias darwin).
         #[arg(long)]
         em_model: Option<String>,
         /// Disable gravity.
@@ -1988,8 +1988,8 @@ fn build_config(
 fn parse_em_model(raw: &str) -> Option<EmModel> {
     match raw.trim().to_ascii_lowercase().as_str() {
         "quasistatic" | "quasi_static" | "quasi-static" => Some(EmModel::Quasistatic),
-        "darwin" | "darwin_like" | "darwin-like" | "finite_c" | "finite-c" => {
-            Some(EmModel::Darwin)
+        "heaviside" | "darwin" | "darwin_like" | "darwin-like" | "finite_c" | "finite-c" => {
+            Some(EmModel::Heaviside)
         }
         _ => None,
     }
@@ -2001,7 +2001,7 @@ fn regime_label(cfg: &Config) -> &'static str {
     } else {
         match cfg.em_model {
             EmModel::Quasistatic => "em_quasistatic",
-            EmModel::Darwin => "em_darwin_like",
+            EmModel::Heaviside => "em_heaviside",
         }
     }
 }
@@ -3757,9 +3757,15 @@ fn compute_feature_vector(
         }
     }
 
-    // Physical-field Lorentz terms (in acceleration units; includes constants).
+    // Leading-order Lorentz features. The basis omits velocity-dependent E anisotropy.
     let lorentz_e = elec * cfg.constants.k_e;
-    let lorentz_vxb = mag * cfg.constants.mu_0;
+    let mu_eff = match cfg.em_model {
+        EmModel::Quasistatic => cfg.constants.mu_0,
+        EmModel::Heaviside => {
+            4.0 * std::f64::consts::PI * cfg.constants.k_e / cfg.constants.c / cfg.constants.c
+        }
+    };
+    let lorentz_vxb = mag * mu_eff;
     let gate_params = current_gate_params();
     let r_gate = gate_params.r0;
     let min_pair = min_pair_distance(&system.state.pos);
@@ -7692,7 +7698,7 @@ fn benchmark_suite_v1(regime: &str, bounds: &IcBounds) -> Vec<(String, InitialCo
                 },
             ));
         }
-        "em_quasistatic" | "em_darwin_like" => {
+        "em_quasistatic" | "em_heaviside" | "em_darwin_like" => {
             // A small, deterministic suite intended to make EM effects non-trivial while staying within bounds.
             cases.push((
                 "em_like_charges_fast".to_string(),
@@ -13188,8 +13194,9 @@ mod tests {
     fn parse_em_model_aliases() {
         assert_eq!(parse_em_model("quasistatic"), Some(EmModel::Quasistatic));
         assert_eq!(parse_em_model("quasi-static"), Some(EmModel::Quasistatic));
-        assert_eq!(parse_em_model("darwin"), Some(EmModel::Darwin));
-        assert_eq!(parse_em_model("finite_c"), Some(EmModel::Darwin));
+        assert_eq!(parse_em_model("heaviside"), Some(EmModel::Heaviside));
+        assert_eq!(parse_em_model("darwin"), Some(EmModel::Heaviside));
+        assert_eq!(parse_em_model("finite_c"), Some(EmModel::Heaviside));
         assert_eq!(parse_em_model("unknown"), None);
     }
 

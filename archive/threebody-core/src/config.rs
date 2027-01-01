@@ -29,8 +29,24 @@ impl Default for Constants {
 pub enum EmModel {
     #[default]
     Quasistatic,
-    #[serde(alias = "darwin_like", alias = "finite_c")]
-    Darwin,
+    /// Uniform-motion fields evaluated at instantaneous source velocities.
+    #[serde(alias = "darwin", alias = "darwin_like", alias = "finite_c")]
+    Heaviside,
+}
+
+impl EmModel {
+    /// Retain source compatibility with the old spelling.
+    #[allow(non_upper_case_globals)]
+    #[deprecated(note = "Use Heaviside. This model omits induction from source acceleration.")]
+    pub const Darwin: Self = Self::Heaviside;
+
+    /// The Heaviside E and B fields share a single coupling and speed.
+    pub(crate) fn magnetic_factor(self, k_e: f64, mu_0: f64, c: f64) -> f64 {
+        match self {
+            Self::Quasistatic => mu_0 / (4.0 * std::f64::consts::PI),
+            Self::Heaviside => k_e / c / c,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq)]
@@ -182,6 +198,11 @@ impl Config {
         if self.constants.c <= 0.0 {
             return Err("constants.c must be > 0".to_string());
         }
+        if self.enable_em && self.em_model == EmModel::Heaviside
+            && !(self.constants.k_e / self.constants.c / self.constants.c).is_finite()
+        {
+            return Err("Heaviside k_e / c² must be finite".to_string());
+        }
         if self.softening < 0.0 {
             return Err("softening must be >= 0".to_string());
         }
@@ -222,11 +243,11 @@ impl Config {
             return Err("close_encounter.substep_dt_ratio_max must be >= 0".to_string());
         }
         if self.enable_em
-            && matches!(self.em_model, EmModel::Darwin)
+            && matches!(self.em_model, EmModel::Heaviside)
             && matches!(self.integrator.kind, IntegratorKind::Boris)
         {
             return Err(
-                "integrator=boris is not supported with em_model=darwin; use rk45, leapfrog, or implicit_midpoint"
+                "integrator=boris is not supported with em_model=heaviside; use rk45, leapfrog, or implicit_midpoint"
                     .to_string(),
             );
         }
@@ -235,6 +256,9 @@ impl Config {
 
     pub fn warnings(&self) -> Vec<String> {
         let mut warnings = Vec::new();
+        if self.enable_em && self.em_model == EmModel::Heaviside {
+            warnings.push("Heaviside assumes uniform source motion. Magnetic coupling is k_e/c² and ignores mu_0. Accelerating sources can violate conservation.".to_string());
+        }
         if self.enable_em
             && matches!(self.integrator.kind, IntegratorKind::Leapfrog)
             && !self.allow_leapfrog_with_em
@@ -243,8 +267,8 @@ impl Config {
                 EmModel::Quasistatic => {
                     "leapfrog with EM enabled may violate structure; consider Boris or RK45"
                 }
-                EmModel::Darwin => {
-                    "leapfrog with darwin EM enabled may violate structure; consider RK45 or implicit_midpoint"
+                EmModel::Heaviside => {
+                    "leapfrog with Heaviside EM enabled may violate structure; consider RK45 or implicit_midpoint"
                 }
             };
             warnings.push(msg.to_string());
@@ -260,6 +284,18 @@ mod tests {
         OutputConfig, default_light_speed,
     };
     use serde_json;
+
+    #[test]
+    fn old_em_names_have_one_canonical_spelling() {
+        for name in ["heaviside", "darwin", "darwin_like", "finite_c"] {
+            let m: EmModel = serde_json::from_value(serde_json::json!(name)).unwrap();
+            assert_eq!(m, EmModel::Heaviside);
+            assert_eq!(serde_json::to_value(m).unwrap(), "heaviside");
+        }
+        let c = Constants::default();
+        assert_eq!(c.mu_0, 1.0); // Keep the legacy quasistatic default.
+        assert_eq!(EmModel::Heaviside.magnetic_factor(c.k_e, c.mu_0, c.c), c.k_e / c.c.powi(2));
+    }
 
     #[test]
     fn json_roundtrip() {
@@ -349,10 +385,10 @@ mod tests {
     }
 
     #[test]
-    fn boris_is_rejected_for_darwin_em() {
+    fn boris_is_rejected_for_heaviside_em() {
         let mut cfg = Config::default();
         cfg.enable_em = true;
-        cfg.em_model = EmModel::Darwin;
+        cfg.em_model = EmModel::Heaviside;
         cfg.integrator.kind = IntegratorKind::Boris;
         assert!(cfg.validate().is_err());
     }

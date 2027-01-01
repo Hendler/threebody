@@ -8,7 +8,10 @@ pub struct EmFields {
     pub b: [Vec3; 3],
 }
 
-/// Compute electric and magnetic fields at each body.
+/// Compute electric and magnetic fields at each body. In Heaviside mode
+/// use the uniform-velocity angular factor and B_j = v_j × E_j / c².
+/// For accelerating sources this omits acceleration fields and retardation.
+/// Quasistatic mode uses the separately configured magnetic coupling.
 /// E_i = sum_{j != i} k_e * q_j * (r_i - r_j) / |r_i - r_j|^3
 /// B_i = sum_{j != i} (mu_0 / 4pi) * q_j * (v_j x (r_i - r_j)) / |r_i - r_j|^3
 pub fn em_fields(
@@ -26,7 +29,7 @@ pub fn em_fields(
     debug_assert_eq!(vel.len(), 3);
     let mut e = [Vec3::zero(); 3];
     let mut b = [Vec3::zero(); 3];
-    let mu0_over_4pi = mu_0 / (4.0 * std::f64::consts::PI);
+    let magnetic = model.magnetic_factor(k_e, mu_0, c);
 
     for i in 0..3 {
         for j in 0..3 {
@@ -41,7 +44,7 @@ pub fn em_fields(
             let qj = bodies[j].charge;
             e[i] = e[i] + r_ij * (k_e * qj * inv_r3);
             let vj_cross_r = vel[j].cross(r_ij);
-            b[i] = b[i] + vj_cross_r * (mu0_over_4pi * qj * inv_r3);
+            b[i] = b[i] + vj_cross_r * (magnetic * qj * inv_r3);
         }
     }
 
@@ -96,7 +99,7 @@ pub(crate) fn moving_source_inv_r3(
     }
     match model {
         EmModel::Quasistatic => 1.0 / (r * r * r),
-        EmModel::Darwin => {
+        EmModel::Heaviside => {
             let numer = (1.0 - beta_sq).max(1e-12);
             let denom = (1.0 - beta_perp_sq).max(1e-12).powf(1.5);
             numer / (r * r * r * denom)
@@ -148,6 +151,23 @@ mod tests {
     use super::{em_accel, em_fields};
     use crate::math::vec3::Vec3;
     use crate::state::Body;
+
+    #[test]
+    fn uniform_source_has_consistent_fields_and_potentials() {
+        let bodies = [Body::new(1.0, 2.0), Body::new(1.0, 0.0), Body::new(1.0, 0.0)];
+        let pos = [Vec3::zero(), Vec3::new(2.0, 1.0, 0.0), Vec3::new(0.0, 1.0, 2.0)];
+        let vel = [Vec3::new(1.0, 0.5, 0.0), Vec3::zero(), Vec3::zero()];
+        for c in [3.0, 10.0] {
+            let fields = em_fields(&bodies, &pos, &vel, 2.0, 123.0, 0.0, EmModel::Heaviside, c);
+            let pots = crate::forces::potentials::potentials(
+                &bodies, &pos, &vel, 2.0, 123.0, 0.0, EmModel::Heaviside, c,
+            );
+            let expected = vel[0].cross(fields.e[2]) / (c*c);
+            assert!(expected.norm() > 0.0);
+            assert!(fields.b[2].approx_eq(expected, 1e-12, 1e-12));
+            assert!(pots.a[2].approx_eq(vel[0] * (pots.phi[2] / (c*c)), 1e-12, 1e-12));
+        }
+    }
 
     #[test]
     fn zero_charges_give_zero_accel() {
@@ -233,7 +253,7 @@ mod tests {
     }
 
     #[test]
-    fn darwin_reduces_to_quasistatic_for_static_sources() {
+    fn heaviside_reduces_to_quasistatic_for_static_sources() {
         let bodies = [
             Body::new(1.0, 1.0),
             Body::new(1.0, 0.0),
@@ -255,24 +275,24 @@ mod tests {
             EmModel::Quasistatic,
             10.0,
         );
-        let darwin = em_fields(
+        let heaviside = em_fields(
             &bodies,
             &pos,
             &vel,
             1.0,
             1.0,
             0.0,
-            EmModel::Darwin,
+            EmModel::Heaviside,
             10.0,
         );
-        assert!(quasi.e[1].approx_eq(darwin.e[1], 1e-12, 1e-12));
-        assert!(quasi.e[2].approx_eq(darwin.e[2], 1e-12, 1e-12));
-        assert!(quasi.b[1].approx_eq(darwin.b[1], 1e-12, 1e-12));
-        assert!(quasi.b[2].approx_eq(darwin.b[2], 1e-12, 1e-12));
+        assert!(quasi.e[1].approx_eq(heaviside.e[1], 1e-12, 1e-12));
+        assert!(quasi.e[2].approx_eq(heaviside.e[2], 1e-12, 1e-12));
+        assert!(quasi.b[1].approx_eq(heaviside.b[1], 1e-12, 1e-12));
+        assert!(quasi.b[2].approx_eq(heaviside.b[2], 1e-12, 1e-12));
     }
 
     #[test]
-    fn darwin_compresses_parallel_and_enhances_transverse_field() {
+    fn heaviside_compresses_parallel_and_enhances_transverse_field() {
         let bodies = [
             Body::new(1.0, 1.0),
             Body::new(1.0, 0.0),
@@ -298,17 +318,17 @@ mod tests {
             EmModel::Quasistatic,
             1.0,
         );
-        let darwin = em_fields(
+        let heaviside = em_fields(
             &bodies,
             &pos,
             &vel,
             1.0,
             1.0,
             0.0,
-            EmModel::Darwin,
+            EmModel::Heaviside,
             1.0,
         );
-        assert!(darwin.e[1].norm() < quasi.e[1].norm());
-        assert!(darwin.e[2].norm() > quasi.e[2].norm());
+        assert!(heaviside.e[1].norm() < quasi.e[1].norm());
+        assert!(heaviside.e[2].norm() > quasi.e[2].norm());
     }
 }

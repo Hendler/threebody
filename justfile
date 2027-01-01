@@ -91,7 +91,7 @@ proof:
   cd formal
   export LEAN_PATH=../results/formal
   mkdir -p "$LEAN_PATH"
-  for unit in Dependence Separation Four Plane Mass Range Omission Shared Shape Lineup Focus Wave OneBit Spin Mask Forecast Pulse FourReadings Moment Direction ShortPulse LongPulse Perfect Camera; do
+  for unit in Dependence Separation Four Plane Mass Range Omission Shared Shape Lineup Focus Audit Wave OneBit Spin Mask Forecast Pulse FourReadings Moment Direction ShortPulse LongPulse Perfect Camera; do
     lean -j1 -DwarningAsError=true -o "$LEAN_PATH/$unit.olean" "$unit.lean"
   done
   lean -j1 -DwarningAsError=true "$PWD/Grasse.lean"
@@ -119,7 +119,7 @@ paper: demo
 
 pair-paper: paper
 
-# Run explicitly after committing the regenerated lab and all four notes.
+# Run explicitly after committing the regenerated lab and all seven PDFs.
 publish:
   bash scripts/publish_pages.sh
 
@@ -133,3 +133,20 @@ spin-paper:
   pdflatex -halt-on-error -interaction=nonstopmode -output-directory=results/pair-paper docs/archive/four-readings.tex
   grep -q '(1 page,' results/pair-paper/four-readings.log
   cp results/pair-paper/four-readings.pdf docs/archive/
+
+# Build the three longer research manuscripts with stable cross-references.
+manuscripts:
+  #!/usr/bin/env bash
+  set -euo pipefail
+  export PATH="$PATH:/Library/TeX/texbin"
+  mkdir -p results/manuscripts
+  for name in first-syzygy steering precession; do
+    for pass in 1 2; do
+      pdflatex -halt-on-error -interaction=nonstopmode -output-directory=results/manuscripts "docs/$name.tex"
+    done
+    if grep -Eq 'Overfull|undefined references|undefined citations|Rerun to get' "results/manuscripts/$name.log"; then
+      echo "Unresolved typesetting problem in $name" >&2
+      exit 1
+    fi
+  done
+  cp results/manuscripts/{first-syzygy,steering,precession}.pdf docs/

@@ -17,6 +17,8 @@ Run `just proof` at the repository root using `just` and Lean 4.37.1 (pinned in 
 | `noTie`, `endpoint` | The mean value property and derivative sign hypotheses imply a strictly positive gap ratio, even if the derivative signs only hold on the open interval. At a lineup two nonzero parallel arms have nonzero dot product. |
 | `factors`, `binary`, `bracket` | The area and dot product factorization used by the interval check. Collinear side sums plus a tied maximum and positive perimeter force a binary. Given intermediate values and a strictly shortest AB, opposite signs force an interior AB collision. |
 
+[Audit.lean](Audit.lean) adds `injectiveStep` for the two-dimensional kernel of the collision argument. If a segment-average Jacobian has nonzero determinant and sends a displacement to zero, both components of the displacement vanish. `separation` eliminates the event time shift to give the quadratic separation identity before division by the nonzero ray determinant. `fourMoment` proves the strict four-dimensional angular moment deficit given the centered spherical moment formula and two moment inequalities.
+
 The written proofs supply the differential equations, mean value theorem, continuity through the endpoint, finite time, collision exclusion and necessity constructions. Lean does not run or certify the Python interval integrator.
 
 ## Three bodies, two arrows
@@ -39,7 +41,7 @@ The proof of the bound for arbitrary measurable regions uses spatial averaging a
 
 [Wave.lean](Wave.lean) proves seven statements. `kineticSplit` checks the center and relative energy decomposition, `sideIdentities` covers the geometry, and `interference` expands the squared amplitude. `eventError` controls a probability difference from component norms. `roundBound`, `oneCycle` and `firstPeak` propagate the stated bounds to the rounded sine and the separation at its first peak.
 
-[WaveCheck.lean](WaveCheck.lean) separately executes exact arithmetic on [the coefficient file](../examples/triangle-wave.json). It builds integer residual numerators using the cosine law, integrates the half-domain using a binomial tail, and applies rational bounds on the remaining integrals. Its executable `#guard` checks verify the overlap interval and residual budget for these particular states. The [independent Python implementation](../scripts/triangle_wave.py) uses a different half-domain formula and cosine identity. The operator domain, integration formulas, series tail and unitarity argument are in [the written proof](../docs/triangle-wave.md). The executable checks and the analytic arguments are distinct from the kernel-checked algebraic theorems.
+[WaveCheck.lean](WaveCheck.lean) separately executes exact arithmetic on [the coefficient file](../examples/triangle-wave.json). It builds integer residual numerators using the cosine law, integrates the half-domain using a binomial tail, and applies rational bounds on the remaining integrals. A small pole symmetry example uses `decide +kernel`. The rational integrations and file parsing remain executable `#guard` checks. They verify the overlap interval and residual budget for these particular states. The [independent Python implementation](../scripts/triangle_wave.py) uses a different half-domain formula and cosine identity. The operator domain, integration formulas, series tail and unitarity argument are in [the written proof](../docs/triangle-wave.md). The executable checks and the analytic arguments are distinct from the kernel-checked algebraic theorems.
 
 ## Three bodies, one moving plane
 

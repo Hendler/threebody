@@ -3,7 +3,7 @@
 Release three positive masses from rest and write
 $a=|B-C|>b=|C-A|>c=|A-B|$. Let $T$ be the first lineup, counting a
 collision as a lineup. Use Newtonian gravity or the same power laws
-$\phi(s)=s^{-(\alpha+2)}$, $0<\alpha<2$, as in the [mass test](side-order.md).
+$\phi(s)=s^{-(\alpha+2)}$, $0<\alpha\le2$, as in the [mass test](side-order.md).
 
 **Fix the triangle and vary the masses.** The following are equivalent.
 
@@ -37,7 +37,7 @@ $$
 
 at positive times as long as $a$ has led since release. If
 $\theta(0)\ge\pi/2$, a first tie is impossible in a noncollinear triangle.
-The [endpoint estimates](side-order.md#why-the-endpoint-counts) give finite
+The [critical case](side-order.md#at-the-inverse-square-potential) and the [endpoint estimates](side-order.md#why-the-endpoint-counts) give finite
 $T$ and keep both $u$ and $v$ nonzero there, since each torque has a fixed
 strict sign. Their limiting angle must be $\pi$. Thus $a(T)=b(T)+c(T)$.
 The two torque signs themselves use only strict decrease of the common

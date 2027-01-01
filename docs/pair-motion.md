@@ -12,6 +12,7 @@ The full snapshot contains $3N(N-1)/2$ numbers. If four bodies form a tetrahedro
 
 - For **any** $N\ge 3$, two genuinely different distance histories can fit. With four or more bodies spanning 3D, the ambiguity requires a special pattern of velocities.
 - For **three**, we can compute the two candidates and identify a single third, fourth or fifth derivative that distinguishes them whenever their distance histories differ.
+- For an **initial tetrahedron**, [even six derivatives can agree](tetrahedron.md) before a seventh distinguishes the two spins. A general finite bound follows from the force matrix.
 - With **measurement error**, even the initial snapshot can admit a continuum of states. We derive a [small-error limit](observation-time.md) for distinguishing the two groups of three-body motions.
 
 ## Why a prediction can fail
@@ -178,11 +179,11 @@ print(pm.step(m, (*data, b), 0.001)[:3])
 
 The numerical endpoint finder eliminates the position block of $H$ and locates the two zeros of the remaining matrix's smallest eigenvalue. It requires a well-separated pair of solutions and a noncollinear triangle. It can decline ill-conditioned or unique cases. `observation` assumes realizable exact input and compares ties literally. Near ties, roundoff or noisy derivative estimates can swamp a small coefficient. It chooses the largest absolute coefficient for equal error bounds on that derivative.
 
-For known vectors use `python3 scripts/pair_motion.py --ic path/to/ic.json` with the Rust CLI's uncharged three-body initial conditions, positive masses and $G=1$. The output is squared distances. Translation and common velocity cancel. This fixed-step RK4 experiment has no softening, EM, collision handling or long-term accuracy guarantee. Check smaller steps near close encounters. The Rust simulator is unchanged.
+For known vectors use `python3 scripts/pair_motion.py --ic path/to/ic.json` with the [archived Rust CLI](../archive/threebody-cli/README.md)'s uncharged three-body initial conditions, positive masses and $G=1$. The output is squared distances. Translation and common velocity cancel. This fixed-step RK4 experiment has no softening, EM, collision handling or long-term accuracy guarantee. Check smaller steps near close encounters.
 
 ## Further research
 
-- **What derivative order suffices for four bodies?** The proof bounds the number of candidates. The third-through-fifth rule uses the closed equations for a triangle. Whether an equally low order suffices for a tetrahedron is a separate project question.
+- **Is seven sharp for all tetrahedra?** The [force matrix test](tetrahedron.md) gives a cutoff between 7 and 683 for initially noncoplanar tetrahedra and proves seven sharp in one symmetric family.
 - **Which sensors can be dropped?** [Four moving anchors](range-snapshot.md) suffice in a spanning configuration. How well can a sparse network handle errors or an almost flat tetrahedron?
 - **How common are orbits that travel arbitrarily far and return repeatedly in both time directions?** The [zero-measure conjecture, Conjecture 1.2](https://web.mat.upc.edu/tere.m-seara/articles/GuardiaLSCMP2025legal.pdf#page=3) is a broader open problem. A finite simulation can count returns before a deadline but cannot settle an infinite-time measure claim.
 

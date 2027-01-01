@@ -17,7 +17,7 @@ Release $A=(1/2,0)$, $B=(-1/2,0)$, $C=(x,1.2)$ with masses $(4,1,1)$ and $G=1$. 
 * At $x=0.3$ we have $a^2-b^2=0.6$ and $a^2-c^2=1.08$. As $b^2=1.48$, both meet the [mass-weighted test](side-order.md#a-shape-test-when-the-mass-test-fails). A is in the middle. Both tests still hold for $0.3<x\le0.5$.
 * The endpoint difference $a(T)-b(T)$ is continuous. Somewhere in $(0,0.3)$ it vanishes. Since $c(T)$ is strictly shortest and the triangle is collinear, **A and B must collide there**. Neither an equilateral endpoint nor a triple collision can have a strictly shortest side.
 
-The [interval calculation](lineup-certificate.md) narrows this to a bracket of width $10^{-11}$ by proving opposite regular outcomes for two exact decimal inputs.
+The [interval calculation](lineup-certificate.md) narrows this to a bracket of width $10^{-11}$ and proves uniqueness **inside that bracket**. It also bounds the separation at the first lineup on each side of the collision.
 
 ## Why slow the clock?
 

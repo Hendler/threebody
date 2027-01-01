@@ -1,0 +1,906 @@
+% Build from the repository root with pdflatex, twice for cross-references.
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue,bookmarks=false]{hyperref}
+\hypersetup{pdftitle={All-Margin Stochastic Dominance and Speed Limits for Quadratic Steering of Three-Body Shape Clouds}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\repo}[2]{\href{https://github.com/Hendler/threebody/blob/research/pair-motion/#1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\var}{var}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\sd}{sd}
+\DeclareMathOperator{\avg}{mean}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\title{\small\textsc{Preprint}\\[.7em]
+  \LARGE All-Margin Stochastic Dominance and Speed Limits\\
+  for Quadratic Steering of Three-Body Shape Clouds}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+How much can one impulse bias the chance that a particle ends up nearer
+one neighbour than another? We optimize over linear velocity changes
+of fixed mean-square cost and the observation time. For free motion
+or equal pair springs, one impulse maximizes the probability at every
+normalized distance margin, uniformly over budgets, exactly in spatial
+dimensions $1$ through $4$. This holds for a classical Gaussian
+ensemble and for a Gaussian wave with a quadratic phase. In every
+dimension $n\ge5$ we give a finite budget and margin at which an
+anisotropic impulse beats the unique zero-margin optimum. The proof
+reduces stochastic dominance to a spherical moment inequality. In
+three dimensions, for radial initial data, we also prove a sharp
+initial rate $4k/\pi$ over all measurable shape events at normalized
+impulse strength $k$. This rate persists under Newtonian attraction.
+For that potential we give finite-time quantum bounds and a separate
+interference benchmark.
+\end{abstract}
+
+\section{Experiment and results}
+
+Label three particles of unit mass $A,B,C\in\R^n$. Write $a=|B-C|$,
+$b=|A-C|$, $c=|A-B|$. An orthogonal change of coordinates separates
+the center of mass and the relative configuration
+\[
+  X=(A-B)/\sqrt2,\qquad Y=(2C-A-B)/\sqrt6,\qquad z=(X,Y).
+\]
+The score, independent of translation, rotation and scale, is
+\begin{equation}\label{score}
+ x=\frac{z^\top Jz}{|z|^2}=\frac{2X\cdot Y}{|X|^2+|Y|^2}
+ =\frac{\sqrt3(a^2-b^2)}{a^2+b^2+c^2},\qquad J(X,Y)=(Y,X).
+\end{equation}
+It lies in $[-1,1]$ and is positive precisely when $C$ is nearer $A$.
+We optimize the probability of $x>\tau$ for $-1<\tau<1$.
+The triple collision has probability zero in the Gaussian experiment.
+Dimension $n$ counts components of each relative vector. The particle
+count stays three.
+
+Let $z_0,\xi$ be independent $N(0,I_{2n}/2)$ vectors. Choose a real
+matrix $S$ and an observation time. Assume
+\begin{equation}\label{cost}
+ p_0=Sz_0+\nu\xi,\qquad
+ \frac{\E|Sz_0|^2}{\E|z_0|^2}=\frac{\|S\|_F^2}{2n}\le k^2,\qquad
+ z(t)=\alpha z_0+\beta p_0 ,
+\end{equation}
+where $\nu>0$, $k\ge0$ and $(\alpha,\beta)\ne(0,0)$ are real.
+The mean kinetic energy added is at most $nk^2/2$.
+Free flight gives $(\alpha,\beta)=(1,t)$. The spring potential
+$(a^2+b^2+c^2)/6=|z|^2/2$ gives $(\cos t,\sin t)$.
+The upper bounds apply to any common scalar propagation of this form.
+Attainment requires an accessible ratio $\alpha/\beta$.
+
+For symmetric $S$ and $\hbar=1$, the normalized Gaussian wave
+$\pi^{-n/2}\exp(-|z|^2/2+i z^\top S z/2)$ has Wigner density proportional
+to $\exp(-|z|^2-|p-Sz|^2)$. Under these two quadratic Hamiltonians
+the Wigner evolution transports this density along the classical
+flow \cite{wigner}. Thus \eqref{cost} with $\nu=1$ gives the exact
+position distribution at any one chosen measurement time.
+All optima and counterexamples below use symmetric matrices.
+
+Write $I_s(p,p)$ for the beta distribution function with both
+parameters $p$. Set
+\[
+ p=n/2,\qquad H_n(r)=I_{(1+r)/2}(p,p),\qquad
+ \lambda_*=\sqrt{k^2+\nu^2},\qquad B_*=k/\lambda_*.
+\]
+\begin{theorem}[Sharp dimension threshold]\label{main}
+In dimensions $1\le n\le4$, for all budgets and all interior margins,
+\begin{equation}\label{opt}
+ \Prob\{x(t)>\tau\}\le H_n\left(\frac{B_*-\tau}{1-B_*\tau}\right).
+\end{equation}
+For every $n$ the same assertion holds if either
+\[
+ \tau\le \frac{2\sqrt{n+1}}{n+2}\qquad\text{or}\qquad
+ k/\nu\le n^{-3/2}.
+\]
+Throughout these ranges, for $k>0$ equality at any one such margin
+requires and suffices that
+\begin{equation}\label{winner}
+ \beta\ne0,\qquad \alpha/\beta=\epsilon\lambda_*,\qquad
+ S=\epsilon kJ,\qquad \epsilon\in\{-1,1\}.
+\end{equation}
+For every $n\ge5$ at $k/\nu=10$ and
+$\tau=(10^4 n^2-1)/(10^4 n^2+1)$
+a symmetric impulse exceeds \eqref{opt} by more than $3\%$ relative.
+At this budget no single impulse and time maximize all margins in
+free flight or for the springs.
+\end{theorem}
+
+The positive sign in \eqref{winner} is realized at $t=1/\lambda_*$
+in free flight and $t=\arctan(1/\lambda_*)$ for the springs.
+When $k=0$ the score retains its initial law. For $n\le4$ the same
+choice \eqref{winner} maximizes the expectation of every bounded
+nondecreasing function of the score, by first-order stochastic
+dominance. In three dimensions
+\[
+ H_3(r)=\frac12+\frac{\arcsin r+r\sqrt{1-r^2}}{\pi},\qquad
+ \max\Prob\{b<a\}=\frac12+\frac{\arctan(k/\nu)+k\nu/(k^2+\nu^2)}{\pi}.
+\]
+For $k=\nu$ this is $3/4+1/(2\pi)\simeq0.909155$.
+The event is about relative lengths, independent of the size of the triangle.
+
+\paragraph{Relation to previous work.}
+The Gaussian direction follows the angular central Gaussian law
+\cite{tyler}. Related extremal questions concern ratios of nonnegative
+Gaussian quadratic forms with equal expectations \cite{bakirov}
+and positive forms with a fixed expectation \cite{szekely}.
+Here the means of the two group energies can differ. Our constraint
+is the cost of changing the linear map before adding isotropic noise.
+The review in repository issue 3 \cite{issue} proposed the dimension
+cutoff, the fourth-moment test and the two spectra used below.
+We supply proofs with explicit finite margins and two sufficient
+ranges valid in every dimension. We make no priority claim.
+
+\section{The probability comparison}
+
+In the coordinates $(X+Y)/\sqrt2,(X-Y)/\sqrt2$ the involution $J$
+has signs $+1,-1$, each with multiplicity $n$. The score is the
+difference of the two squared lengths divided by their sum.
+At \eqref{winner}, after removal of a common factor, the two
+independent groups have scalar variances
+\[
+ c_\pm=(\lambda_*\pm k)^2+\nu^2=2\lambda_*(\lambda_*\pm k).
+\]
+For unit variances the first squared length divided by the sum is
+$\mathrm{Beta}(p,p)$ by independence of the two chi-square variables.
+The initial score $x_0$ thus has distribution function $H_n$.
+Rescaling the groups gives
+$x_*=(x_0+B_*)/(1+B_*x_0)$, yielding the right side of \eqref{opt}
+by symmetry. If $\beta=0$ the probability is $H_n(-\tau)$, strictly
+smaller for $k>0$.
+
+For $\beta\ne0$ write $\lambda=|\alpha/\beta|$ and set $S'=S$
+when $\alpha/\beta\ge0$, otherwise $S'=-S$. Up to the common factor
+$\beta^2/2$ the covariance is
+\[
+ T=\lambda I+S',\qquad C_0=TT^\top+\nu^2 I.
+\]
+Denote its eigenvalues by $c_1\ge\cdots\ge c_{2n}>0$. Write
+$\sigma=(u_1,\ldots,u_n,l_1,\ldots,l_n)$ for the singular values of
+$T$ in decreasing order. Means and variances of lists use equal
+weights throughout.
+
+\begin{lemma}[Orientation and cost]\label{orientation}
+For fixed singular values, aligning the top $n$ covariance
+eigenvectors with the positive space of $J$ bounds the probability
+from above at every margin. If $c_n>c_{n+1}$, equality requires
+this alignment. Moreover
+\begin{equation}\label{variance}
+ k^2\ge\frac{\|T-\lambda I\|_F^2}{2n}
+ \ge\frac1{2n}\sum_i(\sigma_i-\lambda)^2
+ \ge\var(\sigma).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The event is $g^\top M g>0$ with $g$ standard Gaussian and
+$M=C_0^{1/2}(J-\tau I)C_0^{1/2}$. By inertia its eigenvalues are
+$p_1\ge\cdots\ge p_n>0>-q_1\ge\cdots\ge-q_n$. The inequalities
+\[
+ M\preceq(1-\tau)C_0,\qquad -M^{-1}\preceq(1+\tau)^{-1}C_0^{-1}
+\]
+follow from the eigenvalues of $J$. By the min--max principle
+$p_i\le(1-\tau)c_i$ and $q_i\ge(1+\tau)c_{2n+1-i}$.
+Diagonalize and couple using the same independent squared normal
+coordinates. Replacing all coefficients by their bounds gives
+the aligned probability. Any strict replacement increases the
+probability strictly, since a change in a single coefficient moves
+the zero hyperplane through an open part of the positive orthant
+and the density there is positive.
+
+Equality thus gives, by taking traces,
+$\tr(\Pi_+ C_0)=\sum_{i=1}^n c_i$ with $\Pi_+=(I+J)/2$.
+In a covariance eigenbasis the diagonal entries of this projection
+lie in $[0,1]$ and sum to $n$. A strict gap forces the first $n$
+entries to be one, proving alignment. Finally, a singular value
+decomposition gives $\tr T\le\sum_i\sigma_i$. Expanding the
+Frobenius norm yields \eqref{variance}. Equality in the trace bound
+forces identical left and right vectors for each positive singular
+value, so $T$ is symmetric positive semidefinite.
+\end{proof}
+
+Let $U,V$ be independent uniform unit vectors in $\R^n$, using the
+two equiprobable signs for $n=1$. Put
+\[
+ W^2=\sum_i u_i^2 U_i^2,\qquad P=W^2+\nu^2,\quad
+ Q=\sum_i l_i^2 V_i^2+\nu^2,\quad
+ r=P/Q,\quad d=(1+\tau)/(1-\tau).
+\]
+Conditionally on the directions, the squared Gaussian radii are
+independent chi-squares with $n$ degrees of freedom. In the aligned
+case the conditional chance is therefore
+\begin{equation}\label{G}
+ G_d(r)=I_{r/(r+d)}(p,p)
+ =\frac1{\mathrm B(p,p)}\int_0^{r/d} u^{p-1}(1+u)^{-n}\,\dd u .
+\end{equation}
+The beta function is denoted by $\mathrm B$. For the proposed optimum
+$r=r_*=c_+/c_-=((\lambda_*+k)/\nu)^2$ is constant.
+
+\subsection{A range of margins in all dimensions}
+Define $s,t\ge0$ here by
+\[
+ s^2=\sum_i(u_i-\lambda)^2 U_i^2,\quad
+ t^2=\sum_i(l_i-\lambda)^2 V_i^2,\quad
+ h=(s+t)/2,\qquad w=\lambda+(s-t)/2.
+\]
+The triangle and reverse triangle inequalities imply
+$P\le(\lambda+s)^2+\nu^2$ and $Q\ge(\lambda-t)^2+\nu^2$. Hence
+\[
+ \frac{P-Q}{P+Q}\le\frac{2wh}{w^2+h^2+\nu^2}
+ \le B(h):=\frac{h}{\sqrt{h^2+\nu^2}}.
+\]
+Indeed the last step uses $(w-\sqrt{h^2+\nu^2})^2\ge0$.
+Thus $G_d(r)\le F(h)=H_n((B(h)-\tau)/(1-B(h)\tau))$.
+With $B=B(h)$, differentiation gives
+\[
+ F'(h)=\frac{\Gamma((n+1)/2)}{\sqrt\pi\,\Gamma(n/2)}
+  \frac{\nu^n}{(h^2+\nu^2)^{(n+1)/2}}
+  \frac{(1-\tau^2)^{n/2}}{(1-B\tau)^n}>0 .
+\]
+For $\tau\le2\sqrt{n+1}/(n+2)$, $F$ is strictly concave in $h^2$.
+Indeed for $h>0$,
+\[
+ \frac{\dd\log(F'(h)/h)}{\dd\log h}
+ =\frac{-1-(n+1)B^2+\tau((n+1)B+B^3)}{1-B\tau}<0
+\]
+by $B^3<B$ and $1+(n+1)B^2\ge 2\sqrt{n+1}\,B$.
+Continuity includes zero. Jensen and \eqref{variance} give
+\[
+ \E G_d(r)\le F(\sqrt{\E h^2})
+ \le F\left(\sqrt{\E[(s^2+t^2)/2]}\right)\le F(k).
+\]
+For equality with $k>0$, strict concavity and $(s-t)^2\ge0$ force
+$s=t=k$ almost surely. Thus $w=\lambda=\lambda_*$.
+The two bounds on $P,Q$ must both be equalities.
+By continuity we may test coordinate axes, obtaining
+$u_i=\lambda_*+k$, $l_i=\lambda_*-k$ for every $i$.
+Since $\lambda>0$, saturation of the middle inequality of
+\eqref{variance} forces equality in the trace bound. By
+Lemma~\ref{orientation} and $T=(C_0-\nu^2 I)^{1/2}$, we have
+$S'=kJ$. This proves \eqref{winner} in the stated margin range.
+
+\subsection{The moment criterion for all margins}
+
+\begin{lemma}\label{criterion}
+The candidate \eqref{winner} dominates an aligned competitor at every
+margin if and only if $\E r^p\le r_*^p$.
+\end{lemma}
+\begin{proof}
+By \eqref{G},
+\[
+ \frac{\dd G_d}{\dd(r^p)}
+ =\frac{d^p}{p\,\mathrm B(p,p)(r+d)^n}
+\]
+is positive and strictly decreasing. Jensen gives sufficiency.
+Bounding the integrand in \eqref{G} above and below gives
+\begin{equation}\label{tail}
+ (1+r/d)^{-n}\frac{r^p}{p\,\mathrm B(p,p)d^p}
+ \le G_d(r)\le \frac{r^p}{p\,\mathrm B(p,p)d^p}.
+\end{equation}
+For fixed singular values, $r$ is bounded since $\nu>0$. Hence
+$\E G_d(r)/G_d(r_*)\to \E r^p/r_*^p$ as $d\to\infty$,
+which proves necessity.
+\end{proof}
+
+Every list with $\var(\sigma)\le k^2$ and positive mean can be
+realized by taking $T$ diagonal in the $J$ basis and $\lambda$ equal
+to the list mean. Both physical models allow that positive ratio.
+The all-zero list gives the baseline distribution. Thus
+Lemmas~\ref{orientation} and \ref{criterion} reduce the entire
+all-margin question to a spherical moment under a variance constraint.
+
+\section{Why the dimension matters}
+
+For $w\ge l\ge0$ the scalar estimate
+\begin{equation}\label{scalar}
+ \log\sqrt{\frac{w^2+\nu^2}{l^2+\nu^2}}
+ \le \arsinh\frac{w-l}{2\nu}
+\end{equation}
+follows by taking hyperbolic sines and using
+$(w^2+\nu^2)(l^2+\nu^2)-\nu^2(w+l)^2=(wl-\nu^2)^2$.
+For $w>l$ equality requires $wl=\nu^2$. When $n=1$ we can apply
+this directly with $u_1-l_1\le2k$ from \eqref{variance}.
+
+For $n\ge2$, integrate $\exp(-\sum_i(l_i^2+\nu^2)y_i^2)$
+over $\R^n$ first by coordinates, then radially. Dividing by the
+isotropic integral gives $\E_V Q^{-p}=\prod_i(l_i^2+\nu^2)^{-1/2}$.
+Write $m=\avg(l_i)$. Since $W\ge l_i$ for every $i$, \eqref{scalar}
+and concavity of $\arsinh$ on the nonnegative axis imply
+\begin{equation}\label{lower}
+ \E_V r^p=\prod_i\sqrt{\frac{W^2+\nu^2}{l_i^2+\nu^2}}
+ \le f_n(W-m),\qquad
+ f_n(s)=\exp\left(n\arsinh\frac{s}{2\nu}\right).
+\end{equation}
+For $s>0$, put $b_s=s/\sqrt{s^2+4\nu^2}$. The logarithmic
+derivative of the slope of $f_n$ as a function of $s^j$ is
+\begin{equation}\label{slope}
+ \frac{\dd\log(\dd f_n/\dd(s^j))}{\dd\log s}=n b_s-b_s^2-(j-1).
+\end{equation}
+For $j=n$ this equals $-(1-b_s)(n-1-b_s)<0$.
+Thus $f_n$ is increasing and concave in $s^n$, including zero
+by continuity.
+
+Put $a_i=u_i-m$, $A=\avg(a_i^2)$, $v=\var(a_i)$ and
+$L=\sum_i a_i^2 U_i^2$. The reverse triangle inequality and the
+decomposition of variance into two equal groups give
+\begin{equation}\label{spread}
+ 0\le W-m\le\sqrt L,\qquad
+ A+v+2\var(l_i)=4\var(\sigma)\le4k^2 .
+\end{equation}
+Consequently Jensen in \eqref{lower} gives the desired
+$\E r^p\le f_n(2k)=r_*^p$ provided
+\begin{equation}\label{moment}
+ \E L^{n/2}\le(A+v)^{n/2}.
+\end{equation}
+
+\begin{lemma}\label{four}
+For $n=2,3,4$, inequality \eqref{moment} holds, strictly if $v>0$.
+\end{lemma}
+\begin{proof}
+We have $\E L=A$, settling $n=2$. For any $n\ge2$,
+\[
+ \E U_i^4=\frac3{n(n+2)},\qquad
+ \E U_i^2U_j^2=\frac1{n(n+2)}\quad(i\ne j),\qquad
+ \E L^2=A^2+\frac{2}{n+2}\var(a_i^2).
+\]
+The first two identities follow by dividing Gaussian fourth moments
+by the fourth moment $n(n+2)$ of the independent radius.
+For $n=3$,
+\[
+ \var(a_i^2)=\frac19\sum_{i<j}(a_i-a_j)^2(a_i+a_j)^2\le 6Av
+\]
+since $(a_i+a_j)^2\le2\sum_i a_i^2$. Cauchy--Schwarz gives
+\[
+ (\E L^{3/2})^2\le \E L\,\E L^2
+ \le A^3+\tfrac{12}{5}A^2v\le(A+v)^3,
+\]
+strict at the last step for $v>0$.
+
+For $n=4$ write $\mu=\avg(a_i)$ and $c_j=\avg((a_i-\mu)^j)$,
+so $v=c_2$. Expanding the second moment above gives
+\begin{align*}
+ 3[(A+v)^2-\E L^2]&=2\mu^2v-4\mu c_3+10v^2-c_4,\\
+ 3v[(A+v)^2-\E L^2]
+ &=2(\mu v-c_3)^2+10v^3-vc_4-2c_3^2\ge v^3 .
+\end{align*}
+Indeed $c_3^2\le vc_4$. Each centered entry is the negative sum of
+the other three, so its square is at most three times the sum of the
+other squares. Thus $(a_i-\mu)^2\le3v$, giving $c_4\le3v^2$.
+If $v=0$ then $L=A$ identically.
+\end{proof}
+
+\paragraph{Small budgets in any dimension.}
+For $n\ge2$ with $k/\nu\le n^{-3/2}$, use \eqref{slope} with $j=2$
+on $0\le s\le2k\sqrt n$. Here $b_s\le s/(2\nu)\le1/n$,
+so $n b_s-b_s^2-1<0$ for $s>0$. This interval contains
+$W-m\le\sqrt L\le\sqrt{nA}\le2k\sqrt n$. Jensen now gives
+$\E r^p\le f_n(\sqrt A)\le f_n(2k)$ in any dimension.
+
+\paragraph{Equality.}
+Suppose $k>0$ and the bound is attained in the all-margin ranges.
+By Lemma~\ref{four} and \eqref{spread}, or by $A=4k^2$ in the
+small-budget proof, both groups must be constant with
+$u-l=2k$. In $n=1$ this follows directly from \eqref{scalar}.
+Equality in \eqref{scalar} forces $ul=\nu^2$.
+Then $u=\lambda_*+k$, $l=\lambda_*-k$, and \eqref{variance}
+forces $\lambda=(u+l)/2=\lambda_*$. The orientation and trace
+argument of Section~2 yields \eqref{winner}. This proves all
+the positive assertions of Theorem~\ref{main}.
+
+\subsection{Finite counterexamples}
+
+Fix $k/\nu=10$, $d=10^4 n^2$ and $\tau=(d-1)/(d+1)$.
+Use a diagonal transfer matrix $T$ in the $J$ basis with all lower
+entries zero, $\lambda=\tr(T)/(2n)>0$ and $S=T-\lambda I$.
+The two spectra below, suggested in \cite{issue}, have
+$\var(\sigma)=k^2$, so they are feasible and $Q=\nu^2$.
+Write $R=\E r^p/r_*^p$. For $r\le r_{\max}<240n$, \eqref{tail}
+and convexity give
+\begin{equation}\label{finite}
+ \frac{\E G_d(r)}{G_d(r_*)}\ge(1+r_{\max}/d)^{-n}R
+ \ge(1-nr_{\max}/d)R>0.976R .
+\end{equation}
+
+\paragraph{Dimension five.}
+Take upper entries $q(17,5,5,5,5)$, with $q$ chosen so
+$k^2=25.21q^2$. The mean is $3.7q$ and the variance of the ten
+entries is $25.21q^2$. Also $r_{\max}=1+289q^2/\nu^2<1200$.
+The variable $t=|U_1|$ has density $3(1-t^2)/2$ on $[0,1]$ by
+spherical integration. Write $D=25+264t^2$. By Cauchy--Schwarz,
+$\sqrt D\ge15/8+15t$ since $(15/8)^2/25+15^2/264<1$. Thus
+\[
+ R=\frac{\E(D+\nu^2/q^2)^{5/2}}{((\lambda_*+k)/q)^5}
+ \ge\frac{\E[D^2(15/8+15t)]}{10.07^5}
+ =\frac{1553001/14}{10.07^5}>1.07.
+\]
+Here $(\lambda_*+k)/q=\sqrt{25.21}(1+\sqrt{1.01})<10.07$,
+and the integral uses $\E t^j=3/((j+1)(j+3))$.
+
+\paragraph{Dimensions six and higher.}
+Take $u_1=2nk/\sqrt{2n-1}$ as the only nonzero entry of $T$.
+The variance is $u_1^2(2n-1)/(4n^2)=k^2$ and
+$r_{\max}=1+400n^2/(2n-1)<240n$. The beta law of $U_1^2$
+and the gamma duplication formula give
+\[
+ \E |U_1|^n
+ =\frac{\Gamma((n+1)/2)\Gamma(n/2)}{\sqrt\pi\,\Gamma(n)}
+ =2^{1-n}.
+\]
+Discarding the positive noise term in $P$ yields
+\[
+ R\ge 2\left(\frac{n}{\sqrt{2n-1}(1+\sqrt{1.01})}\right)^n>1.06.
+\]
+The base increases with $n$ and exceeds $0.90,0.95,1$ at
+$n=6,7,8$, respectively. Only the transfer matrix has rank one.
+
+In both examples \eqref{finite} gives a probability ratio exceeding
+$1.03$. This is a relative improvement at an extreme margin.
+The absolute probabilities can be very small. Uniqueness at
+$\tau=0$ rules out any alternative simultaneous optimizer,
+completing the proof of Theorem~\ref{main}. The exact boundary
+in the $(k/\nu,\tau)$ plane for $n\ge5$ remains open here.
+
+\section{The fastest initial change of a shape event}
+
+Specialize to $n=3$. A second coordinate completes the normalized
+Gram matrix of the two Jacobi vectors. Write $R^2=|X|^2+|Y|^2$
+and
+\[
+ d=(x,y)=\frac{(2X\cdot Y,\,|Y|^2-|X|^2)}{R^2},\qquad
+ 1-|d|^2=\frac{4|X\times Y|^2}{R^4}.
+\]
+Here $d$ denotes a point in the unit disk. Its rim describes collinear
+configurations and its center describes the equilateral triangle.
+For a fixed unit vector $e\in\R^2$, the score $e\cdot d$ replaces
+$J$ in \eqref{score} by
+\[
+ J_e=\begin{pmatrix}-e_2&e_1\\e_1&e_2\end{pmatrix}\otimes I_3.
+\]
+The spectral proof applies unchanged for each fixed direction.
+At time zero a different argument controls \emph{every} measurable
+subset of the disk.
+
+\begin{theorem}[Sharp initial rate]\label{speed}
+Let $f$ be a real radial Schwartz function on $\R^6$ of unit
+$L^2$ norm. Start with position density $f^2$ and classical velocity
+$Sz$, or with the quantum wave $f(z)\exp(i z^\top S z/2)$, for
+symmetric $S$ satisfying $\|S\|_F^2\le6k^2$.
+Take free flight, the springs or the potential $-g(1/a+1/b+1/c)$,
+$g\ge0$. For each measurable disk region $D$, with
+$P_D(t)=\Prob\{d(t)\in D\}$, one has
+\begin{equation}\label{rate}
+ |P_D'(0)|\le4k/\pi.
+\end{equation}
+For the right half-disk $x>0$, the largest increase occurs exactly
+at $S=kJ$.
+\end{theorem}
+
+\begin{proof}
+Radial symmetry makes the initial direction uniform on the
+five-sphere. The variable $|Y|^2/R^2$ is $\mathrm{Beta}(3/2,3/2)$,
+so $y$ has density $2\sqrt{1-y^2}/\pi$. Independently the cosine
+of the angle between $X,Y$ is uniform on $[-1,1]$. Multiplying it
+by $\sqrt{1-y^2}$ gives $x$. The initial disk density is $1/\pi$.
+
+With $w=f^2$, the derivative at zero of the position law is
+$-\nabla_z\cdot(w Sz)$ in both models. This follows from transport
+or from the quantum current $\operatorname{Im}(\bar\psi\nabla\psi)$.
+We justify total variation differentiability below.
+This derivative is linear in $S$. Simultaneously rotating both
+arrows leaves the shape and the initial density unchanged. Hence
+conjugating $S$ by a simultaneous rotation gives the same response
+for every shape event. Average over the 24 proper signed axis
+permutations, replacing each block by its trace divided by three
+times $I_3$. Writing $S_{ij}$ for its three-by-three blocks yields
+\[
+ \bar S=\begin{pmatrix}\gamma-v&u\\u&\gamma+v\end{pmatrix}\otimes I_3,
+ \quad \gamma=\tr S/6,\quad
+ h=(u,v)=\left(\frac{\tr S_{12}}3,\frac{\tr S_{22}-\tr S_{11}}6\right).
+\]
+Along the averaged velocity, the derivatives of $R^2$ and $R^2 d$
+are $2R^2(\gamma+h\cdot d)$ and $2R^2(\gamma d+h)$.
+Thus the shape velocity is
+\[
+ V_h(d)=2[h-(h\cdot d)d].
+\]
+It is tangent to the rim and has divergence $-6h\cdot d$.
+Testing against smooth functions on the disk and integrating by
+parts therefore identifies the derivative measure. Equivalently
+one can differentiate the auxiliary linear transport
+$z\mapsto(I+t\bar S)z$ under the integral, since the shape
+derivatives are bounded independently of $|z|>0$ near $t=0$.
+It follows that
+\[
+ P_D'(0)=\frac6\pi\int_D h\cdot d\,\dd x\,\dd y .
+\]
+The largest integral is over the half-disk pointing along $h$.
+The integral of $x$ over $x>0$ in the disk is
+$\int_0^1 2x\sqrt{1-x^2}\,\dd x=2/3$. The largest rate is
+$4|h|/\pi$. The rotation average is an orthogonal projection in
+the Frobenius inner product, giving
+\[
+ k^2\ge\|S\|_F^2/6
+ =\gamma^2+|h|^2+\|S-\bar S\|_F^2/6 .
+\]
+Since the right half-disk gains $4u/\pi$, equality there in the
+positive direction forces $u=k$, $\gamma=v=0$ and $S=\bar S$.
+\end{proof}
+
+This impulse has phase $kX\cdot Y=k(a^2-b^2)/(2\sqrt3)$ and
+ordinary velocity increments
+\[
+ (\Delta v_A,\Delta v_B,\Delta v_C)
+ =\frac{k}{\sqrt3}(C-A,\,B-C,\,A-B).
+\]
+For any single nonzero configuration, even with incoming velocities,
+it changes the instantaneous score velocity by $2k(1-x^2)$.
+For any position law invariant under simultaneous rotations, the
+same averaging gives the change of the derivative of $\E d$ as
+$2(I-\E[dd^\top])h$ whenever the current calculation applies.
+This two-dimensional system recovers $h$ if some mass lies off
+the rim, since then $\tr\E[dd^\top]<1$.
+
+\subsection{Justification for nonsmooth events and close pairs}
+
+\paragraph{Quantum evolution.}
+For each pair, an orthogonal change of Jacobi coordinates makes its
+separation $\sqrt2|X|$. The three-dimensional Hardy inequality
+$\|u/|X|\|_2\le2\|\nabla_Xu\|_2$ at fixed $Y$ and integration in
+$Y$ bound each singular term. The gradient has arbitrarily small
+relative bound with respect to the Laplacian by the Fourier
+multiplier inequality. The Kato--Rellich theorem therefore gives
+self-adjointness on $H^2(\R^6)$ for the attractive Hamiltonian.
+The phased Schwartz data lie in this domain and in the free and
+oscillator domains. Strong differentiability in $L^2$ implies
+differentiability of the density in $L^1$ by Cauchy--Schwarz.
+Real position potentials cancel from its derivative. Pushing the
+measure forward to shapes cannot increase total variation.
+
+\paragraph{Classical evolution.}
+For the free and spring motions the initial position map has
+expansion $A_t z+O(t^2)|z|$ with $A_t=I+tS$ and is linear.
+For gravity we justify comparison with the same linear transport
+directly. Set $\delta=\sqrt{|t|}$ and smoothly cut off each pair
+force below separation $\delta$, making it vanish below
+$\delta/2$. For fixed $t$ write $\Phi_s$ for the resulting
+position map at time $s$ from initial data $(z,Sz)$, $|s|\le|t|$.
+Uniform force and derivative bounds are $O(\delta^{-2})$ and
+$O(\delta^{-3})$. Twice integrating the equation and its first
+variation gives
+\[
+ \Phi_s(z)-A_s z=O(t^2\delta^{-2}),\qquad
+ D\Phi_s-A_s=O(t^2\delta^{-3}).
+\]
+Indeed $M=\sup_{s,z}\|D\Phi_s(z)\|$ satisfies
+$M\le1+|t|\|S\|+O(t^2\delta^{-3})M$ and the last coefficient
+tends to zero. Thus $T_t=A_t^{-1}\Phi_t$ is a global
+diffeomorphism for small $|t|$ by contraction of its perturbation
+of the identity.
+
+On $|z|\le|t|^{-1/4}$ the displacement is
+$O(|t|^{3/4}+|t|)=o(\delta)$. If all three initial separations
+$r_i$ exceed $2\delta$ the cutoff evolution there coincides with
+the exact one. The initial mass with any $r_i\le2\delta$ is
+$O(\delta^3)$ by bounded three-dimensional marginal densities.
+The mass outside the ball decays faster than any power of $|t|$.
+Thus arbitrary measurable conventions after a collision have
+no effect on the derivative.
+
+Within this ball the displacement bound permits replacing
+$\delta^{-j}$ in the two error estimates by
+$\sum_i(r_i+\delta)^{-j}$ for $j=2,3$ respectively, using the
+force and its derivative along the trajectory. By change of
+variables the $L^1$ difference of the two smooth transports is
+\[
+ \int_{\R^6}\big|w(z)-w(T_t z)\,|\det DT_t(z)|\big|\,\dd z .
+\]
+A rapidly decaying weight times
+$|T_tz-z|+\|DT_t-I\|$ bounds the integrand, by the uniform
+estimates and Schwartz decay. The most singular transverse
+integral is $\int_0^1 r^2(r+\delta)^{-3}\,\dd r
+=O(1+|\log\delta|)$. Outside the ball the uniform estimates
+suffice. The resulting $O(t^2(1+|\log\delta|))$ error plus
+the exceptional mass is $o(|t|)$. Differentiating transport by
+$A_t$ now gives $-\nabla_z\cdot(wSz)$ in total variation.
+This completes the justification of Theorem~\ref{speed}.
+
+\section{What can be certified for quantum gravity?}
+
+The Newtonian potential does not propagate each coordinate with the
+same two scalar coefficients. The finite-time Gaussian optimization
+therefore needs a separate argument. Set $n=3$, $\hbar=1$ and
+\[
+ H_g=-\tfrac12\Delta_z-gV,\qquad V=1/a+1/b+1/c,\qquad g\ge0.
+\]
+Only the matter wave is quantized. Denote the probability of $b<a$
+by $P(S,t)$ for the phased Gaussian of Section~1. Let $P_{\max}$
+be its supremum over $t\ge0$ and all symmetric admissible $S$.
+
+\begin{proposition}\label{gravity}
+Set $\lambda=\sqrt{1+k^2}$, $t_*=1/\lambda$ and
+$F(k)=1/2+(\arctan k+k/(1+k^2))/\pi$. With
+\[
+ D=\sqrt{1-2/\pi}\left[\arsinh 1+\arsinh(2+\sqrt3)
+                            +\arsinh(2-\sqrt3)\right]\simeq1.913202
+\]
+one has
+\[
+ 1-\big(\sqrt{1-F(k)}+gDt_*\big)^2
+ \le P(kJ,t_*)\le P_{\max}
+ \le\tfrac12\left(1+\sqrt{1-(1+k^2)^{-3}}\right).
+\]
+\end{proposition}
+\begin{proof}
+The swap $L(X,Y)=(-X,Y)$ commutes with evolution and exchanges
+the event and its complement up to a null set. Thus the launches
+$S,LSL$ yield $P,1-P$. The difference of two unit rank-one
+projections onto vectors $\psi,\phi$ has opposite nonzero eigenvalues
+$\pm\sqrt{1-|\langle\psi,\phi\rangle|^2}$ if the rays differ,
+as seen by restricting to their span. Its trace against any event
+projector lies between these values. The same bound is zero for
+coincident rays. Unitarity preserves the overlap. For $B=S_{12}$,
+integration in $X$ and then $Y$ gives the initial overlap
+\[
+ \E\exp(2i X^\top B Y)=\E\exp(-|BY|^2)=\det(I+B^\top B)^{-1/2}.
+\]
+Since $\|B\|_F^2\le3k^2$, the determinant is at most $(1+k^2)^3$
+by the arithmetic--geometric mean inequality. The upper bound
+follows by bounding $|2P-1|$.
+
+Let $\varphi(t)$ evolve freely from the $kJ$ launch. Multiplying it by
+$\exp(i g\int_0^t\langle V\rangle_{\varphi(s)}\,\dd s)$
+gives a trial wave whose residual under $i\partial_t-H_g$ has
+norm $g\sd_{\varphi(t)}V$. Differentiating after application of
+$e^{iH_g t}$ and integrating bounds the state error by the
+time integral of that norm. This residual estimate uses only
+unitarity and differentiability in the operator domain
+(see also \cite{residual}).
+
+With $r=\lambda t$, the three pair displacements are isotropic
+Gaussian triples with component variances
+\[
+ s_\pm^2=1+r^2\pm\sqrt3(k/\lambda)r,\qquad s_0^2=1+r^2
+\]
+for $BC,AC,AB$, respectively, by expansion of \eqref{cost}.
+Radial integration gives inverse-distance moments
+$\sqrt{2/\pi}/s$ and $1/s^2$ for component variance $s^2$.
+The triangle inequality for centered random variables yields
+\[
+ \int_0^{t_*}\sd_{\varphi(t)}V\,\dd t
+ \le\frac{\sqrt{1-2/\pi}}{\lambda}
+ \int_0^1(s_+^{-1}+s_-^{-1}+s_0^{-1})\,\dd r
+ \le D/\lambda .
+\]
+The first two terms together increase with $k/\lambda$ by convexity.
+Substitute $1$, complete squares $(r\pm\sqrt3/2)^2+1/4$,
+and integrate to obtain $D$. Projecting the states onto failure
+bounds the exact failure norm by the free norm $\sqrt{1-F(k)}$
+plus $gDt_*$. Squaring proves the result.
+\end{proof}
+
+For $g=1$ the lower bounds exceed $95.8\%$ at $k=10$ and
+$99.35\%$ at $k=25$. They are vacuous at $k=1$.
+These estimates leave optimal steering under attraction unresolved.
+
+\subsection{A separate interference benchmark}
+
+This example checks a different feature of the same Hamiltonian
+at $g=1$. Two initial waves with identical position density produce
+distinct probabilities. The states are non-Gaussian and require
+distinguishable particles. They lie outside the optimization above.
+
+For functions of the distances the operator is
+\begin{equation}\label{radial}
+ H_1 f=-\sum_{\rm cyclic}
+ \left(f_{aa}+\frac2a f_a+\frac{b^2+c^2-a^2}{2bc}f_{bc}+\frac fa\right).
+\end{equation}
+Indeed the squared gradient of $a$ in all particle coordinates is
+$2$, its Laplacian is $4/a$, and the gradients of $b,c$ overlap
+at $A$ with dot product $\cos A$ \cite{radial}.
+Set $s=(a+b+c)/2$ and $(u,v,w)=(s-a,s-b,s-c)$.
+The triangle inequalities become $u,v,w\ge0$, and $b<a$ becomes
+$v>u$. Integrating two orientations and replacing the angle
+between the sides by the third length gives volume proportional
+to $abc\,\dd a\,\dd b\,\dd c$. Absorb constants, including the
+linear Jacobian, into the normalization and use
+$\dd\mu=abc\,\dd u\,\dd v\,\dd w$.
+
+Let $U,W$ be the real normalized functions $p(u,v,w)e^{-\lambda s}$
+specified in Appendix~\ref{coefficients}. Their parities under
+$u\leftrightarrow v$ are even and odd. They lie in $H^2$ in Cartesian
+coordinates. First derivatives are locally bounded and second
+derivatives grow at worst as a sum of inverse pair distances near
+collisions, square integrable in the three transverse coordinates.
+Integration by parts outside collision tubes of radius $\delta$
+introduces boundary terms of order $\delta^2$ against compact test
+functions. Exponential decay gives integrability at infinity.
+
+Prepare $\psi_\pm(0)=(U\pm iW)/\sqrt2$. For
+$E_U=-5359/5000$, $E_W=-283/625$ use trial waves
+\[
+ \chi_\pm(t)=
+ \big(e^{-iE_Ut}U\pm i e^{-iE_Wt}W\big)/\sqrt2 .
+\]
+Orthogonality by parity gives normalization, and the trial
+probability is $1/2\pm I\sin(0.619t)$ with
+$I=\int_{v>u}UW\,\dd\mu$. The residual components have opposite
+parities, so the squared norm of the residual is
+\[
+ \varepsilon^2
+ =(\|(H_1-E_U)U\|^2+\|(H_1-E_W)W\|^2)/2 .
+\]
+As above, $\|\psi_\pm(t)-\chi_\pm(t)\|\le t\varepsilon$ for $t\ge0$.
+The event error is bounded by this norm, since
+$1-|\langle\psi,\chi\rangle|^2\le\|\psi-\chi\|^2$ for unit waves
+and the rank-one projection bound applies. The arithmetic below
+gives $0.13639<I<0.13640$ and $\varepsilon<0.00046$. Hence
+\[
+ \boxed{\left|\Prob_\pm\{b<a\}(t)
+ -\left(\tfrac12\pm0.1364\sin(0.619t)\right)\right|
+ \le0.00001+0.00046t<0.005\qquad(0\le t\le10.2).}
+\]
+At $t=\pi/(2\cdot0.619)$ the two probabilities differ by more
+than $27$ percentage points. The bound controls integrated
+probabilities, with no implication of exact periodicity.
+
+\paragraph{Verification of the arithmetic.}
+For $N=i+j+k$, an octant integral of $u^iv^jw^ke^{-\kappa s}$
+equals $i!j!k!/\kappa^{N+3}$. For the half-space integral substitute
+$v=u+r$, $r>0$, and expand. For each mode form the polynomial
+\[
+ B=abc\,e^{\lambda s}(H_1-E)(p e^{-\lambda s})
+\]
+using \eqref{radial} with
+$D_a=(-\partial_u+\partial_v+\partial_w-\lambda)/2$ and cyclic
+variants. For instance $abc\cos A=a(bc-2vw)$.
+The squared normalized residual is the octant integral of
+$B^2 e^{-2\lambda s}/(abc)$ divided by that of $abc\,p^2e^{-2\lambda s}$.
+
+To evaluate the inverse weight, put $(X,Y,Z)=(u,v,w)/s$ on the
+simplex $\Delta$, $Z=1-X-Y$. The Jacobian is $s^2$.
+Split the denominator using $2=(1-X)+(1-Y)+(1-Z)$.
+The integral of $u^iv^jw^ke^{-\kappa s}/(abc)$ for $N>0$ becomes
+\[
+ \frac{(N-1)!}{2\kappa^N}(G_{ijk}+G_{jki}+G_{kij}),\qquad
+ G_{ijk}=\int_\Delta\frac{X^iY^j Z^k}{(1-X)(1-Y)}\,\dd X\,\dd Y .
+\]
+There is no constant term in $B^2$. Integrating first in $Y$
+gives $G_{000}=\int_0^1-\log X/(1-X)\,\dd X=\zeta(2)$.
+For $k>0$, $Z=(1-X)+(1-Y)-1$ gives
+$G_{00k}=2/k^2-G_{00,k-1}$. For $i>0$ cancel a factor by
+$X=1-(1-X)$ and integrate first in $X$ to get
+\[
+ G_{ijk}=G_{i-1,j,k}-\frac{(i-1)!j!k!}{(i+k)N!}.
+\]
+Symmetry exchanges $i,j$. Thus all residual integrals are rational
+plus a rational multiple of $\zeta(2)$. Use
+\[
+ \zeta(2)=2\sum_{j\ge1}\frac{H_j}{j2^j},
+ \qquad H_j=\sum_{l=1}^j\frac1l .
+\]
+Indeed $\int_0^1-\log x/(1+x)\,\dd x=\zeta(2)/2$ by alternating
+expansion. Expanding instead in $(1-x)/2$ gives the series since
+$\int_0^1-\log x\,(1-x)^{j-1}\,\dd x=H_j/j$ by integration by
+parts. The tail after 96 terms is at most $2/2^{96}$.
+Combining the coefficients before applying these endpoints and
+squaring the positive overlap comparison gives the stated rational
+bounds. The \repo{scripts/triangle_wave.py}{arithmetic script} and
+\repo{formal/WaveCheck.lean}{Lean calculation} implement these checks.
+
+\paragraph{Reproducibility and scope.}
+The \repo{scripts/focus_dimensions.py}{dimension script} checks
+the rational comparisons in \eqref{finite} and evaluates the
+limiting ratios by quadrature or closed form.
+The \repo{docs/focus.md}{probability proof},
+\repo{docs/shape-response.md}{shape calculation} and
+\repo{docs/focus-gravity.md}{gravity bounds} give related examples.
+A \repo{docs/weak-gravity.md}{separate perturbation calculation}
+treats weak attraction. The \repo{formal/README.md}{formal files}
+cover selected algebraic and arithmetic steps. Spectral, probability
+and operator arguments here are written proofs.
+The \href{https://hendler.github.io/threebody/}{interactive experiments}
+visualize the three-dimensional laws.
+
+
+\clearpage
+\appendix
+\section{Integer coefficients for the interference test}\label{coefficients}
+The table reproduces the \repo{examples/triangle-wave.json}{coefficient file}.
+Use $p(u,v,w)e^{-\lambda s}$ and normalize in $\dd\mu$.
+Each group of columns gives indices $i,j,k$ and a coefficient $c_0$.
+For $U$ each row adds $c_0$ times the sum of the distinct permutations
+of $u^iv^jw^k$. For $W$ each row adds
+$c_0(u^iv^j-u^jv^i)w^k$. No eigenfunction assumption is needed.
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{cccr@{\hspace{1.8em}}cccr@{\hspace{3.2em}}cccr@{\hspace{1.8em}}cccr}
+ \multicolumn{8}{c}{$U$ (even), $\lambda=8/5$} &
+ \multicolumn{8}{c}{$W$ (odd), $\lambda=2/3$} \\[3pt]
+ $i$ & $j$ & $k$ & $c_0$ & $i$ & $j$ & $k$ & $c_0$ & $i$ & $j$ & $k$ & $c_0$ & $i$ & $j$ & $k$ & $c_0$ \\ \hline
+0 & 0 & 0 & $1000000000000$ & 1 & 1 & 5 & $-2679402099$ & 0 & 1 & 0 & $-1000000000000$ & 0 & 3 & 3 & $75333844165$ \\
+0 & 0 & 1 & $597304751258$ & 0 & 2 & 5 & $-2105053712$ & 0 & 1 & 1 & $542506734705985$ & 1 & 3 & 2 & $-225914422958$ \\
+0 & 0 & 2 & $180606450470$ & 1 & 2 & 4 & $-2905065557$ & 0 & 2 & 0 & $274361332877430$ & 2 & 3 & 1 & $19085501194$ \\
+0 & 1 & 1 & $378852288003$ & 2 & 2 & 3 & $4859141199$ & 0 & 1 & 2 & $-39514076821295$ & 0 & 4 & 2 & $26043431192$ \\
+0 & 0 & 3 & $30554222041$ & 0 & 3 & 4 & $-3608738026$ & 0 & 2 & 1 & $914283512650$ & 1 & 4 & 1 & $14426629707$ \\
+0 & 1 & 2 & $54039947988$ & 1 & 3 & 3 & $-1088603853$ & 1 & 2 & 0 & $40428360333945$ & 2 & 4 & 0 & $-2416723537$ \\
+1 & 1 & 1 & $471131977760$ & 0 & 0 & 8 & $768831$ & 0 & 3 & 0 & $42632441559196$ & 0 & 5 & 1 & $-2570569946$ \\
+0 & 0 & 4 & $6234545199$ & 0 & 1 & 7 & $30667517$ & 0 & 1 & 3 & $2435721517036$ & 1 & 5 & 0 & $-9506183170$ \\
+0 & 1 & 3 & $65139280390$ & 1 & 1 & 6 & $244602826$ & 0 & 2 & 2 & $2389050305771$ & 0 & 6 & 0 & $4110897449$ \\
+1 & 1 & 2 & $-33969471035$ & 0 & 2 & 6 & $144303292$ & 1 & 2 & 1 & $-2200013786867$ & 0 & 1 & 6 & $-137064319$ \\
+0 & 2 & 2 & $100920288676$ & 1 & 2 & 5 & $613369649$ & 0 & 3 & 1 & $-1339055196360$ & 0 & 2 & 5 & $-583930976$ \\
+0 & 0 & 5 & $434291238$ & 2 & 2 & 4 & $889008321$ & 1 & 3 & 0 & $-3774776713397$ & 1 & 2 & 4 & $7621149578$ \\
+0 & 1 & 4 & $-16876850068$ & 0 & 3 & 5 & $304557911$ & 0 & 4 & 0 & $2686144721906$ & 0 & 3 & 4 & $-2618703502$ \\
+1 & 1 & 3 & $15006905775$ & 1 & 3 & 4 & $783638963$ & 0 & 1 & 4 & $-156879817103$ & 1 & 3 & 3 & $13340704420$ \\
+0 & 2 & 3 & $-40058010410$ & 2 & 3 & 3 & $914980152$ & 0 & 2 & 3 & $-454848498772$ & 2 & 3 & 2 & $14580023980$ \\
+1 & 2 & 2 & $99058278719$ & 0 & 4 & 4 & $378217720$ & 1 & 2 & 2 & $2106265017689$ & 0 & 4 & 3 & $-2486177938$ \\
+0 & 0 & 6 & $44664200$ &   &  &  &  & 0 & 3 & 2 & $-519372425208$ & 1 & 4 & 2 & $478616558$ \\
+0 & 1 & 5 & $4897430871$ &   &  &  &  & 1 & 3 & 1 & $1003692820254$ & 2 & 4 & 1 & $-7142533020$ \\
+1 & 1 & 4 & $13755132030$ &   &  &  &  & 2 & 3 & 0 & $-64523926437$ & 3 & 4 & 0 & $132525565$ \\
+0 & 2 & 4 & $15370959830$ &   &  &  &  & 0 & 4 & 1 & $-158750890390$ & 0 & 5 & 2 & $144397327$ \\
+1 & 2 & 3 & $-1014330626$ &   &  &  &  & 1 & 4 & 0 & $-1871073288$ & 1 & 5 & 1 & $2723988060$ \\
+2 & 2 & 2 & $-38361432320$ &   &  &  &  & 0 & 5 & 0 & $103523890513$ & 2 & 5 & 0 & $728328303$ \\
+0 & 3 & 3 & $20557827611$ &   &  &  &  & 0 & 1 & 5 & $6935613224$ & 0 & 6 & 1 & $-759529306$ \\
+0 & 0 & 7 & $4770908$ &   &  &  &  & 0 & 2 & 4 & $28460154729$ & 1 & 6 & 0 & $-622464987$ \\
+0 & 1 & 6 & $-508270515$ &   &  &  &  & 1 & 2 & 3 & $-244999924152$ & 0 & 7 & 0 & $195553657$ \\
+\end{tabular}
+\end{center}
+{\small
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{bakirov}
+N.~K. Bakirov,
+\href{https://doi.org/10.1137/1140058}{The extrema of the distribution
+function for the ratio of quadratic forms in Gaussian variables},
+\emph{Theory Probab. Appl.} \textbf{40}, 542--546 (1995).
+
+\bibitem{wigner}
+O. Brodier and A.~M. Ozorio de Almeida,
+\href{https://arxiv.org/abs/quant-ph/0304087}{Symplectic evolution
+of Wigner functions in Markovian open systems},
+\emph{Phys. Rev. E} \textbf{69}, 016204 (2004).
+
+\bibitem{issue}
+\href{https://github.com/Hendler/threebody/issues/3}{Hendler/threebody,
+issue 3}, Physics and mathematical audit of the three-body research
+program, review attributed to Neon and Carbon.
+
+\bibitem{residual}
+C. Lasser and C. Su,
+\href{https://arxiv.org/abs/2103.11783}{Various variational
+approximations of quantum dynamics}, arXiv:2103.11783.
+
+\bibitem{szekely}
+G.~J. Sz\'ekely and N.~K. Bakirov,
+\href{https://doi.org/10.1007/s00440-003-0262-6}{Extremal probabilities
+for Gaussian quadratic forms},
+\emph{Probab. Theory Relat. Fields} \textbf{126}, 184--202 (2003).
+
+\bibitem{radial}
+A.~V. Turbiner, W. Miller Jr. and M.~A. Escobar-Ruiz,
+\href{https://arxiv.org/abs/1707.01324}{Three-body problem in
+$d$-dimensional space: ground state, (quasi)-exact-solvability},
+arXiv:1707.01324.
+
+\bibitem{tyler}
+D.~E. Tyler,
+\href{https://doi.org/10.1093/biomet/74.3.579}{Statistical analysis for
+the angular central Gaussian distribution on the sphere},
+\emph{Biometrika} \textbf{74}, 579--589 (1987).
+\end{thebibliography}}
+
+\end{document}

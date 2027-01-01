@@ -9,7 +9,8 @@ pub struct Potentials {
     pub a: [Vec3; 3],
 }
 
-/// Compute scalar and vector potentials for each body.
+/// Compute scalar and vector potentials. Heaviside mode uses the
+/// angular correction and A_j = v_j phi_j / c². Quasistatic formulas follow.
 /// phi_i = sum_{j != i} k_e * q_j / |r_i - r_j|
 /// A_i   = sum_{j != i} (mu_0 / 4pi) * q_j * v_j / |r_i - r_j|
 pub fn potentials(
@@ -27,7 +28,7 @@ pub fn potentials(
     debug_assert_eq!(vel.len(), 3);
     let mut phi = [0.0; 3];
     let mut a = [Vec3::zero(); 3];
-    let mu0_over_4pi = mu_0 / (4.0 * std::f64::consts::PI);
+    let magnetic = model.magnetic_factor(k_e, mu_0, c);
 
     for i in 0..3 {
         for j in 0..3 {
@@ -41,7 +42,7 @@ pub fn potentials(
             }
             let qj = bodies[j].charge;
             phi[i] += k_e * qj * inv_r;
-            a[i] = a[i] + vel[j] * (mu0_over_4pi * qj * inv_r);
+            a[i] = a[i] + vel[j] * (magnetic * qj * inv_r);
         }
     }
 

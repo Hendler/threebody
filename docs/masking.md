@@ -98,6 +98,65 @@ $$
 
 These vectors satisfy all three equations, so $q(a)=r/10$. The short-time law gives $C(T)=r T^3+O(T^4)$. Since feasibility for a longer interval implies feasibility on every shorter one, the supremum duration at budget $A$ satisfies $T_{\rm hide}(A)\sim(A/r)^{1/3}$ as $A\downarrow0$. This applies to these two starting states and this output. A measurement of the sign of $B$'s initial $y$ velocity would decide the spin immediately in the given frame.
 
+## One smooth field shared by both trials
+
+The same two starts can be hidden by **one** smooth acceleration field. A limit on how rapidly that field varies in space changes the price. Write $C_L(T)$ for the least possible global amplitude (infimum of $\sup_{y,t}\|u(y,t)\|_2$ over $\mathbb R^3\times[0,T]$) when
+
+$$
+u_i^\sigma(t)=u(Z_i^\sigma(t),t),\qquad
+\|D_yu\|_{\rm op}\le L.
+$$
+
+Use one $C^\infty$ field for all bodies and both spins. The field may depend on the time horizon. There is no common bound on higher derivatives. Here the unknown input is acceleration, as before. A drag law that maps a fluid velocity and a body's velocity to a force would require its own analysis.
+
+For the equilateral $(1,4,1)$ example, for **each fixed** $0<L\le\infty$,
+
+$$
+\boxed{C_L(T)=
+\max\left\{\sqrt3,\ 2\sqrt3-\frac{L\sqrt{21}}6\right\}T^3+O_L(T^4).}
+$$
+
+At $L=\infty$ omit the second entry. Smoothness alone costs nothing to leading order. Even the finite cap $L=6/\sqrt7$ permits the original leading coefficient. At $L=0$ masking is impossible for any $T>0$ because a spatially constant input leaves every distance unchanged. The estimate above is not uniform as $L\downarrow0$.
+
+### Why one body controls the price
+
+The two copies of A start with the **same** velocity. Their gravity accelerations agree initially, but their jerks differ by $2Jg_A$ with $g_A=(9/2,r/2,0)$ and $J(x,y,z)=(-y,x,0)$. Every initial distance rate vanishes and the extra vertical velocity cancels between spins. Therefore, for a budget $B=O(T^3)$, the earlier displacement bound gives
+
+$$
+Z_A^+(T)-Z_A^-(T)=\tfrac13 Jg_A T^3+O(T^4),\qquad
+\|Jg_A\|=\sqrt{21}.
+$$
+
+Both B and C separate between trials at first order. For $w=(u^-(T)-u^+(T))/(20T^3)$, the lower-bound calculation gives $Rw=a+O(T)$, $\max_i\|w_i\|\le B/(10T^3)$ and $\|w_A\|\le L\sqrt{21}/60+O_L(T)$ for finite $L$. Smooth inputs permit evaluation at $T$ itself. With $e=(1/2,r/2,0)$ the edge CA requires
+
+$$
+e\cdot(w_C-w_A)=r/5+O(T).
+$$
+
+Thus the peak norm is at least both $r/10-O(T)$ and $r/5-L\sqrt{21}/60-O_L(T)$. As before, budgets above a large fixed multiple of $T^3$ already satisfy the lower bound.
+
+### A smooth construction attaining both bounds
+
+For any $0\le d\le r/10$, set
+
+$$
+w_A=-de,\qquad w_B=w_A+(0,3/10,0),\qquad w_C=(r/5-d)e .
+$$
+
+Then $Rw=a$ and $\max_i\|w_i\|=r/5-d$. Indeed $\|w_C\|^2-\|w_B\|^2=3/100-rd/10\ge0$. Choose $d=\min(r/10,L\sqrt{21}/60)-K T$ for finite $L$, with a fixed sufficiently large $K$ and sufficiently short $T$. At $L=\infty$ take $d=r/10$. The analytic construction above works for any of these $w$. Its error estimates are uniform in this compact family, and $u_i^\sigma(t)=-10\sigma w_i t^3+O(t^4)$.
+
+In disjoint fixed balls around the three starts, interpolate the two values for body $i$ by the affine field
+
+$$
+F_i(y,t)=u_i^-(t)+
+(u_i^+(t)-u_i^-(t))\frac{(y-Z_i^-(t))\cdot D_i(t)}{\|D_i(t)\|^2},
+\qquad D_i(t)=Z_i^+(t)-Z_i^-(t).
+$$
+
+Although $D_i(0)=0$, the field extends smoothly through zero. Factor out $t^3$ from $D_A$, and $t$ from $D_B,D_C$. The remaining vectors have nonzero limits, and each input difference is divisible by $t^3$. The slope norms are $60d/\sqrt{21}+O(T)$ at A and $O(T^2)$ at B and C.
+
+To enforce the global amplitude, put $b=\max_{\sigma,i,t}\|u_i^\sigma(t)\|$. Apply to each $F_i$ a smooth radial map that is the identity through radius $b$, has derivative norm at most one, and takes values of norm at most $b+T^4$. For example, integrate a smooth scalar slope decreasing from one to zero on $[b,b+T^4]$ to obtain the new radius. Both the radial and tangential stretch are then at most one. Multiply by fixed smooth cutoffs between zero and one supported in the disjoint balls and equal to one near each trajectory. Summing gives a common field with exactly the required values. The cutoffs add only $O(T^3)$ to the slope, so the margin $K T$ ensures the cap for fixed $L>0$. Its amplitude is at most $10(r/5-d)T^3+O(T^4)$, proving the claim.
+
 ## Reproduce and check
 
 ```sh
@@ -109,4 +168,4 @@ The demo advances both nominal motions by Cartesian RK4, carries first and secon
 
 [Lean](../formal/Check.lean) verifies the algebra of the derivative table from the displayed recurrences (`spinSplit`) and the exact minimum of the leading acceleration equations (`maskCost`). The continuous-time estimates, the chain rule reduction and the numerical solver are outside those proofs. See [proof scope](../formal/README.md).
 
-[Unknown-input observability](https://arxiv.org/abs/2201.07610) asks broadly which states can be inferred despite unknown inputs. Here we fix two candidate starts and quantify the least disturbance needed to keep their entire outputs equal. The scaling law and example are proposed research results. Priority and peer review are outstanding. A practical next question is how much of the ambiguity survives when all inputs must come from one spatially smooth wind field.
+[Unknown-input observability](https://arxiv.org/abs/2201.07610) asks broadly which states can be inferred despite unknown inputs. Here we fix two candidate starts and quantify the least disturbance needed to keep their entire outputs equal. The scaling law and example are proposed research results. Priority and peer review are outstanding. The shared-field result addresses the [review question](https://github.com/Hendler/threebody/issues/3) for an acceleration field with optional spatial slope cap. It is a written argument. The [tests](../scripts/test_pair_tetrahedron.py) check the static optimizer and the spatial slope along the constructed paths.

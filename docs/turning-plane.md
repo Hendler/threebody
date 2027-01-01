@@ -1,10 +1,12 @@
 # The moving plane of three gravitating bodies
 
-[3D experiment](https://hendler.github.io/threebody/) · [One page](../moving-plane.pdf) · [Python](../scripts/triangle.py) · [Lean](../formal/Plane.lean)
+[3D experiment](https://hendler.github.io/threebody/) · [One page](../moving-plane.pdf) · [Preprint](precession.pdf) · [LaTeX](precession.tex) · [Python](../scripts/triangle.py) · [Lean](../formal/Plane.lean)
 
 Draw a triangle between three bodies. Make the table through their center of mass perpendicular to their total angular momentum. Watch where the triangle's plane cuts the table.
 
 **In a genuinely three-dimensional orbit that line turns only one way.** If the longest side is $D$, the total mass is $M$ and the magnitude of angular momentum is $J$, the line turns at least $4J/(MD^2)$ radians per time unit. This even gives a deadline for its next half-turn if we know how far apart the bodies can get.
+
+**Which triangle turns slowest?** Fix the masses, $J$, the shortest side $\ell$ and the longest side $D$. Put a body of maximum mass opposite the short side of an isosceles triangle. This shape can attain the minimum instantaneous rate. For equal masses the minimum is $9J/[2M(D^2-\ell^2/4)]$. The [proof for arbitrary masses](#which-triangle-turns-slowest) uses the signs of three numbers that sum to zero.
 
 ## A complete model with two moving arrows
 
@@ -38,13 +40,19 @@ The same rule can also be used [in reverse to infer the three masses](weighing.m
 
 ## The speed of the gold line
 
-Let $q_i$ and $v_i$ be positions and velocities measured from the moving center. Thus $\sum m_i q_i=\sum m_i v_i=0$. Internal forces act in opposite pairs along the lines between bodies. They produce zero total torque, so
+Let $q_i$ and $v_i$ be positions and velocities measured from the moving center. Thus $\sum m_i q_i=\sum m_i v_i=0$. The precession argument works for **any smooth central pair forces** of the form
+
+$$
+m_i\dot v_i=\sum_{j\ne i} f_{ij}(t,q,v)(q_j-q_i),\qquad f_{ij}=f_{ji}.
+$$
+
+Newtonian gravity uses $f_{ij}=Gm_i m_j/|q_i-q_j|^3$. The two forces in a pair cancel and produce zero total torque, so
 
 $$
 \mathbf J=\sum_i m_i q_i\times v_i,\qquad J=|\mathbf J|
 $$
 
-are constant. By **nonplanar** we mean that there is no fixed plane containing all $q_i$ throughout the motion. If all positions and velocities belonged to one plane at even a single instant, reflection symmetry of the forces and uniqueness would keep the solution in it.
+are constant. By **nonplanar** we mean that there is no fixed plane containing all $q_i$ throughout the motion. If all positions and velocities belonged to one plane at a single instant, the force formula would keep every acceleration in that plane whenever the state lies in it. Uniqueness forward and backward in time would keep the solution there throughout the interval.
 
 Let $n$ be any smooth nonzero normal to the triangle. Off a lineup take $n=e_A\times e_B$. The length and sign of the normal do not matter. Define
 
@@ -107,6 +115,42 @@ $\sum x_i p_i=-(x_2-x_1)p_1+(x_3-x_2)p_3$ has magnitude at most $D\sqrt{W S}$. T
 
 It is sharp for **each fixed mass triple**. Choose $i$ attaining $W$, place it at $(1,0,0)$ and the others at $(0,a m_k,0)$ and $(0,-a m_j,0)$. Give only $i$ unit velocity along $z$. After centering, each normal velocity equals the corresponding $x$ coordinate. The weighted $xy$ cross term vanishes, so $S=J=|d|=W$ with a unit normal. The rate equals 1 and $D\to1$ as $a\to0^+$.
 
+### Which triangle turns slowest?
+
+Suppose every distance $r_{ij}=|q_i-q_j|$ lies in $[\ell,D]$, with $0<\ell\le D$. Write the masses in decreasing order $a\ge b\ge c$, so $W=a(b+c)/M$. The **exact minimum instantaneous speed** is
+
+$$
+\dot\phi_{\min}=\frac{J}{K(D,\ell)},\qquad
+K(D,\ell)=\frac{I_*+\sqrt{I_*^2-(abc/M)\ell^2(4D^2-\ell^2)}}2,
+\qquad I_*=WD^2+(bc/M)\ell^2 .
+$$
+
+The key to the optimization is that the three normal momenta $p_i=m_iw_i$ sum to zero. Expand the squared distances to get
+
+$$
+\frac{J}{\dot\phi}
+=\frac{|\sum_i p_iq_i|^2}{\sum_i p_i^2/m_i}
+=\frac{-\sum_{i<j}p_i p_j r_{ij}^2}{\sum_i p_i^2/m_i}.
+$$
+
+After relabeling and possibly reversing all signs, the three momenta have the form $(-x-y,x,y)$ with $x,y\ge0$. Two edges have nonnegative coefficients and the third has a nonpositive one. To maximize the numerator, set the first two lengths to $D$ and the third to $\ell$. This really is a triangle. Pair the largest square $(x+y)^2$ with the largest mass $a$ to minimize the denominator, then name the remaining two variables according to masses $b,c$.
+
+The resulting upper bound is the maximum over all real $(x,y)\ne(0,0)$ of
+
+$$
+\frac{D^2(x+y)^2-\ell^2xy}{(x+y)^2/a+x^2/b+y^2/c}.
+$$
+
+This bound is attained. On the isosceles triangle with mass $a$ opposite $\ell$, the fraction is exactly the original quotient for **every** real pair $x,y$. Give each mass velocity $(p_i/m_i)n$ for a unit normal $n$ and scale all velocities to set $J$. The maximum is the larger root of $k^2-I_*k+(abc/M)\ell^2(D^2-\ell^2/4)=0$ by the two-by-two matrix calculation in the [preprint](precession.pdf).
+
+For a simpler estimate put $W_-=\min_i m_i(M-m_i)/M$. The preprint proves
+
+$$
+K(D,\ell)\le WD^2-W_-\ell^2/4 .
+$$
+
+For equal masses $x=y$ attains equality. This gives a useful converse for an equal-mass triple. If $D$ is the actual diameter and the ratio $J/(WD^2\dot\phi)$ is at least $0.99$, two bodies must be within one fifth of the diameter. The result describes an instant. The optimizing shape can change as the system evolves.
+
 ### The instant when all three points line up
 
 At a straight configuration the positions alone do not define a plane. In a nonplanar motion the velocities single out the continuation. Suppose the two arrows are $x(t_0)=a e$ and $y(t_0)=b e$ on a unit line $e$. The vectors $e,\dot x,\dot y$ must span space at $t_0$. Otherwise all relative positions and velocities would lie in a plane. Thus
@@ -115,13 +159,21 @@ $$
 N=x\times y,\qquad N(t_0)=0,\qquad \dot N(t_0)=e\times(a\dot y-b\dot x)\ne0.
 $$
 
-The zero is isolated. Use $n(t)=N(t)/(t-t_0)$ nearby, with value $\dot N(t_0)$ at the crossing. Smoothness follows from the smooth collision-free equations, or by writing the quotient as an integral of $\dot N$. All the preceding identities hold, including at the crossing. The sign change of the raw cross product does not reverse the unoriented line.
+At least one component of $N$ has a nonzero derivative, so the zero is isolated. There can only be **finitely many lineups on a compact collision-free interval**. Otherwise distinct zeros would accumulate at a point in the interval. Continuity would make that point a zero too, contradicting isolation.
+
+Use $n(t)=N(t)/(t-t_0)$ nearby, with value $\dot N(t_0)$ at the crossing. The integral formula
+
+$$
+n(t)=\int_0^1\dot N(t_0+s(t-t_0))\,ds
+$$
+
+shows that $n$ stays smooth. It is nonzero near $t_0$, and $q_i\cdot n=0$ still holds by continuity. All the preceding identities apply at the crossing. The sign change of the raw cross product does not reverse the unoriented line.
 
 In fact $q_i=x_i e$ there, so $w_i=-x_i e\cdot\dot n=\lambda x_i$. Writing $I=\sum m_i|q_i|^2$ gives $S=\lambda^2 I$, $|d|^2=\lambda^2 I^2$ and the exact crossing rate **$\dot\phi=J/I$**.
 
 ### A bound on waiting time
 
-If the solution exists without collision for the next $\pi W R^2/J$ time units and no side exceeds $R$ during that interval, the line must sweep at least a half-turn. In particular, a bounded, forever regular nonplanar triple must keep crossing every fixed line through the center in the reference plane. A finite simulation alone cannot prove that an orbit stays bounded forever.
+If the solution exists without collision for the next $\pi W R^2/J$ time units and no side exceeds $R$ during that interval, the line must sweep at least a half-turn. If every side stays between $\ell$ and $R$, the same conclusion holds in time $\pi K(R,\ell)/J$. In particular, a bounded, forever regular nonplanar triple must keep crossing every fixed line through the center in the reference plane. A finite simulation alone cannot prove that an orbit stays bounded forever.
 
 ## How the simulation checks it
 
@@ -144,4 +196,4 @@ A uniform common acceleration changes only the center. Differential wind, drag, 
 
 The relative equations are established mechanics. See [Drory, *Pair Space in Classical Mechanics I*](https://arxiv.org/abs/2410.14737). [Hsiang and Straume, equation (54)](https://arxiv.org/pdf/math-ph/0608060#page=17) give the precession rate in principal coordinates, which already implies its sign away from singular configurations. [Montgomery](https://arxiv.org/abs/dg-ga/9510005) treats the related reconstruction of orientation. The figure-eight data come from [Montgomery's page crediting Simó](https://people.ucsc.edu/~rmont/Nbdy/NbdyC1.html).
 
-This note emphasizes an elementary sum-of-squares derivation, the sharp diameter constants, the half-turn bound and the explicit straight-crossing formula. Priority for these refinements has not been established. The [formal scope](../formal/README.md) separates the Lean statements from the calculus, physical interpretation and numerical evidence.
+This note emphasizes an elementary sum-of-squares derivation, the sharp diameter constants, the isosceles optimizer with prescribed separation bounds, the half-turn bound and the explicit straight-crossing formula. Priority for these refinements has not been established. The [formal scope](../formal/README.md) separates the Lean statements from the calculus, physical interpretation and numerical evidence. The [preprint](precession.pdf) supplies the optimization and continuation proofs.

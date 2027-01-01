@@ -53,8 +53,8 @@ For fixed masses, each guarantee holds for \textbf{every} starting triangle with
 {\renewcommand{\arraystretch}{1.2}
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
 No collision at first lineup & $\boldsymbol{m_B\ge m_A}$\\
-$BC$ stays longest, so A lies in the middle & $\boldsymbol{m_B\ge m_A}$\\
-$AB$ stays shortest (it may reach zero) & $\boldsymbol{m_B\ge m_C}$\\
+$BC$ stays strictly longest and A is in the middle & $\boldsymbol{m_B\ge m_A}$\\
+$AB$ stays strictly shortest (possibly zero) & $\boldsymbol{m_B\ge m_C}$\\
 All ranks persist, all bodies stay distinct & $\boldsymbol{m_B\ge\max(m_A,m_C)}$
 \end{tabular*}}
 \end{minipage}
@@ -79,21 +79,20 @@ At the endpoint the tracked arms are parallel and nonzero. Indeed $\int_0^T |\do
 \textbf{Sharpness.} At a resting tie $a=b=d>c$, $(a^2-b^2)''=(m_A-m_B)c^2(f_d-f_c)$.
 If $m_A>m_B$, $b$ takes the lead and keeps it by the rule with labels reversed. Nearby scalene starts still put B in the middle. The lower tie gives the other threshold. A right angle at A puts A in the middle. Along a continuous path between these starts the middle must switch via a collision.
 \divider
-\subhead{A collision located from opposite sides}
+\subhead{A unique collision in a narrow interval}
 Set $A=(0.5,0)$, $B=(-0.5,0)$, $C=(x,1.2)$ and $(m_A,m_B,m_C)=(4,1,1)$.
-Outward-rounded Taylor integration gives B in the middle at the left endpoint and A at the right.
-Since $AB$ stays strictly shortest, endpoint continuity forces an A--B collision for at least one offset in
+Interval integration gives opposite middle bodies at the ends. In regularized coordinates the interval bounds make every segment-average Jacobian in the event region invertible. Thus there is exactly one A--B collision offset in
 \[
 \color{sea}\boxed{\quad \collisionleft < x < \collisionright \quad}
 \]
-At $x=0.050$ the simulator shows $BC$ losing and regaining the lead. For \emph{every} $m_A>m_B$, the angle argument and continuity give an open set of such reversals.
+For a miss $\delta$ in this interval, $AB$ at lineup is within $1\%$ of $0.046\delta^2$ (left) or $0.02995\delta^2$ (right).
 \par\vspace{5pt}
 \textbf{If the masses are unknown, check the angle.} A fixed scalene triangle keeps its longest side for every positive mass choice exactly when its largest angle is at least $90^\circ$. That angle opens while its side leads. In an acute triangle, making A dominant lets the shorter arm fall inward fast enough to reverse the lead.
 \divider
 {\sffamily\fontsize{9}{11}\selectfont\color{slate}
 \href{https://arxiv.org/pdf/2611.41774\#page=20}{\textbf{Link et al.} (2026), \S5.2} ask about unequal masses.
 \href{https://www.alphaxiv.org/abs/2612.first-syzygies-common-force-law}{\textbf{Plato machine} (2026)} gives counterexamples across rankings. We fix one ranking. Priority and independent review remain open.\par\vspace{4pt}
-\color{sea}\lab\hfill \repo{docs/side-order.md}{Full proof}\enspace / \enspace
+\color{sea}\lab\hfill \repo{docs/first-syzygy.pdf}{Full paper}\enspace / \enspace
 \repo{docs/shape-order.md}{Angle proof}\enspace / \enspace
 \repo{formal/README.md}{Lean scope}\enspace / \enspace
 \repo{docs/lineup-certificate.md}{Interval check}\par}

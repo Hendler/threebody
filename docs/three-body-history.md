@@ -4,6 +4,8 @@
 
 **Assessment, 31 December 2026.** Much of this project has identifiable predecessors. The two-arrow reduction is standard mechanics. The drawing of triangle shapes, the exact correspondence for matched Gaussian spring clouds, and the basic quantum interference mechanism also have clear precedents. The two main candidates for an original contribution are the [classification for a fixed side ranking](side-order.md) and the [simultaneous optimum for every margin](focus.md). We found related theorems and an earlier construction of unequal-mass reversals. We did not find either exact classification in the sources checked. These are AI-assisted research drafts. Independent mathematical review and priority verification remain open.
 
+The [project review in issue 3](https://github.com/Hendler/threebody/issues/3) proposed the dimension cutoff and using first variations for the binary. Its automated assessments do not establish publication priority. See the [follow-up and outstanding questions](research-status.md).
+
 ## What changes when the masses differ?
 
 - [Moeckel, Montgomery and Venturelli, *From Brake to Syzygy*](https://arxiv.org/abs/1109.1089) studied first lineups of triangles released from rest. [Montgomery's height argument](https://people.ucsc.edu/~rmont/papers/noSyzygies.pdf#page=3) underlies the exclusion of a first triple collision away from the equilateral shape.
@@ -13,7 +15,7 @@
 
 ## What changes when we wait to measure?
 
-The [finite-time comparison](focus.md#closest-prior-results) concerns all six-by-six linear pushes with a fixed cost, including the quadratic phases of a Gaussian quantum state. [Bakirov](https://doi.org/10.1137/1140058) addresses ratios of Gaussian quadratic forms with equal expectations. Here the means can differ and the matrix budget is imposed before isotropic noise. The claim to check is stochastic dominance for **all** thresholds with the same optimizer and time. [The bounds under Newtonian attraction](focus-gravity.md) use standard pure-state distinguishability and residual estimates. The exact optimum under gravity remains open here.
+The [finite-time comparison](focus.md#closest-prior-results) concerns all six-by-six linear pushes with a fixed cost, including the quadratic phases of a Gaussian quantum state. [Bakirov](https://doi.org/10.1137/1140058) addresses ratios of Gaussian quadratic forms with equal expectations. Here the means can differ and the matrix budget is imposed before isotropic noise. The claim to check is stochastic dominance for **all** thresholds with the same optimizer and time. [The bounds under Newtonian attraction](focus-gravity.md) use standard pure-state distinguishability and residual estimates. The [weak-coupling result](weak-gravity.md) concerns fixed finite observation windows. The exact optimum at finite coupling remains open.
 
 ## Precedents that change how we describe the result
 

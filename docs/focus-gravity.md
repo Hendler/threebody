@@ -6,7 +6,7 @@ $$
 H_g=-\tfrac12\Delta_z-gV,\qquad V=1/BC+1/AC+1/AB,\qquad g\ge0.
 $$
 
-The spring optimum need not hold here. Two inequalities give a check on a gravity solver without a spatial grid. Write $P_{\max}$ for the supremum over time and all quadratic pushes with $\|S\|_F^2\le6k^2$.
+For weak attraction the [first-order calculation](weak-gravity.md) gives the change in every optimal push on a fixed finite time interval. The spring optimum need not hold here. Two inequalities give a check on a gravity solver without a spatial grid. Write $P_{\max}$ for the supremum over time and all quadratic pushes with $\|S\|_F^2\le6k^2$.
 
 * At **every** time, $P\le U(k)=(1+\sqrt{1-(1+k^2)^{-3}})/2$.
 * Use the phase $k X\cdot Y$ and measure at $t_*=1/\sqrt{1+k^2}$. With $F(k)=1/2+(\arctan k+k/(1+k^2))/\pi$ and $D$ defined below,

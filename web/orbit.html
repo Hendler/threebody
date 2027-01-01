@@ -4,7 +4,7 @@
           <p class="kicker">Three-body problem · Preprint</p>
           <h1 id="finding">Predict the first lineup <em>without tracing the orbit.</em></h1>
           <p>Drop three bodies from rest under Newtonian gravity, with BC longest, AC next and AB shortest. <strong>If B is at least as heavy as A, then A will be in the middle</strong> when they first line up, whatever C weighs.</p>
-          <p>We extend the <a href="__REPO__/docs/three-body-history.md">equal-mass result</a> to unequal masses and show exactly where the guarantee ends. If A is heavier, the same masses and side order can yield A in the middle, B in the middle, or a collision.</p>
+          <p>We extend the <a href="__REPO__/docs/three-body-history.md">equal-mass result</a> to unequal masses and show <a href="__REPO__/docs/side-order.md">exactly where the guarantee ends</a>. If A is heavier, the same masses and side order can yield A in the middle, B in the middle, or a collision.</p>
         </div>
         <svg class="lineupSketch" viewBox="0 0 460 206" role="img" aria-labelledby="sketchTitle sketchDesc">
           <title id="sketchTitle">From a triangle to a straight line</title>
@@ -31,12 +31,12 @@
         <div class="findingLinks tryLinks" role="navigation" aria-label="Check the result">
           <a class="action primary" href="#lineup">Test the rule ↓</a>
           <a href="#simulation">3D orbit ↓</a>
-          <a href="__REPO__/docs/side-order.md">Full proof ↗</a>
+          <a href="docs/first-syzygy.pdf">Full paper ↗</a>
         </div>
       </div>
       <div class="evidence tryLinks">
-        <p><a href="__REPO__/docs/lineup-certificate.md">Collision bound ↗</a> Start A and B one unit apart. For masses 4, 1 and 1, we proved they collide for at least one starting position of C in an interval just 10<sup>−11</sup> units wide.</p>
-        <p><a href="#response">Quantum limit ↓</a> For a Gaussian wave with equal springs, the best unit quadratic push gives a <strong>90.92%</strong> chance that C is closer to A than to B. It remains optimal at every normalized margin. <a href="#quantum">Try gravity ↓</a></p>
+        <p><a href="__REPO__/docs/lineup-certificate.md">Unique collision ↗</a> For masses 4, 1 and 1, exactly one starting offset in our 10<sup>−11</sup>-wide interval makes A and B collide at first lineup. Halve the error on either side and their separation falls to about a quarter.</p>
+        <p><a href="#response">Quantum limit ↓</a> For a Gaussian wave with equal springs, the best unit quadratic push gives a <strong>90.92%</strong> chance that C is closer to A than to B. It wins at every margin through four dimensions. In five, another push can win. <a href="#quantum">Try gravity ↓</a></p>
       </div>
       <!--__LINEUP__-->
       <div class="orbitIntro waveHeading">
@@ -166,7 +166,7 @@
           <div class="simpleRule"><span>Speed ≥</span><span><span>4 × angular momentum</span><span>total mass × longest side²</span></span></div>
           <p>Speed means radians per time unit. The rule uses the magnitude of angular momentum about the center of mass. It applies between collisions, with no outside forces.</p>
           <p id="example3d"></p>
-          <a href="moving-plane.pdf" class="textlink">See the one-page argument ↗</a>
+          <div class="readingLinks"><a href="moving-plane.pdf" class="textlink">One-page argument ↗</a><a href="docs/precession.pdf" class="textlink">Sharp speed bound ↗</a></div>
         </div>
       </section>
       <section class="limit how estimate" id="weigh" aria-labelledby="weighTitle">

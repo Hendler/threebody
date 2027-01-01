@@ -1,3 +1,4 @@
+import Audit
 import OneBit
 import Spin
 import Mask
@@ -93,3 +94,7 @@ import Focus
 #print axioms PairMotion.Perfect.minimax
 #print axioms PairMotion.Camera.fiveBlind
 #print axioms PairMotion.Camera.sixSigns
+
+#print axioms PairMotion.Audit.fourMoment
+#print axioms PairMotion.Audit.injectiveStep
+#print axioms PairMotion.Audit.separation

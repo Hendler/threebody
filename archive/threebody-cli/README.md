@@ -17,7 +17,7 @@ cargo run -p threebody-cli -- simulate --config config.json --ic ic.json --outpu
 cargo run -p threebody-cli -- simulate --config config.json --ic ic.json --output traj_em.csv --steps 100 --dt 0.01 --em
 
 # Enable the low-velocity finite-c EM correction
-cargo run -p threebody-cli -- simulate --config config.json --ic ic.json --output traj_darwin.csv --steps 100 --dt 0.01 --em --em-model darwin
+cargo run -p threebody-cli -- simulate --config config.json --ic ic.json --output traj_heaviside.csv --steps 100 --dt 0.01 --em --em-model heaviside
 
 # Run in truth mode (adaptive RK45)
 cargo run -p threebody-cli -- simulate --config config.json --ic ic.json --output traj_truth.csv --mode truth
@@ -58,13 +58,13 @@ cargo run -p threebody-cli -- predictability takens --input traj.csv --column a1
 - `example-ic` emits an IC JSON; `--ic` loads an IC JSON for `simulate`/`run`.
 - `--preset` selects built-in initial conditions (`two-body`, `three-body`, `static`).
 - `--em` enables quasi-static EM (off by default); `--no-em` disables it explicitly.
-- `--em-model` selects the EM force law (`quasistatic`, `darwin`).
+- `--em-model` selects the EM force law (`quasistatic`, `heaviside`).
 - `--integrator` overrides the integrator (`leapfrog`, `rk45`, `boris`, `implicit_midpoint`).
 - `--no-gravity` disables gravity.
 - `--dry-run` performs all steps without writing output files.
 - `--mode truth` enables adaptive RK45 with strict tolerances.
 - Default config uses adaptive RK45; `--mode standard` preserves user config without overrides.
-- `em_model=darwin` is a low-velocity moving-source finite-`c` correction. It is intended for RK45/leapfrog/implicit-midpoint, not Boris.
+- `em_model=heaviside` is a uniform-velocity moving-source approximation. It is intended for RK45/leapfrog/implicit-midpoint, not Boris.
 - `--fitness` selects GA fitness heuristic (`mse`, `mse_parsimony`).
 - `--rollout-integrator` selects the rollout evaluator (`euler`, `leapfrog`) for scoring.
 - `quickstart --profile autoresearch` turns off the internal LLM path and emits `autoresearch_score.{json,tsv,txt}` for an external optimization loop.
@@ -84,3 +84,5 @@ cargo run -p threebody-cli -- discover --llm --model gpt-5.2 --openai-key-file .
 ```
 The LLM judge receives equation forms plus numeric metrics (MSE, rollout RMSE, divergence time) and emits JSON-only scorecards.
 It may recommend the next rollout evaluator (`euler` or `leapfrog`) and GA fitness heuristic (`mse` or `mse_parsimony`).
+
+The old `darwin` input is an alias for `heaviside`. This field uses magnetic coupling `k_e/c²` regardless of `mu_0`. It omits source acceleration and radiation. See the [migration notes](../README.md).

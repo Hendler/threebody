@@ -154,7 +154,7 @@ private def check (doc : String) : Except String Bool := do
   let some rv := inverse (v*v) (4/3) | return false
   return ru > 0 && rv > 0 && ru/(a*d^2) + rv/(b*e^2) < 2*(46/100000)^2
 
-#guard twoPoles 0 4 0 == twoPoles 4 0 0
+example : (twoPoles 0 4 0 == twoPoles 4 0 0) = true := by decide +kernel
 #guard inverse abc 2 == some (1/8)
 #guard half 1 0 == 1/4 && integral abc 2 == 7/32
 #guard (check (include_str "../examples/triangle-wave.json")).toOption == some true

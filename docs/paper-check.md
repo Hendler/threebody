@@ -6,7 +6,7 @@ This spot check covers [claims C1, C2 and C5](archive/academic_paper.tex#L696-L7
 
 ## C1 · What changed from two passing channels to four?
 
-The [reported improvement](archive/academic_paper.tex#L495-L518) matches `results/efficacy_delta_compare.md`. All eight `results/takens_delta_*.json` files point to `results/sensor_traj.csv`. Its sidecar gives masses $(1,1,0)$ and the [circular two-body preset](../threebody-cli/src/main.rs#L2047-L2065). A massless tracer sits at the center. The two new passes are both constant in the exact solution.
+The [reported improvement](archive/academic_paper.tex#L495-L518) matches `results/efficacy_delta_compare.md`. All eight `results/takens_delta_*.json` files point to `results/sensor_traj.csv`. Its sidecar gives masses $(1,1,0)$ and the [circular two-body preset](../archive/threebody-cli/src/main.rs#L2047-L2065). A massless tracer sits at the center. The two new passes are both constant in the exact solution.
 
 | Quantity | Exact value | Observed maximum minus minimum over 801 rows |
 |---|---:|---:|
@@ -21,7 +21,7 @@ The [context table](archive/academic_paper.tex#L523-L544) changes the target fro
 
 ## C5 · What does the neural comparison beat?
 
-The [reported neural scores](archive/academic_paper.tex#L599-L607) match local files under `results/novelty_20260210_headtohead/`. The code [builds lagged samples before splitting](../threebody-cli/src/predictability/takens.rs#L412-L420), so the chosen MLP and TCN runs scored different numbers of targets (31 and 29). For the single-sensor TCN, I also checked a two-sample linear forecast on its same final 29 targets in `traj.csv`.
+The [reported neural scores](archive/academic_paper.tex#L599-L607) match local files under `results/novelty_20260210_headtohead/`. The code [builds lagged samples before splitting](../archive/threebody-cli/src/predictability/takens.rs#L412-L420), so the chosen MLP and TCN runs scored different numbers of targets (31 and 29). For the single-sensor TCN, I also checked a two-sample linear forecast on its same final 29 targets in `traj.csv`.
 
 | Prediction of the next `a1_x` sample | Mean squared error |
 |---|---:|

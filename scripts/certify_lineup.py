@@ -74,12 +74,43 @@ class Series:
         return Series(lambda n, _: self[n]/d)
 
     def inv_cube(self):
-        # If z=R^(-3/2), then 2R z' = -3 R' z.
+        return self.inverse_distance_power(3)
+
+    def inverse_distance_power(self, power):
+        # If z=R^(-power/2), then 2R z' = -power R' z.
+        if power not in (3, 5):
+            raise ValueError("expected inverse cube or inverse fifth power")
+
         def term(n, z):
             if n == 0:
-                return ONE/(self[0]*self[0].sqrt())
-            return sum((self[k]*z[n-k]*(-2*n-k) for k in range(1, n+1)), ZERO)/(self[0]*(2*n))
+                z0 = ONE/(self[0]*self[0].sqrt())
+                return z0 if power == 3 else z0/self[0]
+            return sum((self[k]*z[n-k]*(-2*n+(2-power)*k)
+                        for k in range(1, n+1)), ZERO)/(self[0]*(2*n))
         return Series(term)
+
+
+class Variation:
+    """A series and its first derivative in the initial horizontal offset."""
+    def __init__(self, value, dx):
+        self.value, self.dx = value, dx
+
+    def __add__(self, x):
+        return Variation(self.value+x.value, self.dx+x.dx)
+
+    def __sub__(self, x):
+        return Variation(self.value-x.value, self.dx-x.dx)
+
+    def __mul__(self, x):
+        if isinstance(x, int):
+            return Variation(self.value*x, self.dx*x)
+        return Variation(self.value*x.value, self.dx*x.value+self.value*x.dx)
+
+    def __truediv__(self, d):
+        return Variation(self.value/d, self.dx/d)
+
+    def inv_cube(self):
+        return Variation(self.value.inv_cube(), self.value.inverse_distance_power(5)*self.dx*(-3)/2)
 
 
 def taylor(state, order):
@@ -88,7 +119,12 @@ def taylor(state, order):
     variables = [Series() for _ in state]
     for var, start in zip(variables, state, strict=True):
         var.coeff.append(start)
-    a, b, p, q, x, y, v, s, e = variables
+    with_variation = len(variables) == 18
+    if with_variation:
+        phase = [Variation(t, d) for t, d in zip(variables[:9], variables[9:], strict=True)]
+    else:
+        phase = variables
+    a, b, p, q, x, y, v, s, e = phase
     r, u, z = a*a+b*b, a*a-b*b, a*b*2
 
     def force(k):
@@ -103,6 +139,8 @@ def taylor(state, order):
     rhs = (p, q, (e*a+r*(a*fx+b*fy))/2, (e*b+r*(a*fy-b*fx))/2,
            r*v, r*s, r*(ax*4+bx)*(-6)/5, r*(ay*4+by)*(-6)/5,
            ((a*p-b*q)*fx+(b*p+a*q)*fy)*2)
+    if with_variation:
+        rhs = [t.value for t in rhs] + [t.dx for t in rhs]
     for n in range(order):
         for var, derivative in zip(variables, rhs, strict=True):
             var.coeff.append(derivative[n]/(n+1))
@@ -143,10 +181,17 @@ def factors(state):
     return a*y+b*d, a*d-b*y
 
 
-def certify(offset):
+def decimal_interval(offset):
     integer, fraction = offset.split(".")
-    x = exact(int(integer + fraction))/10**len(fraction)
-    state = [ONE, ZERO, ZERO, ZERO, x-exact(3)/10, exact(6)/5, ZERO, ZERO, exact(-5)]
+    return exact(int(integer + fraction))/10**len(fraction)
+
+
+def start(x):
+    return [ONE, ZERO, ZERO, ZERO, x-exact(3)/10, exact(6)/5, ZERO, ZERO, exact(-5)]
+
+
+def certify(offset):
+    state = start(decimal_interval(offset))
     h = ONE/64
     for i in range(300):
         whole, end = enclosure(state, h)
@@ -172,7 +217,66 @@ def certify(offset):
 BRACKET = ("0.03354879058", "0.03354879059")
 
 
+def variation_bounds(whole):
+    """Enclose all segment-average Jacobians and both separation coefficients."""
+    a, b, p, q, x, y, vx, vy = whole[:8]
+    ax, bx = whole[9:11]
+    r = a*a+b*b
+    if y.lo <= r.hi:
+        raise ArithmeticError("cannot separate C in the event box")
+    # Take an interval determinant of the four independent entry ranges.
+    # This includes the determinant of *every* average over the common slab.
+    det = p*bx-q*ax
+    if not -214*UNIT < 1000*det.lo <= 1000*det.hi < -212*UNIT:
+        raise ArithmeticError("Jacobian determinant bound failed")
+
+    # First lineup with f=0 gives the ray (d,-y), g=0 gives (y,d).
+    norm = (x*x+y*y).sqrt()
+    d = norm-x
+    cross_b = ZERO-(p*y+q*d)
+    cross_a = p*d-q*y
+    if cross_b.lo <= 0 or cross_a.hi >= 0:
+        raise ArithmeticError("unresolved ray directions")
+
+    # Both event factors are strictly decreasing in regularized time,
+    # so their zero times vary continuously even at a simultaneous zero.
+    xs, ys = r*vx, r*vy
+    ds = (x*xs+y*ys)/norm-xs
+    fs = a*ys+b*ds-cross_b
+    gs = cross_a+a*ds-b*ys
+    if fs.hi >= -UNIT or gs.hi >= -UNIT:
+        raise ArithmeticError("event factor derivative bound failed")
+
+    numerator = det*det*(y*y+d*d)
+    left = numerator/(cross_b*cross_b)
+    right = numerator/(cross_a*cross_a)
+    if not (456*UNIT < 10000*left.lo <= 10000*left.hi < 464*UNIT and
+            297*UNIT < 10000*right.lo <= 10000*right.hi < 302*UNIT):
+        raise ArithmeticError("quadratic separation bounds failed")
+    return det, left, right
+
+
+def certify_uniqueness():
+    """At most one collision at the first lineup, over the full closed bracket."""
+    left, right = map(decimal_interval, BRACKET)
+    if left.hi >= right.lo:
+        raise ValueError("expected ordered, disjoint endpoint intervals")
+    # Only Re(y) varies at release. Integrate the full 18-dimensional
+    # variational system at fixed regularized time, including w=0.
+    state = start(Interval(left.lo, right.hi)) + [ZERO]*4 + [ONE] + [ZERO]*4
+    h = ONE/128
+    for _ in range(124):
+        whole, state = enclosure(state, h, order=7)
+        if any(f.lo <= 0 for f in factors(whole)):
+            raise ArithmeticError("cannot exclude an earlier lineup")
+    whole, end = enclosure(state, h, order=7)
+    if any(f.hi >= 0 for f in factors(end)):
+        raise ArithmeticError("first lineup not trapped in the event box")
+    return variation_bounds(whole)
+
+
 def verify():
+    certify_uniqueness()
     for offset, expected in zip(BRACKET, "BA", strict=True):
         middle, attempts = certify(offset)
         if middle != expected:
@@ -183,3 +287,5 @@ def verify():
 if __name__ == "__main__":
     for offset, middle, attempts in verify():
         print(f"x = {offset}   first middle = {middle}   Taylor steps tried = {attempts}")
+    print("Unique first-lineup AB collision inside this bracket. "
+          "Segment determinant in (-0.214,-0.212).")

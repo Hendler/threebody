@@ -12,7 +12,7 @@ $$
 
 ## Theorem
 
-Take positive masses and $G=1$. For Newtonian gravity use $\alpha=1$. The proof covers every $0<\alpha<2$ with
+Take positive masses and $G=1$. For Newtonian gravity use $\alpha=1$. The proof covers every $0<\alpha\le2$ with
 
 $$
 \ddot q_i=\sum_{j\ne i}m_j\phi(|q_j-q_i|)(q_j-q_i),
@@ -103,7 +103,9 @@ $$
 \int_0^T P\,dt\le\frac{-\alpha E T}{2-\alpha}
 $$
 
-by $\dot I(0)=0$ and $\dot I<0$. Hence all positions have limits by Cauchy–Schwarz. The limiting area is zero, since otherwise the forces stay bounded and the noncollinear solution extends.
+for $0<\alpha<2$, by $\dot I(0)=0$ and $\dot I<0$. Hence all positions have limits by Cauchy–Schwarz. The limiting area is zero, since otherwise the forces stay bounded and the noncollinear solution extends.
+
+The next energy estimates require $\alpha<2$. The [critical case](#at-the-inverse-square-potential) has a different endpoint proof. All torque signs above only need a strictly decreasing coefficient.
 
 For any tracked side or median $w$, the torque signs give $|w\times\dot w|\ge\kappa>0$ on $[t_0,T)$ for any $0<t_0<T$. Therefore
 
@@ -193,6 +195,36 @@ $$
 
 because a two-by-two adjugate preserves the Frobenius norm. The same integrable logarithmic derivative estimate as for $w$ now gives $\|Z(T)\|_F>0$. Thus the collision on the path is binary. This proves the last row of the theorem without continuing any orbit through a collision.
 
+## At the inverse-square potential
+
+Here $\alpha=2$. The area, torque and monotone height calculations above hold on the open noncollinear interval independently of the energy integral. They give the same classification **including the endpoint**. Assume the start is non-equilateral.
+
+1. **No total collapse.** After any positive time the monotone scalar is at least $\kappa>0$. Hence $-\dot z\ge\kappa I/J^2\ge\kappa/I$ since $0<J\le I$. Positivity of $z$ implies $\int_0^Tdt/I<\infty$. But $I(t)=I(0)+2Et^2$. A zero at $T$ would make the integral diverge. Thus $I(T)>0$.
+2. **Endpoint limits.** If all sides stay bounded below, ordinary continuation gives a regular endpoint. Otherwise take a pair $u$ shrinking along a sequence, with outer Jacobi displacement $w$. Write $I=\mu|u|^2+\nu|w|^2$ for the two positive reduced masses. For all sufficiently small $|u|$ the two outer distances stay bounded below. Repeated crossings of a fixed small annulus $\rho/2\le|u|\le\rho$ take infinite time since energy bounds the speed there. Hence $u\to0$. The outer acceleration is bounded, so $w,\dot w$ have limits. This gives a binary endpoint.
+3. **Continuous dependence.** The concavity squeeze for $T$ is unchanged. At a regular endpoint use ordinary continuation. At a binary, fix a small tube $|u|<\rho$, $|w-w(T)|<\rho$ where the outer acceleration is bounded. Start at $s$ close to $T$. For nearby launches through $s$, $\dot w(s)$ is uniformly bounded. Until first exit or their endpoint, $w$ stays arbitrarily close to $w(T)$ by shortening the remaining time and shrinking the initial neighborhood. Their explicit $I$ stays arbitrarily close to $\nu|w(T)|^2$, so $\mu|u|^2=I-\nu|w|^2$ also stays arbitrarily small. This rules out exit and gives joint continuity up to the endpoint.
+4. **Protected sides survive.** Opposite signed angular momenta bounded away from zero imply $\int_{t_0}^T dt/|u|^2<\infty$ for either vector. Their relative angle is monotone in an interval of length $\pi$. A collapsing side would have $|\dot u|\le C/|u|$ by energy, so $|u|^2\le C'(T-t)$, impossible. A median or outer Jacobi vector cannot vanish at a regular endpoint by its angular momentum, or at a binary endpoint by geometry.
+
+These replacements apply to the ordinary median, mass-weighted median and [two arms of the angle test](shape-order.md). Thus the tie perturbations, collision path and double reversals all carry over.
+
+## Above the boundary
+
+For $\alpha>2$ **every** prescribed ranking and mass triple admits an open set of binary first events. In particular no mass test ensures a regular lineup. The strict shortest-side comparison still holds until the end of the open noncollinear interval under its mass condition. Here is the power-law specialization of [Plato machine, §3](https://www.alphaxiv.org/abs/2612.first-syzygies-common-force-law).
+
+Put $r=|u|=|A-B|$, $r(0)=\epsilon$, $1<|w(0)|<1.1$, with angle from $u$ to $w$ in $(\pi/5,\pi/3)$. This gives $a>b>c$ for small $\epsilon$. While $r$ decreases and $t\le t_0=L\epsilon^{1+\alpha/2}$ for fixed large $L$, bounded outer acceleration keeps the two outer distances away from zero by a first-exit estimate. The tidal acceleration is $O(r)$, so $|K|\le C\epsilon^2t_0$ and
+
+$
+\ddot r=-M r^{-1-\alpha}+K^2/r^3+O(r)\le-\tfrac12 M r^{-1-\alpha}.
+$
+
+Indeed the centrifugal term relative to the attraction is $O(\epsilon^4t_0^2r^{\alpha-2})$. Thus $-\dot r\ge\sqrt{M(r^{-\alpha}-\epsilon^{-\alpha})/\alpha}$, giving descent to zero in time at most $C_\alpha\epsilon^{1+\alpha/2}<t_0$ if no lineup intervenes. The inner rotation is bounded by
+
+$
+C\epsilon^2t_0\,\epsilon^{\alpha/2-1}
+\int_0^1\frac{ds}{s^2\sqrt{s^{-\alpha}-1}}=o(1).
+$
+
+The integral converges exactly for $\alpha>2$. Outer rotation is also $o(1)$, ruling out an earlier lineup. Thus $c(T)=0$ and $a(T)=b(T)>0$ even for equal masses. Relabel to prescribe the ranking.
+
 ## Four or more bodies
 
 Even equal masses cannot guarantee that every edge keeps its rank until a simplex first flattens. In $\mathbb R^{n-1}$, $n\ge4$, extend the first tie above by adding bodies
@@ -210,4 +242,14 @@ $$
 
 Indeed its contribution to $\ddot u$ has zero component along $v$, and its contribution to $\ddot v$ along $u$ gives this difference. The original three masses contribute zero. All added terms have the same nonzero sign. Choose the heights successively large enough that all new edge lengths exceed the previous ones. Their squared lengths are $z_j^2$ plus the distinct offsets $0,r^2,d^2,z_3^2,\ldots,z_{j-1}^2$. For four bodies $r=h=1$ and $z_3=2$ suffice.
 
-Move $C$ horizontally by $\varepsilon$ of the sign opposite to $\ddot f(0)$. This splits the sole tie since $f(0)=2r\varepsilon$. At any sufficiently small fixed positive time the unperturbed $f$ has the opposite sign, which persists for small enough $|\varepsilon|$. The simplex retains nonzero volume throughout this short interval. Thus even a strictly ranked simplex can suffer an edge reversal arbitrarily soon, before any flattening.
+**Shortest edge.** Take $h<\sqrt3\,r/2$ so $d<r$. Then the sole tie is for globally shortest. For example take $r=1$, $h=1/2$ and $z_j=2^{j-2}$.
+
+**Longest edge.** Instead set $r=h=1$ and $D_j=(1/4,0)+z_j e_j$ with $z_j=2^{-j}$ for $3\le j\le n-1$. Here the planar coordinates are embedded with zero extra components. The squared distances from $D_j$ to $A,B,C$ are respectively $1/16,9/16,17/16$ plus $z_j^2$. All are below $d^2=5/4$. The new mutual squared distances $z_i^2+z_j^2$ are below $1/16$ and distinct by binary expansion. Thus the sole tie is for globally longest. Direct differentiation of $2u\cdot v$ gives the contribution of each $D_j$,
+
+$
+\tfrac12\phi(|CD_j|)+\tfrac14\phi(|AD_j|)-\tfrac34\phi(|BD_j|)>0,
+$
+
+since $|BD_j|^2/|AD_j|^2>3$ and $\alpha>0$.
+
+In either construction, move $C$ horizontally by $\varepsilon$ of the sign opposite to $\ddot f(0)$. This splits the sole tie since $f(0)=2r\varepsilon$. At any sufficiently small fixed positive time the unperturbed $f$ has the opposite sign, which persists for small enough $|\varepsilon|$. The simplex retains nonzero volume throughout this short interval. Thus even a strictly ranked simplex can suffer an edge reversal arbitrarily soon, before any flattening. [Cartesian checks](../scripts/test_pair_extremes.py) exercise both constructions.

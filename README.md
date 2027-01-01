@@ -8,23 +8,33 @@
 
 | What must hold through the first lineup for every starting triangle with $BC>AC>AB$? | Exactly when |
 |---|---|
-| BC stays longest and the first lineup is collision-free | $m_B\ge m_A$ |
-| AB stays shortest, possibly shrinking to zero | $m_B\ge m_C$ |
+| BC stays strictly longest and the first lineup is collision-free | $m_B\ge m_A$ |
+| AB stays strictly shortest, possibly shrinking to zero | $m_B\ge m_C$ |
 | All three sides keep their ranks and stay positive | $m_B\ge\max(m_A,m_C)$ |
 
 If A is heavier than B, the same masses and ranking allow A in the middle, B in the middle or a binary collision. BC can even lose the lead and regain it. If you know only the **shape**, a right or obtuse triangle keeps its longest side for every positive mass choice. For every acute scalene triangle, some masses can change the lead before lineup.
 
-**A collision within an interval of width $10^{-11}$.** Put masses $(4,1,1)$ at $(0.5,0)$, $(-0.5,0)$ and $(x,1.2)$. There is at least one A–B collision at first lineup for
+**A collision within an interval of width $10^{-11}$.** Put masses $(4,1,1)$ at $(0.5,0)$, $(-0.5,0)$ and $(x,1.2)$. Exactly one offset in this bracket produces an A–B collision at first lineup,
 
 $$
 \boxed{0.03354879058 < x < 0.03354879059.}
 $$
 
-An interval calculation proves opposite outcomes at the two endpoints. The shortest-side rule and continuity force a collision between them. Uniqueness remains open.
+**A test for close-encounter solvers.** Miss this offset by $\delta$ inside the bracket. At first lineup the separation $AB$ is between $0.0456\delta^2$ and $0.0464\delta^2$ on the left, and between $0.0297\delta^2$ and $0.0302\delta^2$ on the right. The [interval proof](docs/lineup-certificate.md) bounds the whole bracket. Other offsets outside it remain unclassified.
 
 [Mass proof](docs/side-order.md) · [Angle proof and two reversals](docs/shape-order.md) · [Interval proof](docs/lineup-certificate.md) · [Numerical experiment](docs/lineup-lab.md)
 
-**Scope.** These predictions require release from rest with no outside forces. They determine a feature of the motion without finding the full trajectory. The [proof](docs/side-order.md#four-or-more-bodies) also gives counterexamples to preserving every edge rank for four or more equal masses.
+**Scope.** These predictions require release from rest with no outside forces. They determine a feature of the motion without finding the full trajectory. The tests hold for attractive pair potentials proportional to $-r^{-\alpha}$ for [all $0<\alpha\le2$](docs/side-order.md#at-the-inverse-square-potential). For $\alpha>2$ every ranking admits a binary first event for any fixed masses. With [four or more equal masses](docs/side-order.md#four-or-more-bodies), even the longest or shortest edge can change arbitrarily soon before the simplex flattens.
+
+## Research manuscripts
+
+| Read the draft | What it establishes |
+|---|---|
+| [First syzygy](docs/first-syzygy.pdf) | Exact tests for the first lineup, the strong-force boundary and a unique offset inside a certified interval. |
+| [Steering a cloud](docs/steering.pdf) | The cutoff at dimension five, initial speed limits and checks for quantum simulations. |
+| [Turning plane](docs/precession.pdf) | The slowest precession for given masses, angular momentum and shortest and longest sides. |
+
+These AI-assisted drafts await independent review. See [prior work](docs/three-body-history.md) and [progress on issue #3](docs/research-status.md).
 
 ## How to describe the full motion
 
@@ -60,7 +70,9 @@ $$
 
 The added energy is $3k^2/2$. When it equals the initial kinetic energy, $k=1$ and the best chance is **90.9155%**. The same push and time maximize **every threshold** of the normalized side difference $x=\sqrt3(BC^2-AC^2)/(BC^2+AC^2+AB^2)$. [Move the finish line](https://hendler.github.io/threebody/#response) and select **Show the quantum optimum**. The proof covers all 21 phase coefficients and a classical cloud with matching momentum spread.
 
-With Newtonian attraction the exact optimum remains open. For $k=25$ and unit coupling, the same phase gives **over 99.35%** at $t=1/\sqrt{626}$. This [lower bound](docs/focus-gravity.md) uses a short flight and a large energy budget. It gives no useful lower estimate at $k=1$.
+The [dimension cutoff](docs/focus.md#the-change-at-dimension-five) is sharp. One push wins at all margins for every budget in dimensions one through four. Starting at five, another push can beat it at high margins. The ordinary closer-body question still has the same optimum in every dimension.
+
+With Newtonian attraction, we derive the [first-order change in the optimal push](docs/weak-gravity.md) for weak coupling on a fixed finite time interval. At unit strength, numerical evaluation favors a slight inward squeeze and an earlier measurement. The full optimum at finite coupling remains open. For $k=25$ and unit coupling, the same phase gives **over 99.35%** at $t=1/\sqrt{626}$. This [lower bound](docs/focus-gravity.md) uses a short flight and a large energy budget. It gives no useful lower estimate at $k=1$.
 
 ## How fast can a push change the odds?
 
@@ -110,15 +122,18 @@ python3 -B scripts/design_wave.py --check
 python3 -B scripts/triangle.py --case tilt --steps 4320
 python3 -B scripts/triangle.py --case pass --csv > orbit.csv
 python3 -B -m unittest discover -s scripts -p 'test_pair*.py'
+python3 -B scripts/focus_dimensions.py
+python3 -B scripts/focus_perturbation.py
 just proof
 just paper
+just manuscripts
 ```
 
-- `just demo` rebuilds the standalone HTML from [web/](web/). `just paper` rechecks the collision bracket and regenerates the figures and all four one-page PDFs with pdfLaTeX, Latin Modern and TikZ.
+- `just demo` rebuilds the standalone HTML from [web/](web/). `just paper` rechecks the collision bracket and regenerates the figures and all four one-page PDFs with pdfLaTeX, Latin Modern and TikZ. `just manuscripts` rebuilds the three longer PDFs in `docs/`.
 - `just proof` runs Lean 4.37.1 on one thread without Mathlib. The [formal scope](formal/README.md) lists the algebraic statements and their assumptions. Calculus, physical interpretation and numerical integration are separate.
 - An optional [independent quadrature check](scripts/check_wave_quadrature.py) uses NumPy. The lab and the rational checks need no scientific Python packages.
 - Browser tests use Playwright. Run `python3 -B scripts/check_demo.py` with optional `--browser webkit` or `--browser firefox`. Add `--orbit-preview docs/plane.webp --wave-preview docs/wave.webp` to regenerate both animations with FFmpeg.
-- After committing the generated files, `just publish` publishes only the HTML, the four PDFs and an empty `.nojekyll` to `origin/gh-pages`. GitHub Pages serves that branch from its root.
+- After committing the generated files, `just publish` publishes only the HTML, the seven PDFs and an empty `.nojekyll` to `origin/gh-pages`. GitHub Pages serves that branch from its root.
 
 ## Related experiments
 
@@ -145,6 +160,8 @@ $$
 
 The factor **4** is sharp. For fixed masses, replace $M/4$ in the denominator by $\max_i m_i(M-m_i)/M$. The [proof](docs/turning-plane.md) also gives the speed at a straight crossing and a deadline for a half-turn if a bound on the group's size holds.
 
+With both extreme lengths fixed, the [sharp minimum](docs/precession.pdf) occurs for an isosceles triangle with a heaviest mass opposite the shortest side. For equal masses and shortest side $d$, the lower bound improves to $9J/[2M(D^2-d^2/4)]$.
+
 In the default orbit, the line sweeps **582.6°** in nine time units. Integrating the minimum speed over that same run gives about **224.4°**. These are numerical measurements. The inequality follows independently from the geometry.
 
 **Research status.** Relative coordinates and the direction of precession are established results. See [Drory](https://arxiv.org/abs/2410.14737) and [Hsiang and Straume, equation 54](https://arxiv.org/pdf/math-ph/0608060#page=17). This note develops a direct proof, the sharp diameter bounds and the crossing formula. Priority for these refinements remains unverified.
@@ -157,9 +174,11 @@ For known point masses under gravity, exact labelled squared distances, first de
 
 </details>
 
+[Four bodies](docs/tetrahedron.md) can hide their different futures through six derivatives. In the [wind experiment](docs/masking.md), one smooth shared acceleration field can hide the spin for the same leading cost as independent inputs. A spatial slope cap can raise the cost.
+
 ## Rust simulator and equation discovery
 
-The [Rust simulator](threebody-core/README.md) models three bodies with gravity and optional approximate electromagnetic forces. The [CLI](threebody-cli/README.md) writes trajectories and metadata. The discovery crate fits sparse equations to simulated accelerations and checks predictions by forward simulation. The external fields above live in the Python and browser experiments.
+See the [archive and model changes](archive/README.md). The [Rust simulator](archive/threebody-core/README.md) models three bodies with gravity and optional approximate electromagnetic forces. The [CLI](archive/threebody-cli/README.md) writes trajectories and metadata. The discovery crate fits sparse equations to simulated accelerations and checks predictions by forward simulation. The external fields above live in the Python and browser experiments.
 
 ```sh
 mkdir -p results/manual
@@ -171,4 +190,4 @@ cargo run -p threebody-cli -- discover --input results/manual/traj.csv \
   --sidecar results/manual/traj.json --out results/manual/top_equations.json
 ```
 
-Run `cargo test` for the Rust suite. The [previous guide](README_OLD.md) covers optional LLM workflows, numerical benchmarks and field models. The [archived exploratory paper](docs/archive/academic_paper.pdf) and its [source](docs/archive/academic_paper.tex) are preserved with an [evidence check](docs/paper-check.md) explaining why its reported prediction gains need stronger controls.
+Run `cargo test` for the Rust suite. The [previous guide](archive/README_OLD.md) covers optional LLM workflows, numerical benchmarks and field models. The [archived exploratory paper](docs/archive/academic_paper.pdf) and its [source](docs/archive/academic_paper.tex) are preserved with an [evidence check](docs/paper-check.md) explaining why its reported prediction gains need stronger controls.

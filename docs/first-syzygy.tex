@@ -1,0 +1,213 @@
+% Build with "just manuscripts".
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\hypersetup{pdftitle={Sharp Mass and Angle Criteria for the First Syzygy of Three Bodies Released from Rest}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\repo}[2]{\href{https://github.com/Hendler/threebody/blob/research/pair-motion/#1}{#2}}
+\title{Sharp Mass and Angle Criteria for the First Syzygy of Three Bodies Released from Rest}
+\author{\small Research draft \enspace$\cdot$\enspace \href{https://github.com/Hendler/threebody}{Hendler/threebody}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix the strict order $BC>CA>AB$ at release. Under Newtonian attraction, the first syzygy is collision-free for every such release exactly when $m_B\ge m_A$. The same condition protects the longest side, whereas $m_B\ge m_C$ protects the shortest. If the masses can vary, a right or obtuse largest angle is necessary and sufficient for the longest side to retain its rank. We prove these statements for pair potentials of degree $-\alpha$, $0<\alpha\le2$. We construct double reversals and certify a unique binary offset in a specified Newtonian bracket. The separation at syzygy obeys different quadratic bounds on its two sides. Even the longest edge of an equal-mass simplex can change arbitrarily soon after release in dimension three or higher.
+\end{abstract}
+
+\section{What can be predicted from the order alone?}
+Let three positive masses start at rest in a noncollinear configuration. The equations are
+\[
+ \ddot q_i=\sum_{j\ne i}m_j\phi(|q_j-q_i|)(q_j-q_i),
+ \qquad \phi(r)=r^{-2-\alpha}.
+\]
+We use $A,B,C$ for both the labels and the planar positions. Put $a=|B-C|$, $b=|C-A|$, $c=|A-B|$. The first syzygy is the endpoint $T$ of the first noncollinear interval. We include collisions. A regular syzygy has three distinct positions.
+
+\begin{theorem}\label{ranking}
+Let $0<\alpha\le2$. For fixed masses each property in the left column holds for every release with $a>b>c$ if and only if the condition on the right holds.
+\[
+\begin{array}{ll}
+a\text{ stays strictly longest through }T & m_B\ge m_A\\
+c\text{ stays strictly shortest through }T & m_B\ge m_C\\
+a>b>c>0\text{ through }T & m_B\ge\max(m_A,m_C)\\
+\text{The first syzygy is regular} & m_B\ge m_A
+\end{array}
+\]
+In the first row $A$ is the middle body. The second allows $c(T)=0$. If $m_A>m_B$, the same ranking permits $A$ or $B$ in the middle and a binary collision.
+\end{theorem}
+
+Moeckel, Montgomery and Venturelli \cite{brake} proposed the equal-mass Newtonian ordering problem. Link et al.\ \cite{link} proved it for $0<\alpha<2$ and asked about other masses and more bodies. Their area and torque methods underlie this paper. A recent preprint \cite{plato} treats general common force laws across all rankings and constructs unequal-mass reversals and collisions. Here we fix which mass opposes each ranked side, distinguish the two extreme ranks, and handle the critical potential using a height estimate.
+
+\section{A side and its median}
+Write $u=A-B$, $v=C-(A+B)/2$, $D=u\times v$, $K=u\times\dot u$ and $H=v\times\dot v$. Orient the plane so $D>0$ and repeat this choice on relabelling. The cross denotes a planar determinant. Put $\phi_a=\phi(a)$ and likewise for the other sides. Differentiation gives
+\begin{equation}\label{gap}
+ Q=\frac{a^2-b^2}{2D}=\frac{u\cdot v}{D},\qquad
+ D^2\dot Q=|v|^2K-|u|^2H .
+\end{equation}
+In the basis $(u,v)$ the coefficient of $v$ in $\ddot u$ is $m_C(\phi_b-\phi_a)$. The coefficient of $u$ in $\ddot C$ is $(m_A\phi_b-m_B\phi_a)/2$, and in $(\ddot A+\ddot B)/2$ it is $(m_A-m_B)\phi_c/2+m_C(\phi_a-\phi_b)/4$. Thus
+\begin{align}
+ \dot K &=m_CD(\phi_b-\phi_a),\qquad \dot H=-DF/4,\nonumber\\
+ F &=(2m_A+m_C)(\phi_b-\phi_a)+2(m_B-m_A)(\phi_c-\phi_a)\label{force}\\
+   &=(2m_B+m_C)(\phi_b-\phi_a)+2(m_A-m_B)(\phi_b-\phi_c).\nonumber
+\end{align}
+If $a>b$ and $F>0$ persist from release, then $K>0>H$ at positive times. Equation \eqref{gap} excludes a first tie before $T$.
+
+\paragraph{Both conditions.}
+For $a>b$ use the first expression in \eqref{force}. For $b>c$ cycle $(A,B,C)$ to $(B,C,A)$ and use the second expression, now
+$(2m_C+m_A)(\phi_c-\phi_b)+2(m_B-m_C)(\phi_c-\phi_a)>0$.
+Both normalized gaps increase up to any proposed first tie.
+\paragraph{Only the longest condition.}
+Here $m_A\le m_B<m_C$. Compare $a$ with each rival by the first expression, exchanging $B,C$ for the second comparison. Both signs hold while $a$ leads.
+\paragraph{Only the shortest condition.}
+Here $m_C\le m_B<m_A$. Place $c$ second in each comparison with a rival. In the second expression the mass difference is nonnegative and the shortest side has the largest force coefficient. Again both comparisons persist. These arguments also apply when strict order holds immediately after an initial tie.
+
+\section{Endpoint control, including the critical potential}
+Put $M=m_A+m_B$, $w=C-(m_A A+m_B B)/M$, $\mu=m_A m_B/M$, $\nu=M m_C/(M+m_C)$ and $Z=[\sqrt\mu\,u,\sqrt\nu\,w]$. Work in the center of mass frame. Write $q_i-q_j=Z\ell_{ij}$ with fixed columns. With $r_{ij}=|q_i-q_j|$,
+\[
+ P=\tfrac12\|\dot Z\|_F^2,\quad U=\sum_{i<j}m_i m_jr_{ij}^{-\alpha}/\alpha,\quad
+ E=P-U<0,\quad I=\|Z\|_F^2.
+\]
+The equations are $\ddot Z=-ZS$ with $S=\sum_{i<j}m_i m_j\phi(r_{ij})\ell_{ij}\ell_{ij}^{\mathsf T}>0$ because the columns span the plane. As in \cite{link}, $W=Z^{-1}\dot Z$ satisfies $\dot W=-S-W^2$, $W(0)=0$. Uniqueness under transposition gives symmetry, whence $W$ is negative definite for $t>0$ and $I$ decreases. For $y=\sqrt D$,
+\[
+ \ddot y/y=(\tr W)^2/4-(\tr(W^2)+\tr S)/2<0.
+\]
+Thus $T$ is finite. Homogeneity gives $\ddot I=2(2-\alpha)P+2\alpha E$.
+
+\begin{lemma}\label{endpoint}
+For a non-equilateral release and $0<\alpha\le2$, the positions have limits at $T$ with zero area and $I(T)>0$. The time and endpoint depend continuously on the release. In a comparison with $K,-H$ positive and nondecreasing after release, neither $u$ nor $v$ vanishes at $T$.
+\end{lemma}
+\begin{proof}
+First we obtain a height inequality related to Montgomery's argument \cite{height}. Write $Y_0=Y-\tr(Y)\Id/2$. Set $\Delta=\det Z$, $N=\Delta W_0$, $X=Z^{\mathsf T}Z/I$, and let $X_e$ be the trace-one Gram matrix for an equilateral triangle of these masses. With $J=\tr[Z^{\mathsf T}Z(\Id-X_e)]$ and $z=\Delta/J$, direct differentiation gives
+\[
+ B=\tr[N(X-X_e)]=-(J^2/I)\dot z,\qquad \dot N=-\Delta S_0.
+\]
+Indeed $(W^2)_0=(\tr W)W_0$ and $\dot X=W_0X+XW_0-2\tr(XW_0)X$. Hence
+\[
+ \dot B=-\Delta\tr[S(X-X_e)]
+ +2\Delta\left[\tr(XW_0^2)-(\tr(XW_0))^2\right].
+\]
+The bracket is nonnegative by Cauchy--Schwarz. Scale the equilateral triangle to the current $I$ and denote its side by $r_e$. Both triangles have $\sum_{i<j}m_i m_j r_{ij}^2=(M+m_C)I$. Therefore
+\[
+ I\tr[S(X-X_e)]=
+ \sum_{i<j}m_i m_j(\phi(r_{ij})-\phi(r_e))(r_{ij}^2-r_e^2)\le0,
+\]
+strictly at release. After any fixed positive time $B\ge\kappa>0$. Since $0<J\le I$, we have $-\dot z\ge\kappa/I$. Positivity of $z$ gives $\int_0^Tdt/I<\infty$.
+
+For $\alpha<2$, integration of $\ddot I$ gives $\int_0^T P\,dt\le-\alpha ET/(2-\alpha)$. Cauchy--Schwarz yields limits with displacements from time $s$ bounded by a locally uniform multiple of $\sqrt{T-s}$. Total collapse would imply $I(s)\le C(T-s)$, impossible. For $\alpha=2$ instead $I(t)=I(0)+2Et^2$. A zero at $T$ would again contradict the integral bound.
+
+If all distances stay bounded below, ordinary continuation gives a regular endpoint. Otherwise relabel so $u$ tends to zero along a sequence. Since $I=\mu|u|^2+\nu|w|^2$ stays positive at $T$, both outer distances are bounded below whenever $|u|$ is sufficiently small. Repeated crossings of any small fixed annulus $\rho/2\le|u|\le\rho$ are impossible in finite time by the energy bound on speeds there. Hence $u\to0$. Bounded outer acceleration gives limits for $w,\dot w$. Thus in all cases $D\to0$.
+
+The inequality $s<T\le s+y(s)/|\dot y(s)|$ for $0<s<T$ gives continuity of $T$ by continuous dependence up to $s$ and passage to $s\uparrow T$. For $\alpha<2$ the displacement estimate gives joint continuity through the endpoint. At $\alpha=2$ only binary endpoints need attention. Fix a small tube $|u|<\rho$, $|w-w(T)|<\rho$ where outer acceleration is bounded. Start near $T$ at $s$ with bounded $\dot w(s)$, also for nearby launches. Until exit or their endpoint the remaining time is small, so $w$ stays arbitrarily close to $w(T)$ as $s\uparrow T$ and the neighborhood shrinks. Their explicit inertia stays arbitrarily close to $\nu|w(T)|^2$, forcing $\mu|u|^2=I-\nu|w|^2$ small. This prevents exit and proves joint continuity.
+
+Finally the relative angle from $u$ to $v$ lies in $(0,\pi)$ and has derivative $H/|v|^2-K/|u|^2$. The signs bound $\int_{t_0}^Tdt/|u|^2$ for any $t_0>0$. If $u$ collapsed, energy would give $|\dot u|\le C|u|^{-\alpha/2}\le C'/|u|$ near $T$, so $|u|^2\le C''(T-t)$, impossible. A median cannot vanish at a binary endpoint by geometry, or at a regular endpoint by its angular momentum. The argument also works for two incident sides whose angle opens with opposite angular momenta.
+\end{proof}
+
+In \eqref{gap} the limiting nonzero vectors are parallel, so their dot product cannot vanish. The protected comparisons stay strict. If both mass conditions hold, $a>b$ protects $c$ from collapse. If only the longest condition holds, the two comparisons protect both shorter sides. In either case $A$ is the middle body.
+
+\section{Sharpness and changing the middle body}
+Place $A=(r/2,0)$, $B=(-r/2,0)$, $C=(0,h)$ with $a=b=d=\sqrt{r^2/4+h^2}\ne r=c$. At release $f=a^2-b^2$ satisfies
+\[
+ \dot f(0)=0,\qquad \ddot f(0)=(m_A-m_B)r^2(\phi(d)-\phi(r)).
+\]
+This follows from \eqref{force} since $\ddot u$ is parallel to $u$ at the tie. If $m_A>m_B$ take $d>r$. Then $b>a>c$ immediately and the longest condition in this new order gives a regular endpoint with $B$ in the middle. If $m_C>m_B$ use the cyclic tie $b=c=d<a=r$. Now $(b^2-c^2)''(0)<0$, so $a>c>b$ immediately and $b$ stays strictly shortest. By Lemma~\ref{endpoint} both strict opposite endpoint ranks persist on perturbing into $a>b>c$. The reversal at any sufficiently small fixed positive time persists too.
+
+\begin{theorem}\label{angle}
+A fixed scalene shape keeps its longest side strictly longest through a regular first syzygy for every mass choice if and only if its largest angle is at least $\pi/2$.
+\end{theorem}
+\begin{proof}
+Write $p=B-A$, $q=C-A$, orient $L=p\times q>0$. While $a$ leads,
+\[
+ (p\times\dot p)'=m_C L(\phi_a-\phi_b)<0,\qquad
+ (q\times\dot q)'=m_B L(\phi_c-\phi_a)>0 .
+\]
+The angle $\theta$ from $p$ to $q$ therefore increases. From $\theta(0)\ge\pi/2$ no rival can tie before $T$. Lemma~\ref{endpoint} keeps both arms nonzero, so $\theta(T)=\pi$.
+
+If $\cos\theta(0)>0$, put $m_A=1$ and let $m_B=m_C$ decrease to zero. In the limit the arms fall radially with $\ddot r=-r^{-1-\alpha}$ and fixed angle. The fall time scales as $r(0)^{1+\alpha/2}$, so $c$ vanishes first. Before that happens choose a time with $c<2b\cos\theta(0)$. Then $a^2-b^2=c(c-2b\cos\theta(0))<0$. The positive minima of area and separations up to this time allow continuous dependence from zero to small positive masses.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{ranking}]
+If $m_A>m_B$, join a start giving $B$ in the middle to a right triangle giving $A$ in the middle by interpolating side lengths. The strict ranking and triangle inequalities persist. The continuous function $a(T)-\max(b(T),c(T))$ changes sign. At a zero the equal longest sides at syzygy force a collision. Lemma~\ref{endpoint} excludes total collapse.
+\end{proof}
+
+\begin{proposition}
+For every $m_A>m_B$ and $m_C>0$, an open set of starts loses and regains the lead of $a$ before ending with $A$ in the middle.
+\end{proposition}
+\begin{proof}
+Set $r=1$, $h>1$, $C=(x,h)$ for $0\le x\le1/2$. Let $L(x)$ be the minimum of $a-\max(b,c)$ on $[0,T(x)]$. Rescaling time to $[0,1]$ gives continuity. At zero $L<0$ by the tie calculation, and at $1/2$ it is positive by Theorem~\ref{angle}. At the supremum of the negative set, $L=0$ and $a$ never trails. The two angle torque signs are strict initially and weak thereafter. Thus the angle still opens to $\pi$ with both arms nonzero, giving a strictly positive final gap. Nearby negative minima with positive initial and final gaps give two reversals, stable under perturbation.
+\end{proof}
+
+\section{A certified Newtonian transition}
+\begin{theorem}\label{collision}
+Take $(m_A,m_B,m_C)=(4,1,1)$, $\alpha=1$, $r=1$, $C=(x,6/5)$. In the closed interval $I_x=[0.03354879058,0.03354879059]$ exactly one offset $x_*$ yields a first-event binary. It lies in the interior. For $\delta=x-x_*\ne0$ the following bounds hold throughout this interval.
+\[
+\begin{array}{ccc}
+ &\text{middle}& AB(T)/\delta^2\\
+\delta<0&B&(0.0456,0.0464)\\
+\delta>0&A&(0.0297,0.0302)
+\end{array}
+\]
+\end{theorem}
+\begin{proof}[Computer-assisted proof]
+Identify the plane with $\mathbb C$. Use $A-B=w^2$, $r=|w|^2$ (now variable), $y=C-(4A+B)/5$, $dt/ds=r$, $p=w'$, $v=\dot y$. Let $D(z)=z/|z|^3$, $F_A=D(y-w^2/5)$, $F_B=D(y+4w^2/5)$, $F=F_A-F_B$. The analytic regularization away from the outer collisions is
+\begin{align*}
+ w'&=p,&2p'&=ew+r\bar w F,& e'&=2\operatorname{Re}(\overline{wp}F),\\
+ y'&=rv,&v'&=-6r(4F_A+F_B)/5.
+\end{align*}
+Initially $w=1$, $p=v=0$, $e=-5$, $y=x-3/10+6i/5$. Differentiation gives $2|p|^2-er=5$. Thus $d(w^2)/dt=2p/\bar w$ yields the original relative acceleration $F-5w^2/r^3$.
+
+Write $w=a_0+ib_0$, $y=X+iY$, $d=|y|-X$, $f=a_0Y+b_0d$, $g=a_0d-b_0Y$. Then $fg=d\operatorname{Im}(\bar w^2y)$ and $f^2-g^2=2d\operatorname{Re}(\bar w^2y)$. Both factors start positive. With $Y>0$, simultaneous zeros mean $w=0$. At a single first zero with $r<Y$, a zero of $f$ puts $B$ in the middle and a zero of $g$ puts $A$ there.
+
+The \repo{scripts/certify_lineup.py}{integer interval checker} verifies the following inequalities. Both factors remain positive through $s=124/128$ on all of $I_x$. On $\mathcal R=[124/128,125/128]\times I_x$ one has $r<Y$ and $f_s,g_s<-1$. Both factors finish negative. At the left endpoint $f$ vanishes first, at the right $g$ does. Thus each factor has a continuous zero time and the two times agree somewhere in the interior.
+
+For $W=(a_0,b_0)$ enclose each entry of $\partial W/\partial(s,x)$ on $\mathcal R$. Every matrix in the resulting interval box has determinant in $(-0.214,-0.212)$. For $P,Q\in\mathcal R$, $W(Q)-W(P)=M(Q-P)$ where $M$ is the average Jacobian on the segment. This matrix lies in the same box and is invertible. Thus $W$ is injective on the entire rectangle.
+
+Take $P$ at the binary and $Q$ at another first syzygy. With $p_1$ the first column of $M$, we obtain
+\[
+  \det(p_1,W(Q))=\delta\det M.
+\]
+ The positive remaining factor selects the ray $e_B=(d,-Y)$ for $f=0$ or $e_A=(Y,d)$ for $g=0$. The checker verifies $\det(p_1,e_B)>0>\det(p_1,e_A)$, giving the stated sides. On either ray it bounds
+\[
+ AB(T)/\delta^2=(\det M)^2(Y^2+d^2)/\det(p_1,e)^2
+\]
+by the intervals in the theorem.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 -B scripts/certify\_lineup.py}. The checker appends the nine first variations in $x$ to the nine real state coordinates. For a step $h$ from box $S$ with field $L$ it verifies $S+[0,h]L(B)\subset\operatorname{int} B$ for $B=S+[0,h]L(S)+[-h,h]$ componentwise. A first exit contradicts the integral equation. Taylor coefficients through degree $N-1$ are enclosed on $S$, the degree $N$ remainder coefficient on $B$. The recurrence for $z=R^{-m/2}$ follows from $2Rz'=-mR'z$. Arithmetic rounds outwards on the $2^{-128}$ lattice. The bracket calculation uses $N=7$, $h=1/128$. The endpoint calculations use $N=13$, initially $h=1/64$, subdividing unresolved steps. The \repo{docs/lineup-certificate.md}{certificate notes} specify the tests. This proof relies on the checker and makes no claim outside $I_x$.
+\end{proof}
+
+\section{Limits of the classification}
+\paragraph{Stronger singularities.}
+For $\alpha>2$ every fixed mass triple and ranking admits binary first events on an open set. We specialize \cite[Section 3]{plato}. Start with $r=|u|=\epsilon$, $1<|w|<1.1$ in the original Jacobi notation and angle from $u$ to $w$ in $(\pi/5,\pi/3)$. Then $a>b>c$ for small $\epsilon$. On descent up to $t_0=L\epsilon^{1+\alpha/2}$ for fixed large $L$, bounded outer acceleration keeps outer distances away from zero by first exit. The tidal term is $O(r)$, giving $|K|\le C\epsilon^2t_0$. Thus
+\[
+ \ddot r=-Mr^{-1-\alpha}+K^2/r^3+O(r)\le-Mr^{-1-\alpha}/2
+\]
+since the relative centrifugal term is $O(\epsilon^4t_0^2r^{\alpha-2})$. Hence $-\dot r\ge\sqrt{M(r^{-\alpha}-\epsilon^{-\alpha})/\alpha}$ and descent to zero takes time at most $C_\alpha\epsilon^{1+\alpha/2}<t_0$ unless a syzygy intervenes. Inner rotation is bounded by
+\[
+ C\epsilon^2t_0\epsilon^{\alpha/2-1}\int_0^1 s^{-2}(s^{-\alpha}-1)^{-1/2}\,ds=o(1).
+\]
+Outer rotation is also $o(1)$, excluding an intervening syzygy. Thus $c(T)=0$, $a(T)=b(T)>0$.
+
+\paragraph{More bodies.}
+For $n\ge4$ take unit masses in $\mathbb R^{n-1}$. At the tie of Section 4 use $r=h=1$, $D_j=(1/4,0)+2^{-j}e_j$, $3\le j\le n-1$, in new orthogonal directions. Squared distances from $D_j$ to $A,B,C$ are $1/16,9/16,17/16$ plus $4^{-j}$. Mutual squared distances $4^{-i}+4^{-j}$ are distinct and below $1/16$. Thus $a^2=b^2=5/4$ is the only tie, for longest. Each extra mass contributes to $f''(0)$ exactly
+\[
+ \tfrac12\phi(|CD_j|)+\tfrac14\phi(|AD_j|)-\tfrac34\phi(|BD_j|)>0
+\]
+by differentiating $2u\cdot v$ and using $|BD_j|^2>3|AD_j|^2$. For a shortest tie take $h=1/2$, $r=1$, $D_j=A+2^{j-2}e_j$. The squared distances are now $4^{j-2}$ plus the distinct offsets $0,1,1/2$ and $4^{i-2}$ for $3\le i<j$. Each contributes $\phi(|CD_j|)-\phi(|BD_j|)>0$. The original three contribute zero. In either case perturb $C_x$ slightly negative. This gives $f(0)<0$ while preserving $f>0$ at an arbitrarily early fixed positive time, with nonzero simplex volume throughout.
+
+\paragraph{Scope and credit.}
+These are AI-assisted research results awaiting independent review. The \href{https://github.com/Hendler/threebody/issues/3}{repository review} proposed first variations and raised the extreme-edge question. \repo{formal/README.md}{Lean checks} cover selected identities, signs and the algebra of the segment argument. The analysis and interval computation remain separate.
+
+\begin{thebibliography}{9}
+\bibitem{brake} R. Moeckel, R. Montgomery and A. Venturelli. \emph{From Brake to Syzygy}. \href{https://arxiv.org/abs/1109.1089}{arXiv:1109.1089}.
+\bibitem{link} M. Link, L. Osburg, M. Scholz and M. Quaschner. \emph{Dropping Three Bodies: Moment of Inertia and Side Ordering}. \href{https://arxiv.org/abs/2611.41774}{arXiv:2611.41774} (2026).
+\bibitem{plato} Plato machine. \emph{A sharp criterion for the first syzygy}. \href{https://github.com/xenonmsk/plato-machine/blob/dc0cb824a988023825c1655300a7c03c6762364b/research/q6/FirstSyzygy.tex}{Preprint source}, 29 December 2026.
+\bibitem{height} R. Montgomery. \href{https://people.ucsc.edu/~rmont/papers/noSyzygies.pdf}{\emph{The zero angular momentum, three-body problem: All but one solution has syzygies}}, equation (2.4).
+\end{thebibliography}
+\end{document}

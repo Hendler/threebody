@@ -127,7 +127,11 @@ def push(page):
 def wave(page):
     at = page.locator
     assert at("#title3d").text_content() == "Three bodies, two arrows."
-    assert at("#turning a").get_attribute("href") == "moving-plane.pdf"
+    assert at("#turning a").first.get_attribute("href") == "moving-plane.pdf"
+    for paper in ("first-syzygy", "steering", "precession"):
+        assert at(f'a[href="docs/{paper}.pdf"]').count() == 1
+    assert "exactly one starting offset" in at(".evidence").text_content()
+    assert "Uniqueness is open" not in at("#lineup").text_content()
     assert at("#applications").get_attribute("open") is None
     at(".tryLinks a[href='#quantum']").click()
     assert page.url.endswith("#quantum")

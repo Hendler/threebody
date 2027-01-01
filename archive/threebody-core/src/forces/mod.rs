@@ -236,7 +236,7 @@ mod tests {
     }
 
     #[test]
-    fn darwin_mode_is_deterministic() {
+    fn heaviside_mode_is_deterministic() {
         let system = base_system();
         let cfg = ForceConfig {
             g: 0.0,
@@ -246,7 +246,7 @@ mod tests {
             epsilon: 0.0,
             enable_gravity: false,
             enable_em: true,
-            em_model: EmModel::Darwin,
+            em_model: EmModel::Heaviside,
         };
         let a1 = compute_accel(&system, &cfg);
         let a2 = compute_accel(&system, &cfg);
