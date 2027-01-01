@@ -34,7 +34,7 @@ def configuration():
     jupiter = json.loads(jupiter_check.RESULTS.read_text(encoding="utf-8"))
     for event in jupiter["events"]:
         event["forecasts"] = {k: event["forecasts"][k] for k in jupiter_check.PLAYBACK}
-    return {"curve": curve_lab.configuration(), "orbits": triangle.presets(), "wave": triangle_wave.configuration(),
+    return {"curve": curve_lab.published_configuration(), "orbits": triangle.presets(), "wave": triangle_wave.configuration(),
             "january": {"initial": initial, "check": check, "residuals": solar["january"]},
             "stations": solar["stations"],
             "jupiter": jupiter,

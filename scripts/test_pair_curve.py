@@ -4,6 +4,7 @@ import math
 import shutil
 import subprocess
 import unittest
+from unittest.mock import patch
 
 import build_demo
 import curve_lab as lab
@@ -46,6 +47,19 @@ console.log(JSON.stringify(cases.map(c=>[32,64,128,256].map(n=>run(c,n).at(-1)))
             for n,state in zip(lab.GRIDS,cases,strict=True):
                 miss = lab.worst(tr.close(state["x"]),lab.formation(d)["ref"])
                 self.assertAlmostEqual(miss,lab.triangle_results(d,n)["fitted"],delta=1e-6)
+
+    def test_portable_fixture_requires_numerical_agreement(self):
+        saved = json.loads(lab.BASELINES.read_text(encoding="utf-8"))
+        row = saved["triangle"][0]["32"]
+        row["kepler"] = math.nextafter(row["kepler"], math.inf)
+        with patch.object(lab, "BASELINES") as baseline:
+            baseline.read_text.return_value = json.dumps(saved)
+            actual = lab.published_configuration()
+            self.assertEqual(actual["triangle"][0]["baseline"]["32"], row)
+            row["sixth"] += .1
+            baseline.read_text.return_value = json.dumps(saved)
+            with self.assertRaisesRegex(ArithmeticError, "sixth"):
+                lab.published_configuration()
 
     def test_quadratic_response(self):
         for steps in (32,64,128):

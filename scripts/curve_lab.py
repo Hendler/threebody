@@ -1,7 +1,10 @@
 """Independent reference positions and baseline errors for the public experiment."""
 
 from functools import lru_cache
-from math import dist, pi, sqrt
+from math import dist, isclose, pi, sqrt
+from pathlib import Path
+import argparse
+import json
 import fitted_orbit as fit
 import gap
 import gap_benchmark
@@ -9,6 +12,7 @@ import kepler_comparison
 import spin_step
 import triangle as tr
 
+BASELINES = Path(__file__).resolve().parents[1] / "examples" / "orbit-errors.json"
 ECCENTRICITIES = (0., .0001, .001, .3)
 GRIDS = (32,64,128,256)
 # Scale the dimensionless outer length to one million km.
@@ -96,6 +100,38 @@ def configuration():
     return dict(triangle=[formation(d) for d in NUDGES],moon=[experiment(e) for e in ECCENTRICITIES])
 
 
+def comparison_rows(trials):
+    return {kind: [trial["baseline"] for trial in group] for kind,group in trials.items()}
+
+
+def published_configuration():
+    """Preserve byte-identical HTML across libm implementations.
+
+    Keep initial conditions and the Cartesian references fresh. Recompute all
+    comparison errors, but serialize the recorded run after verifying agreement.
+    """
+    trials = configuration()
+    recorded = json.loads(BASELINES.read_text(encoding="utf-8"))
+    if recorded.keys() != trials.keys():
+        raise ValueError("comparison systems changed")
+    for kind, group in trials.items():
+        for trial, saved in zip(group, recorded[kind], strict=True):
+            if set(saved) != set(map(str, GRIDS)):
+                raise ValueError("comparison grids changed")
+            for n, row in trial["baseline"].items():
+                values = saved[str(n)]
+                if row.keys() != values.keys():
+                    raise ValueError("comparison methods changed")
+                for method, error in row.items():
+                    # Metres. The finest split errors approach the rounding
+                    # floor. A relative tolerance alone is misleading there.
+                    if values[method] < 0 or not isclose(error, values[method], rel_tol=1e-6, abs_tol=1e-7):
+                        raise ArithmeticError(
+                            f"{kind}, {n} steps, {method}: {error} m vs saved {values[method]} m")
+    return {kind: [dict(trial, baseline=row) for trial, row in zip(group, recorded[kind], strict=True)]
+            for kind, group in trials.items()}
+
+
 def results(e, n):
     case = fit.satellite(eccentricity=e)
     start = tr.State.from_model(tr.model_for(case))
@@ -125,7 +161,14 @@ def verify():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--save-comparisons", action="store_true",
+                        help="record the comparison run used by the offline lab")
+    args = parser.parse_args()
     verify()
+    if args.save_comparisons:
+        rows = comparison_rows(configuration())
+        BASELINES.write_text(json.dumps(rows, indent=2)+"\n", encoding="utf-8")
     print("Largest relative-position miss in metres for the spinning triangle")
     print("   push    steps        SABA3          Hermite 4      Hermite 6      fitted           spin")
     for d in NUDGES:
