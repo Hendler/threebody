@@ -1,0 +1,109 @@
+% Run "just paper" at the repository root.
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[margin=.70in,top=.48in,bottom=.46in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tikz}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\hypersetup{pdftitle={Three bodies, one moving plane},pdfsubject={A sharp lower bound on precession from the longest side}}
+\definecolor{ink}{HTML}{142E36}
+\definecolor{sea}{HTML}{006C62}
+\definecolor{gold}{HTML}{A65D04}
+\definecolor{slate}{HTML}{415E62}
+\definecolor{line}{HTML}{BED2CD}
+\definecolor{mint}{HTML}{DBF1E9}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{sea}#1}}
+\newcommand{\subhead}[1]{{\sffamily\bfseries\fontsize{14}{16}\selectfont #1\par}\vspace{5pt}}
+\newcommand{\divider}{\par\vspace{7pt}{\color{line}\hrule height .6pt}\vspace{7pt}}
+\newcommand{\repo}[2]{\href{https://github.com/Hendler/threebody/blob/research/pair-motion/#1}{\textbf{#2}}}
+\newcommand{\lab}{\href{https://hendler.github.io/threebody/}{\textbf{hendler.github.io/threebody}}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\input{results/pair-paper/values.tex}
+\begin{document}
+\color{ink}
+\labeltext{NEWTONIAN MOTION \enspace / \enspace THREE DIMENSIONS}\hfill\labeltext{RESEARCH NOTE \enspace / \enspace PREPRINT}
+\par\vspace{5pt}{\color{ink}\hrule height 1pt}\vspace{9pt}
+{\fontsize{30}{32}\selectfont\bfseries Three bodies, one moving plane\par}
+\vspace{5pt}
+{\sffamily\fontsize{12}{15}\selectfont
+Join three gravitating bodies to make a triangle. Its plane can tumble, yet the line where it cuts a fixed reference plane turns only one way. How slowly can it turn?\par}
+\vspace{9pt}
+\begin{minipage}[c]{.37\linewidth}
+\centering
+\begin{tikzpicture}[x=1.13cm,y=1.07cm,font=\sffamily\small]
+\filldraw[fill=black!4,draw=slate!60] (0,0) ellipse (2.22 and .65);
+\draw[slate,dashed] (0,-1.32)--(0,1.57);
+\draw[ink,thick,->] (0,0)--(0,1.61) node[right] {$\mathbf J$};
+\filldraw[fill=mint,fill opacity=.83,draw=sea!55]
+   (-2.01,-1.49)--(1.65,-.75)--(2.01,1.49)--(-1.65,.75)--cycle;
+\filldraw[fill=sea!16,draw=sea,thick] (-1.57,-.81)--(1.4,-.45)--(.50,1.08)--cycle;
+\draw[gold,line width=1.5pt] (-2.05,-.414)--(2.05,.414) node[above left=-1pt] {\scriptsize line};
+\draw[gold,thick,->] (1,0) arc[start angle=0,end angle=58,x radius=1cm,y radius=.32cm];
+\fill[ink] (0,0) circle(1.6pt);
+\fill[sea] (-1.57,-.81) circle(2.8pt) node[below=1pt] {A};
+\fill[sea] (1.4,-.45) circle(2.8pt) node[below=1pt] {B};
+\fill[sea] (.50,1.08) circle(2.8pt) node[right=1pt] {C};
+\node[slate,font=\sffamily\scriptsize] at (-1.33,.92) {moving plane};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.602\linewidth}
+Set a table through the center of mass, perpendicular to angular momentum $\mathbf J$. Look down from $+\mathbf J$.\par
+\vspace{6pt}
+\textbf{The bound.} Let $M$ be total mass, $J=|\mathbf J|$ and $D$ the longest side. In a nonplanar orbit the gold line turns counterclockwise in radians per time unit, with
+\par\vspace{5pt}
+{\centering\color{sea}\Large $\displaystyle \dot\phi\ \ge\ \frac{4J}{MD^2}\,.$\par}
+\vspace{5pt}
+If no side exceeds $R$, a half-turn takes at most $\pi MR^2/(4J)$ while the solution remains regular.
+\end{minipage}
+\divider
+\subhead{The whole motion in two arrows}
+Keep the sides $e_A=C-B$ and $e_B=A-C$ and their velocities. The third side is $e_C=-e_A-e_B$. Set $f_i=e_i/|e_i|^3$. Subtracting Newton's forces per unit mass gives the same rule for each side,
+\par\vspace{4pt}
+{\centering\color{sea}\large $\displaystyle \ddot e_i=G\big[m_i(f_A+f_B+f_C)-M f_i\big].$\par}
+\vspace{4pt}
+The center coasts. Add its position to $(m_C e_B-m_B e_C)/M$ to recover A, then follow the sides to B and C. Differentiation gives the velocities. No body is fixed and no extra spatial dimension is used.\par
+\vspace{5pt}
+{\small\repo{docs/laser.md}{Lunar laser test.} With monthly JPL starts and common approximate timing, median absolute range errors on \readings{} \href{https://polac.obspm.fr/llrdatae.html}{Grasse readings in 2024} were \earthonly{} km (Earth and Moon), \withsun{} m (add the Sun), \compactrange{} m (\href{https://hendler.github.io/threebody/lunar-forecast.pdf}{ten bodies with shape and relativity}) and \publishedrange{} m (JPL DE440). A range constrains one line of sight.\par}
+\divider
+\subhead{Why the line cannot stall}
+Write $q_i,v_i$ for positions and velocities relative to the center, $n$ for a unit normal to the moving plane, $w_i=v_i\cdot n$ and $d=\mathbf J\times n$ along the gold line. Since $q_i\cdot n=0$, we have $q_i\cdot\dot n=-w_i$. Expand $\mathbf J=\sum m_i q_i\times v_i$ in the azimuth formula to get
+\par\vspace{5pt}
+{\centering $\displaystyle
+ \dot\phi=\frac{J\,\mathbf J\cdot(n\times\dot n)}{|d|^2}
+ =\frac{J\sum m_i w_i^2}{|d|^2},
+ \qquad d=-\sum m_i w_i q_i .$\par}
+\vspace{5pt}
+Project onto the line and measure from the midpoint of the projected span. Each coordinate has magnitude at most $D/2$. This shift leaves $d$ unchanged because $\sum m_iw_i=0$. Cauchy--Schwarz gives $|d|^2\le(MD^2/4)\sum m_iw_i^2$. The squares cannot all vanish in a nonplanar orbit.\par
+\vspace{5pt}
+\textbf{Why four is sharp.} Take masses $(2,1,1)$ at $(1,0,0),(0,a,0),(0,-a,0)$ moving only along $z$, with velocities $+1,-1,-1$. For $0<a<1/2$ the rate is $2$ and the bound is $2/(1+a^2)$. Let $a$ approach zero.
+\divider
+\begin{minipage}[c]{.475\linewidth}
+\labeltext{MEASURED SWEEP AND INTEGRATED MINIMUM}\par
+\vspace{2pt}
+\centering
+\begin{tikzpicture}[x=.73cm,y=.0033cm,font=\sffamily\scriptsize]
+\foreach \y in {0,180,360,540}{
+  \draw[line] (0,\y)--(9,\y);
+  \node[slate,left] at (0,\y) {\y$^\circ$};}
+\foreach \x in {0,3,6,9}{\node[slate,below] at (\x,0) {\x};}
+\draw[sea,line width=1.35pt] plot coordinates {\observed};
+\draw[gold,dashed,line width=1.2pt] plot coordinates {\guarantee};
+\node[sea,anchor=west] at (2.3,344) {line};
+\node[gold,anchor=west] at (5.8,92) {minimum};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.495\linewidth}
+\textbf{Try it in 3D.} In the tumbling example, masses $(1,1.25,0.75)$ turn the line $\sweep^\circ$ over nine time units. The integrated minimum is about $\sweepfloor^\circ$. These are numerical values from \coarseSteps{} Verlet steps. Open \lab{} and select \textit{Down the axis}.
+\end{minipage}
+\divider
+{\small\textbf{Scope.} Positive point masses under gravity alone, between collisions. A flat orbit has no unique gold line. At an isolated lineup the plane continues by a limit. The \repo{docs/turning-plane.md}{full proof} covers this case and a sharper bound for known masses. \repo{formal/Plane.lean}{Lean 4} checks the algebra. The calculus and simulation are separate.\par}
+\vfill
+{\color{line}\hrule height .6pt}\vspace{5pt}
+{\sffamily\fontsize{8.7}{10.6}\selectfont\color{slate}
+Precession \href{https://arxiv.org/pdf/math-ph/0608060\#page=17}{\textbf{Hsiang \& Straume, Eq.\ (54)}} \enspace / \enspace
+Relative coordinates \href{https://arxiv.org/abs/2410.14737}{\textbf{Drory (2024)}} \hfill
+\repo{scripts/paper_data.py}{Reproduce the figure} \enspace / \enspace \href{https://github.com/Hendler/threebody/pull/2}{\textbf{Source}}}
+\end{document}

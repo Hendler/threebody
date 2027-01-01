@@ -1,0 +1,367 @@
+.finding{display:grid;grid-template-columns:1.26fr 1fr;gap:22px 5%;align-items:center}
+.findingText{max-width:665px}
+.findingText h1{font-size:clamp(37px,4.22vw,60px);margin:9px 0 18px}
+.findingText h1 em{display:block}
+.findingText p:not(.kicker){font-size:clamp(16px,1.25vw,18px);line-height:1.55;color:#40595c}
+.findingText p+p{margin-top:12px}
+.findingText a{color:var(--teal)}
+.findingText strong{color:var(--ink);font-weight:650}
+.lineupSketch{grid-column:2;grid-row:1 / span 2;width:100%;max-width:520px;justify-self:center}
+.findingLinks.tryLinks,.evidence.tryLinks{border:0;padding:0;margin:0}
+.findingLinks{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(14px,1.6vw,26px)}
+.finding .findingLinks a.primary{padding:11px 17px}
+.findingLinks a,.evidence a{color:var(--teal);font-size:15px;font-weight:600}
+.evidence.tryLinks{border-top:1px solid var(--rule);margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:5%;padding-block:22px}
+.evidence p{color:#40595c;font-size:15px;line-height:1.55}
+.evidence a:first-child{margin-right:6px}
+.evidence a{white-space:nowrap}
+.evidence sup{line-height:0}
+.orbitIntro{border-top:1px solid var(--rule);padding-top:44px}
+.orbitIntro em{color:var(--teal)}
+@media(max-width:950px){
+  .finding{grid-template-columns:1.3fr 1fr;column-gap:3%}
+  .findingLinks{grid-column:1 / -1}
+  .lineupSketch{grid-row:1}
+}
+@media(max-width:790px){
+  .finding{grid-template-columns:1fr;gap:20px}
+  .findingText{max-width:none}
+  .findingText h1{font-size:clamp(27px,8.35vw,50px)}
+  .lineupSketch{grid-column:1;grid-row:auto;max-width:420px}
+  .findingLinks{justify-content:center}
+  .evidence.tryLinks{grid-template-columns:1fr;gap:13px;margin-top:22px}
+  .orbitIntro{padding-top:32px}
+}
+@media(max-width:540px){
+  .findingLinks{justify-content:space-between;gap:6px 10px}
+  .findingLinks a,.evidence p,.evidence a{font-size:14px}
+  .finding .findingLinks a.primary{padding:10px 13px}
+  .findingText h1{margin-bottom:13px}
+  .findingText .kicker{font-size:11px}
+  .findingText a{white-space:nowrap}
+  .findingText p:not(.kicker){font-size:15px}
+}
+.tryLinks{border-left:1px solid #bfcfc7;padding-left:clamp(18px,2vw,34px);flex:none}
+.tryLinks .kicker{display:block;color:var(--quiet);font-size:11px}
+.tryLinks>div{display:flex;gap:22px;margin-top:2px;color:var(--teal);font-size:15px;font-weight:600}
+.tryLinks a{padding-block:4px;text-decoration:none}
+.tryLinks a:hover{text-decoration:underline}
+.orbitLab{grid-template-columns:minmax(0,1fr) clamp(304px,26vw,362px)}
+.space{position:relative;flex:1;min-height:clamp(394px,34vw,510px);background:#0e2634}
+#space{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#space:active{cursor:grabbing}
+#space:focus-visible{outline-offset:-4px}
+.viewBar{position:absolute;top:17px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.viewBar>div{display:flex;gap:2px;border:1px solid #aecad33b;padding:3px;border-radius:9px;background:#0d202bde;pointer-events:auto}
+.viewBar button{border-radius:5px;color:#bfd2d7;font-size:13px;font-weight:550;min-height:31px;padding:4px 12px}
+.viewBar button:hover{color:white;background:#254556}
+.viewBar button[aria-pressed=true]{color:white;background:#375669}
+.viewBar .zoom button{font-size:19px;width:31px;line-height:1}
+#gesture{position:absolute;right:21px;bottom:17px;pointer-events:none;font-size:13px;color:#a8c0ca}
+.orbitLab .transport{height:67px}
+#restart3d{color:#ccdcde;width:30px;height:40px}
+#restart3d:hover{color:white}
+#seek3d{--fill:#77e4cb;--rest:#49606a;background-size:100% 3px}
+#seek3d::-webkit-slider-thumb{box-shadow:none;width:14px;height:14px}
+#seek3d::-moz-range-thumb{width:12px;height:12px}
+#speed3d{border-color:#425763;color:white;background-color:#173543;min-width:54px;padding:6px 21px 6px 8px;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E");background-position:right 7px center}
+.orbitPanel{padding:23px 27px 25px;display:flex;flex-direction:column;justify-content:space-between;gap:17px}
+.orbitPanel h2{font-size:28px}
+.orbitPanel select{width:100%;padding-block:10px;margin-top:-6px;font-size:15px}
+.orbitPanel .segment label:first-child{flex:1.5}
+.layers{display:grid;grid-template-columns:1fr 1.15fr;gap:10px 6px}
+.layers legend{margin-bottom:9px}
+.layers label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;color:#385359}
+.layers input{margin:0;width:17px;height:17px;accent-color:var(--teal)}
+.meter{padding-top:14px;border-top:1px solid var(--rule);min-height:133px}
+.meter h3{font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.meter h3:before{content:"";width:19px;height:3px;transform:rotate(-22deg);background:#ce9226;border-radius:1px}
+#sweep{font-size:21px;font-weight:550;letter-spacing:-1px}
+#lineStory,#formNote{font-size:13px;line-height:1.45;color:var(--quiet);margin:5px 0 13px}
+#lineData{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#lineData span{color:var(--quiet);font-size:12px;display:block}
+#lineData b{font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;white-space:nowrap}
+#turnSpeed{color:var(--teal)}
+#orbitWarning{padding:12px 18px;background:#ffedca;color:#623f0b;border-radius:8px;margin-top:14px}
+.orbitCaption{margin-bottom:28px}
+#initial,#idea{scroll-margin-top:12px}
+#inputs3d>p{max-width:760px}
+#stateInputs{display:grid;gap:15px;margin-block:21px}
+#stateInputs fieldset{display:grid;gap:10px;grid-template-columns:repeat(7,minmax(0,1fr))}
+#stateInputs legend{margin-bottom:5px}
+#stateInputs label{font-size:13px;font-weight:500;color:#435f63}
+#stateInputs input{cursor:text;display:block;background:white;border:1px solid #bccac4;border-radius:6px;margin-top:3px;
+  width:100%;padding:9px;color:var(--ink);font:14px ui-monospace,monospace}
+#formNote{margin:10px 0 25px}
+.action.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.action.primary:not(:disabled):hover{background:#075a54}
+.mono.sideLegend{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);padding-block:6px 16px}
+.sideLegend span{font-weight:600;color:var(--teal)}
+.sideLegend span:nth-child(2){color:#b54a24}
+.sideLegend span:nth-child(3){color:#655db0}
+.sideLegend b{font-weight:400}
+.how .data{padding:26px;border:1px solid #dce1da;border-radius:14px;background:#fcfdf9}
+.how .inset{background:#e6f0e9;border-color:#d4e0d9}
+#laser,.estimate{align-items:center}
+.estimate a.action{text-decoration:none}
+.estimate table{margin-top:12px}
+.estimate tbody th{color:var(--teal)}
+.estimate td{overflow-wrap:anywhere}
+.estimate .actions{margin-bottom:18px}
+.estimate p.fine,#laser p.fine{font-size:14px}
+#forecastCheck{margin-top:20px;border-top:1px solid var(--rule);padding-top:18px}
+#forecastCheck b{font-size:clamp(19px,2vw,26px)}
+#forecastCheck .errors{gap:clamp(18px,4vw,60px)}
+.datePicks{display:flex;gap:5px;margin:10px 0 18px}
+.datePicks button{font-size:14px;padding:6px 12px;border:1px solid #bacbc3;border-radius:6px}
+.datePicks button:hover{background:white}
+.datePicks button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+#laserScores td{white-space:nowrap}
+#laser th,#laser td{padding:8px 0 8px 6px}
+#laser th:first-child{padding-left:0;width:40%}
+.laserStart{margin-bottom:12px}
+.laserStart .segment{background:#e3ebe6;margin-top:0}
+#laserScores td:nth-child(2){color:var(--teal);font-weight:600}
+#laser #laserVerdict{color:var(--ink);font-weight:600;margin-top:14px}
+.readingLinks{display:flex;gap:6px 20px;flex-wrap:wrap}
+#laserCsv,#showException{text-decoration:underline;text-underline-offset:4px;color:var(--teal)}
+#laserCsv:hover,#showException:hover{text-decoration-thickness:2px}
+#laser th+th{width:30%}
+.pulseStage #pulsePlay{padding-inline:9px;white-space:nowrap}
+.pulseStage{background:radial-gradient(ellipse at 28% 17%,#1a4050,#0e2330 77%)}
+.laserPlayground{min-width:0}
+.allowance{margin-top:22px}
+.allowance label{font-weight:550;cursor:pointer}
+.allowance strong{color:var(--teal);white-space:nowrap;font-variant-numeric:tabular-nums}
+#missAllowance{height:36px}
+#laser #guarantee{margin:0}
+#laser .allowance p+p{margin:4px 0 0;color:var(--quiet)}
+.reading{padding:24px 28px 18px;color:#d1e3e7}
+.reading .bar{font-variant-numeric:tabular-nums;font-size:14px;gap:9px}
+#laserIndex{white-space:nowrap}
+#laserScene{width:100%;display:block;margin:14px 0 23px;max-height:240px}
+#laserScene text{font-size:14px;fill:#e4f5fa}
+#lightSpot{transform:translate(82px,79px)}
+.measured strong{display:block;color:var(--foam);font:550 clamp(18px,1.9vw,26px)/1.45 ui-monospace,monospace;letter-spacing:-1px}
+.measured div+div{text-align:right}
+.pulseStage .reading p{color:#bad0d6;font-size:13px;line-height:1.4;margin:12px 0 0}
+.pulseStage .transport{gap:10px}
+#previousLaser,#nextLaser{width:34px;height:42px;font-size:26px;line-height:1}
+#laserSeek{--fill:#77e4cb;--rest:#49606a;background-size:100% 3px}
+.movingObserver{display:flex;align-items:center;gap:10px;font-weight:550;font-size:15px;cursor:pointer;margin:18px 0}
+.movingObserver input{margin:0;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.simpleRule{display:flex;gap:18px;justify-content:center;align-items:center;color:var(--teal);
+  font:clamp(18px,1.8vw,26px)/1.45 var(--serif);margin:18px 0 23px}
+.simpleRule>span:last-child>span{display:block;text-align:center;padding:3px 7px}
+.simpleRule>span:last-child>span:first-child{border-bottom:1.5px solid var(--teal)}
+.nextLab{border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:32px 40px}
+.nextLab h2{font-size:clamp(26px,2.7vw,38px);margin-top:10px}
+.nextLab a{white-space:nowrap;text-decoration:none}
+.nextLab a:hover{background:white}
+.spinPaper{font-size:14px;color:var(--teal);margin:-15px 0 22px}
+.back3d{display:inline-block;margin-bottom:18px}
+@media(min-width:901px) and (max-width:1070px){
+  .orbitPanel{padding-inline:21px}
+  .viewBar button{padding-inline:10px}
+  .simpleRule{font-size:17px}
+}
+@media(max-width:900px){
+  .tryLinks{border:0;padding:0;margin-top:8px}
+  .tryLinks .kicker{display:none}
+  #laser,.estimate{gap:20px}
+  .measured strong{font-size:clamp(18px,3.8vw,28px)}
+  .orbitLab{grid-template-columns:1fr}
+  .space{min-height:clamp(340px,58vw,468px)}
+  .orbitPanel{display:grid;grid-template-columns:1fr 1fr;gap:16px 23px}
+  .orbitPanel>.bar{grid-row:1;grid-column:1}
+  .orbitPanel select{grid-row:2;grid-column:1;align-self:start}
+  .layers{grid-column:1;grid-row:3/5}
+  .meter{grid-column:2;grid-row:1/4;border:0;padding:0}
+  .orbitPanel>fieldset:not(.layers){grid-column:2;grid-row:4;align-self:end}
+  .simpleRule{font-size:23px}
+}
+@media(max-width:660px){
+  .tryLinks>div{font-size:14px;gap:18px}
+  .reading{padding:19px 18px 14px}
+  .reading .bar{font-size:13px}
+  #laserScene text{font-size:17px}
+  #laserScene{margin:14px 0 19px}
+  .datePicks button{flex:1;font-size:13px;padding:7px 3px}
+  .space{min-height:clamp(315px,86vw,400px)}
+  .viewBar{top:10px;left:10px;right:10px}
+  .viewBar>div{padding:2px}
+  .viewBar button{font-size:12px;padding:5px 9px;min-height:33px}
+  .viewBar .zoom button{width:28px}
+  #gesture{right:15px;bottom:14px;font-size:11.5px}
+  .orbitLab .transport{height:61px;gap:9px;padding-inline:15px}
+  #time3d{font-size:12px}
+  #restart3d{width:23px}
+  #speed3d{min-width:43px;font-size:12px;padding-inline:5px 16px;background-size:8px;background-position:right 4px center}
+  .orbitPanel{display:flex;gap:16px;padding:17px 20px 20px}
+  .orbitPanel h2{font-size:23px}
+  .orbitPanel>fieldset:not(.layers){align-self:stretch}
+  .meter{border-top:1px solid var(--rule);padding-top:12px;min-height:0}
+  .layers{gap:10px}
+  .layers label{padding-block:2px}
+  #stateInputs fieldset{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #stateInputs label:first-of-type{grid-column:1/-1}
+  .simpleRule{font-size:clamp(16px,4.5vw,21px);gap:8px}
+  .how .data{padding:18px 15px}
+  .sideLegend{font-size:13px}
+  .nextLab{flex-direction:column;align-items:flex-start}
+  nav{gap:15px}
+  #otherLab{font-size:13px}
+}
+@media(max-width:430px){
+  #otherLab{display:none}
+  .viewBar button{font-size:11.5px;padding-inline:7px}
+  .viewBar .zoom button{width:25px}
+  .viewBar .zoom{position:absolute;right:0;top:46px;flex-direction:column}
+  .viewBar .zoom button{width:28px;height:30px}
+  .viewBar .views{flex:1;justify-content:space-between}
+  .views button{flex:1;white-space:nowrap}
+  .views button:nth-child(2){flex:1.5}
+}
+@media(max-width:365px){
+  .finding .findingLinks a.primary{padding-inline:9px}
+  .findingLinks a{font-size:13px}
+  .findingLinks{column-gap:6px}
+  .laserStart .segment span{font-size:13px}
+  .tryLinks>div{font-size:13px;gap:12px}
+  .reading{padding-inline:12px}
+  .reading .bar{font-size:12px}
+  .measured strong{font-size:16px}
+  .pulseStage .transport{gap:5px}
+  .viewBar{left:6px;right:6px}
+  .viewBar button{font-size:11px;padding-inline:5px}
+  .orbitLab .transport{gap:7px;padding-inline:10px}
+  .simpleRule{font-size:15px}
+  .sideLegend{font-size:11.5px}
+}
+#planets,#moon{scroll-margin-top:12px;align-items:center}
+#planets{row-gap:0}
+@media(min-width:901px) {
+  #planets>div:first-child{align-self:end}
+  #planets .data{grid-column:2;grid-row:1/3}
+  #planets .planetNotes{align-self:start}
+}
+@media(max-width:900px) {
+  #planets .planetNotes{margin-top:18px}
+}
+#planets .fine{font-size:14px}
+#planets fieldset{margin:16px 0}
+#planets .segment{background:#e3ebe6}
+.stationInputs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.stationInputs label,.planetOption{display:block;min-width:0;font-size:14px;font-weight:600}
+.stationInputs select,.planetOption select{display:block;width:100%;margin-top:6px}
+#planets table{margin-top:12px}
+#planets td{font:13px ui-monospace,monospace;white-space:nowrap;padding-left:6px}
+#planets th{line-height:1.3}
+#planets th:first-child{width:45%}
+#planetScores [data-model=reduced]{color:var(--teal);background:#e7f3ec}
+#planetScores [data-model=reduced] td{font-weight:650}
+#planetScores [data-model=reference]{background:#eff0eb}
+#planetScores :is(th,td){padding-block:9px}
+#planetScores>tr>:first-child{padding-left:6px}
+#planetScores>tr>:last-child,#planets thead th:last-child{padding-right:6px}
+#planets #pairResult{margin-top:4px;font-size:14px;font-weight:600;color:var(--ink)}
+.gapStats{display:flex;gap:clamp(17px,3.3vw,52px);margin-top:14px}
+.gapStats span{color:var(--quiet);font-size:14px}
+.gapStats b{font:600 clamp(18px,1.62vw,23px)/1.5 ui-monospace,monospace;letter-spacing:-.05em;display:block;color:var(--teal)}
+#moon .gapStats{margin:9px 0 14px}
+.planetOption{border-top:1px solid var(--rule);padding-top:16px}
+#offsetLegend{color:var(--foam);text-align:center;line-height:1.4;padding-inline:16px}
+@media(max-width:480px){
+  .stationInputs{gap:10px}
+  .stationInputs select{font-size:13px;padding-left:7px;padding-right:20px;background-position:right 6px center}
+  #planets .segment span,.gapStats span{font-size:13px}
+  #planets td{font-size:12px}
+  #planets th{font-size:12px}
+  #planets .data{padding:18px 12px}
+  .gapStats b{font-size:17px}
+  #moon .views button{padding:7px 6px;font-size:11.5px}
+}
+@media(max-width:360px) {
+  #planets .segment span{font-size:12px}
+  #planets table :is(td,th){font-size:11px;padding-inline:3px}
+  #moon .views button{padding-inline:4px;font-size:11px}
+}
+.errors{display:flex;gap:clamp(20px,3.1vw,50px);margin:12px 0 14px;font-size:14px}
+.errors span:first-child{color:var(--rust)}
+.errors span+span{color:var(--teal)}
+.errors b{display:block;font:600 clamp(22px,2.1vw,29px)/1.35 ui-monospace,monospace;letter-spacing:-1px}
+#moon .fine{font-size:14px}
+.lunar{min-height:clamp(345px,31vw,450px)}
+#moonSky{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#moonSky:active{cursor:grabbing}
+#moonSky:focus-visible{outline-offset:-4px}
+.moonLegend{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:19px;font-size:13px;font-weight:550;pointer-events:none;padding:15px 0 13px;background:linear-gradient(transparent,#0d202be8 33%)}
+.moonLegend span:first-child{color:var(--foam)}
+.moonLegend span:nth-child(2){color:var(--sun)}
+#lunarSeek{--fill:#77e4cb;--rest:#49606a}
+#lunarSeek::-webkit-slider-thumb{box-shadow:none;width:14px;height:14px}
+#lunarSeek::-moz-range-thumb{width:12px;height:12px}
+@media(max-width:900px){.lunar{min-height:clamp(325px,77vw,425px)}}
+@media(max-width:450px){
+  .moonLegend{font-size:11px;gap:12px}
+  .errors b{font-size:20px}
+  #lunarPlay{min-width:85px}
+}
+
+#jupiter{align-items:start;scroll-margin-top:12px}
+#jupiter>div{min-width:0}
+#jupiter .fine{font-size:14px}
+#skyTable{width:100%;margin:0 0 15px}
+#skyTable :is(th,td){padding:9px 7px;line-height:1.36}
+#skyTable td{font-size:13px;white-space:nowrap}
+#skyTable th:first-child{width:38%}
+#skyTable .chosen{background:#e3f2eb;color:var(--teal)}
+#skyTable .chosen td{font-weight:700}
+.eventChooser{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:9px}
+.eventChooser select{width:100%;min-width:0;font-size:15px;font-variant-numeric:tabular-nums}
+.eventChooser button{border:1px solid #c1cfca;border-radius:8px;font:25px/1 var(--serif);height:40px}
+.eventChooser button:hover,#skyZero:hover{background:#c9e6db;color:var(--night)}
+.skyLab .segment{background:#e3ebe6;margin:12px 0}
+#skyStage{background:radial-gradient(ellipse at 32% 22%,#1a3d50,#0d212e 83%)}
+#skyStage .bar{padding:20px 24px 0;gap:8px;font-size:15px}
+#skyStage time{font-size:13px;color:#bbced8;font-variant-numeric:tabular-nums}
+#pairSky{display:block;width:100%;max-height:350px}
+.skyKey{display:flex;gap:20px;justify-content:center;font-size:13px;padding:5px 8px 16px}
+#skyLegend{color:var(--foam)}
+#skyStage .transport{gap:13px;height:68px;padding-inline:21px}
+#skySeek{--fill:var(--foam);--rest:#546c7a}
+#skySecond{font-size:13px;width:6ch;text-align:right}
+#skyZero{min-width:45px;padding:5px;border:1px solid #56747b;border-radius:7px;font-size:14px}
+#skyMiss{margin-top:12px}
+#sharedRule{border-block:1px solid var(--rule);padding:13px 0;font-size:14px}
+#sharedRule summary{font-weight:650;color:var(--teal);padding:4px 0;font-size:16px}
+#sharedRule summary~p{margin:13px 0}
+#sharedRule .gapStats{margin:7px 0 12px}
+#skyRadius{margin:4px 0}
+#radiusValue{font-variant-numeric:tabular-nums;font-weight:700}
+@media(max-width:900px){
+  #jupiter{gap:20px}
+  #skyStage .bar{padding-top:17px}
+}
+@media(max-width:480px){
+  #skyTable :is(td,th){font-size:12px;padding-inline:4px}
+  .eventChooser{grid-template-columns:34px 1fr 34px;gap:6px}
+  .eventChooser select{font-size:13px;padding-inline:8px 24px;background-position:right 8px center}
+  .skyLab .segment span{font-size:13px}
+  #skyStage .bar{padding-inline:14px;font-size:13px}
+  #skyStage time{font-size:12px}
+  .skyKey{font-size:12px;gap:13px}
+  #skyStage .transport{padding-inline:12px;height:60px;gap:9px}
+  #skySecond{font-size:12px}
+  #skyZero{min-width:36px;font-size:12px}
+}
+@media(max-width:365px){
+  #skyTable :is(td,th){font-size:11px;padding-inline:2px}
+  #skyStage .bar,.skyLab .segment span{font-size:12px}
+  #skyStage time,.skyKey{font-size:11px}
+  #skyStage .bar{padding-inline:10px}
+  .eventChooser select{font-size:12px}
+  #skyStage .transport{padding-inline:9px;gap:7px}
+  #sharedRule .bar{font-size:13px}
+}

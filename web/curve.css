@@ -1,0 +1,64 @@
+.curveIntro{display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:4%;margin-bottom:30px}
+.curveIntro h1{margin-top:12px;font-size:clamp(42px,5.2vw,75px);line-height:1.02}
+.curveLead{font-size:clamp(19px,1.8vw,26px);line-height:1.35;letter-spacing:-.02em;text-wrap:pretty}
+.curveLead strong{color:var(--teal);font-weight:650}
+.curveScore{font-size:15px;line-height:1.5;letter-spacing:0;color:#40595c;margin-top:12px}
+.curveScore b{color:var(--ink);white-space:nowrap}
+#curveProof{display:grid;grid-template-columns:1fr 1.4fr 1.1fr;column-gap:3%;border-block:1px solid var(--rule);padding-block:20px;margin-bottom:26px;scroll-margin-top:16px}
+#curveProof h2{font-family:inherit;line-height:1.4}
+#curveProof p{color:#40595c;font-size:15px;line-height:1.5;text-wrap:pretty}
+#curveProof i{font-family:var(--serif);font-size:1.1em;color:var(--ink);line-height:1}
+.curveEquation{display:flex;align-items:center;font-size:clamp(21px,1.85vw,26px);margin:6px 0 8px;min-height:2.35em}
+#curveProof a{display:inline-block;margin-top:6px;font-size:14px}
+.curveLab{grid-template-columns:minmax(0,1fr) clamp(355px,32vw,438px)}
+#curveSpace{position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:grab}
+#curveSpace:active{cursor:grabbing}
+#curveSpace:focus-visible{outline-offset:-4px}
+.curveOverlay,.curveLegend{position:absolute;display:flex;gap:17px;align-items:center;pointer-events:none;color:#c0d2da;font-size:13px}
+.curveOverlay{inset:15px 19px auto;justify-content:space-between}
+.curveLegend{bottom:12px;right:19px;font-weight:600;letter-spacing:.02em}
+.curveLegend span:first-child{color:#63e5c4}
+.curveLegend span:nth-child(2){color:#ffa274}
+.curveLegend span:last-child{color:#c6bffc}
+#curveTime{min-width:90px;text-align:right;color:white}
+.curveLab .transport{height:64px}
+.curveTools.waveControls{display:flex;flex-direction:column;gap:10px;align-items:stretch;justify-content:space-between}
+.curveMode{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.curveTools .segment span{font-size:13px}
+.curveTools h2{font-size:clamp(24px,2vw,29px)}
+.curveChoices{display:grid;grid-template-columns:1.7fr 1fr;gap:12px}
+.curveChoices label{font-size:14px;font-weight:600}
+.curveChoices select{display:block;margin-top:5px;width:100%;background:#f6f8f4;color:var(--ink);padding:9px 10px;border:1px solid #cbd7d2;border-radius:6px;font-size:15px}
+.curveTable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.curveTable caption{text-align:left;font-size:14px;padding-bottom:6px;font-weight:600}
+.curveTable th,.curveTable td{border-top:1px solid var(--rule);text-align:left;padding:6px 0;font-size:15px;font-weight:450}
+.curveTable td{text-align:right;font-weight:650}
+.curveTable tr:first-child>*{color:var(--teal);font-weight:650}
+#curveVerdict{color:#385651;font-size:14px;line-height:1.45;margin-top:10px;min-height:2.9em}
+#curveWork{margin-top:5px;font-size:13px}
+.curveTable small{font-size:12px}
+.curveOptions,.curveNav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.curveDetail{border-block:1px solid var(--rule);padding:14px 0}
+.curveDetail summary,.curveNav a{color:var(--teal);font-weight:600;font-size:15px}
+.curveDetail p{max-width:78ch;font-size:16px;line-height:1.55;margin:14px 0;color:#40595c}
+.curveNav{margin:18px 0 44px;column-gap:26px}
+.curveNav a{text-decoration:none}
+.curveNav a:hover{text-decoration:underline}
+#firstRule{border-top:1px solid var(--rule);padding-top:34px}
+#firstRule .findingText h2{font-size:clamp(32px,3.6vw,48px);margin:10px 0 17px}
+#firstRule .findingText h2 em{color:var(--teal)}
+@media(max-width:970px){.curveIntro{grid-template-columns:1fr 1.25fr;gap:3%}.curveIntro h1{font-size:4.9vw}.curveIntro .kicker{font-size:11px}.curveOptions{gap:9px 13px}}
+@media(max-width:800px){.curveLab,.curveIntro{grid-template-columns:1fr}.curveIntro{gap:14px;margin-bottom:20px}.curveIntro h1{font-size:clamp(37px,8.5vw,56px)}.curveIntro br{display:none}.curveIntro h1 em{display:inline-block;margin-left:.2em}.curveLab .space{min-height:clamp(280px,65vw,410px)}.curveLab .stage{min-height:0}.curveTools.waveControls{gap:14px}.curveLead{font-size:19px}.curveScore{margin-top:8px;font-size:14px}
+#curveProof{grid-template-columns:1fr;padding-block:16px;gap:18px;margin-bottom:20px}
+#curveProof>div{display:grid;grid-template-columns:38% 1fr;gap:4px 4%;align-items:center}
+#curveProof p{grid-area:1/2/3/3}
+.curveEquation{margin:0}
+#curveProof a{grid-column:2;margin:0}
+#curveVerdict{min-height:0}}
+@media(max-width:620px){
+  #curveProof>div{display:block}
+  .curveEquation{margin:6px 0;min-height:auto}
+  #curveProof p{font-size:14px}
+  #curveProof a{margin-top:5px}
+}
+@media(max-width:480px){.curveIntro h1 em{display:block;margin-left:0}.curveIntro h1{font-size:10.3vw}.curveOverlay,.curveLegend{font-size:11px;gap:8px}.curveOverlay{inset:14px 10px auto}.curveTools h2{font-size:22px}.curveOptions .traceSwitch{font-size:13px;gap:5px}.curveTable th,.curveTable td{font-size:14px}.curveOptions{gap:8px 12px}#curveTime{min-width:68px;font-size:12px}.curveFoot{gap:7px;display:grid}.curveFoot button{justify-self:start}.curveLab .transport{gap:8px;padding-inline:10px}}

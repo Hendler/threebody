@@ -1,0 +1,340 @@
+% Standalone preprint. Run pdflatex twice for cross-references.
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\hypersetup{
+ pdftitle={Sharp Diameter Bounds and Syzygy Continuation for Nodal Precession in the Three-Body Problem},
+ pdfsubject={Optimal instantaneous bounds for three masses with a prescribed range of separations}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\J}{\mathbf J}
+\newcommand{\equilateral}{K_{\triangle}}
+\newcommand{\repo}[2]{\href{https://github.com/Hendler/threebody/blob/research/pair-motion/#1}{#2}}
+\title{Sharp Diameter Bounds and Syzygy Continuation\\
+for Nodal Precession in the Three-Body Problem}
+\author{\small Research note \enspace$\cdot$\enspace \href{https://github.com/Hendler/threebody}{Hendler/threebody}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+How slowly can the plane of a spatial three-body system turn about its
+angular momentum axis? We minimize the instantaneous angular speed of the
+line of nodes at prescribed masses, angular momentum magnitude and bounds on
+the three separations. An isosceles triangle with a heaviest body at the apex
+attains the minimum. A sign argument for three scalar momenta gives the
+result. It recovers sharp diameter bounds and quantifies how close a pair
+must come to approach them. At every collision-free collinearity the line
+extends smoothly and turns at the angular momentum magnitude divided by
+the moment of inertia about the mass center. The proof works for smooth
+central pair forces.
+\end{abstract}
+
+\section{The line of nodes}
+
+Work in a translating, nonrotating center-of-mass frame. Write $q_i,v_i$
+for the positions and velocities of three positive masses $m_i$ in
+$\mathbb R^3$. Put
+\[
+ M=\sum_i m_i,\qquad
+ \J=\sum_i m_i q_i\times v_i,\qquad J=|\J|,\qquad
+ I=\sum_i m_i |q_i|^2 .
+\]
+Assume a smooth collision-free solution on a time interval with
+\begin{equation}\label{forces}
+ m_i\dot v_i=\sum_{j\ne i} f_{ij}(t,q,v)(q_j-q_i),\qquad f_{ij}=f_{ji}.
+\end{equation}
+The coefficients are smooth away from collisions. Newtonian gravity has
+$f_{ij}=Gm_i m_j/|q_i-q_j|^3$. Each pair contributes zero net force and
+zero net torque, so $\J$ is constant. A motion is \emph{nonplanar} if no
+fixed plane contains all the $q_i$ throughout the interval.
+
+Away from a collinearity, or \emph{syzygy}, the triangle spans a plane
+through the origin. Its intersection with $\J^\perp$ is the \emph{line of
+nodes}. Measure the angle $\phi$ of this unoriented line modulo $\pi$,
+positive by the right-hand rule about $\J$. We will show that the line
+exists and has a smooth real angle lift throughout every nonplanar motion.
+
+Hsiang and Straume \cite[Eq.~(54)]{HS} express the precession of the normal
+in principal coordinates. Its azimuth differs from the nodal angle by a
+quarter-turn modulo $\pi$. Their formula already gives the positive sign
+at regular configurations. Montgomery \cite{Mo} studies reconstruction of
+the overall rotation from shape and angular momentum. Here we ask for a
+sharp instantaneous bound from side lengths and continue the line through
+syzygies without choosing principal axes.
+
+\section{Statement and continuation}
+
+Order the masses as $a\ge b\ge c>0$. Write $W_i=m_i(M-m_i)/M$,
+$W=\max_i W_i=a(b+c)/M$ and $W_-=\min_i W_i=c(a+b)/M$.
+These follow from $W_i-W_j=(m_i-m_j)m_k/M$ for distinct $i,j,k$.
+
+\begin{theorem}\label{main}
+In a nonplanar solution of \eqref{forces}, $J>0$ and the line of nodes
+extends uniquely and smoothly across every syzygy. Syzygies are finite in
+number on each compact collision-free subinterval. At each one,
+\begin{equation}\label{ratecol}
+ \dot\phi=J/I .
+\end{equation}
+At any instant suppose $\ell\le |q_i-q_j|\le D$ for all $i\ne j$,
+where $0<\ell\le D$. Define
+\begin{equation}\label{K}
+ I_* = WD^2+\frac{bc}{M}\ell^2,\qquad
+ K(D,\ell)=\frac{I_*+\sqrt{I_*^2-\frac{abc}{M}\ell^2(4D^2-\ell^2)}}{2}.
+\end{equation}
+Then
+\begin{equation}\label{ladder}
+ \boxed{\displaystyle
+ \dot\phi\ \ge\ \frac{J}{K(D,\ell)}
+ \ \ge\ \frac{J}{WD^2-W_-\ell^2/4}
+ \ >\ \frac{J}{WD^2}
+ \ \ge\ \frac{4J}{MD^2}.}
+\end{equation}
+For every given $a,b,c,J,D,\ell$ the first bound is attained at an
+instant by a triangle with sides $D,D,\ell$ and mass $a$ opposite
+$\ell$. With only an upper bound $D$, the infimum is $J/(WD^2)$.
+The constants $1/4$ in the correction and $4$ in the last bound are
+optimal over mass triples.
+\end{theorem}
+
+\begin{lemma}\label{continuation}
+At each syzygy the vector area of the triangle has a simple zero.
+The triangle plane has a smooth local nonzero normal there.
+\end{lemma}
+\begin{proof}
+If all $q_i,v_i$ lie in one plane at a single instant, the vector field
+in \eqref{forces} is tangent to the states in that plane. Uniqueness
+both forward and backward in time keeps the motion in it. Thus in a
+nonplanar motion the $q_i,v_i$ together span space at every instant.
+
+Set $x=q_2-q_1$, $y=q_3-q_1$, $N=x\times y$. At a syzygy $t_0$ write
+$x=\alpha e$, $y=\beta e$ for a unit vector $e$. Since the weighted
+positions and velocities sum to zero, $e,\dot x,\dot y$ span space.
+Consequently
+\[
+ N(t_0)=0,\qquad \dot N(t_0)=e\times(\alpha\dot y-\beta\dot x)\ne0 .
+\]
+One component has nonzero derivative, so this zero is isolated. An
+infinite sequence of distinct zeros in a compact subinterval would have
+a limit point there. By continuity that point would itself be a zero,
+contradicting isolation.
+
+A smooth local normal is
+\[
+ n(t)=\int_0^1\dot N(t_0+s(t-t_0))\,ds .
+\]
+It equals $N(t)/(t-t_0)$ off the crossing and $\dot N(t_0)$ at it.
+It stays nonzero nearby and $q_i\cdot n=0$ holds by continuity.
+The plane $n^\perp$ is the unique continuous extension from either side.
+\end{proof}
+
+\section{A sum of squares}
+
+Take any smooth nonzero local normal $n$, using Lemma~\ref{continuation}
+where needed. Set
+\[
+ w_i=v_i\cdot n=-q_i\cdot\dot n,\qquad S=\sum_i m_i w_i^2,\qquad
+ d=\J\times n .
+\]
+The expression for $w_i$ follows by differentiating $q_i\cdot n=0$.
+The spanning condition gives $S>0$. Expanding the vector products gives
+\begin{align}
+ \J\cdot(n\times\dot n)
+ &=\sum_i m_i\big[(q_i\cdot n)(v_i\cdot\dot n)
+                  -(q_i\cdot\dot n)(v_i\cdot n)\big]=S,
+ \label{squares}\\
+ d&=-\sum_i m_i w_i q_i . \label{moment}
+\end{align}
+In particular $d\cdot\dot n=S>0$, hence $d\ne0$ and $J>0$. The line
+spanned by $d$ is the desired intersection. Any two local normals differ
+by a smooth nonzero factor, so their lines agree. The local angles can
+be joined along the time interval by adding multiples of $\pi$.
+Differentiating the planar angle, using $\dot d=\J\times\dot n$, yields
+\begin{equation}\label{rate}
+ \dot\phi=\frac{\J\cdot(d\times\dot d)}{J|d|^2}
+ =\frac{J\,\J\cdot(n\times\dot n)}{|d|^2}
+ =\frac{JS}{|d|^2}>0.
+\end{equation}
+The formula is independent of the sign and length of $n$. At a syzygy
+$q_i=x_i e$, so $w_i=\lambda x_i$ with $\lambda=-e\cdot\dot n$.
+Then $S=\lambda^2 I$ and $d=-\lambda I e$. This proves \eqref{ratecol}
+and shows that the line of nodes passes through all three bodies there.
+
+\section{Why the extremal triangle is isosceles}
+
+Put $p_i=m_i w_i$. In the center-of-mass frame $\sum_i p_i=0$. For
+$r_{ij}=|q_i-q_j|$, equations \eqref{moment}--\eqref{rate} give
+\begin{equation}\label{ratio}
+ \frac{J}{\dot\phi}=
+ \frac{|\sum_i p_i q_i|^2}{\sum_i p_i^2/m_i}
+ =\frac{-\sum_{i<j}p_i p_j r_{ij}^2}{\sum_i p_i^2/m_i}.
+\end{equation}
+The last equality follows by expanding the squared differences. It
+removes all directions from the optimization.
+
+\begin{lemma}\label{extreme}
+The largest attainable quotient in \eqref{ratio} under the stated
+separation bounds is $K(D,\ell)$.
+\end{lemma}
+\begin{proof}
+After a permutation and possibly reversing all signs we can write
+$p=(-x-y,x,y)$ with $x,y\ge0$ and $x+y>0$. In the numerator the two
+terms incident to the first vertex have nonnegative coefficients and the
+third has a nonpositive coefficient. Thus
+\[
+ -\sum_{i<j}p_i p_j r_{ij}^2\ \le\ D^2(x+y)^2-\ell^2xy .
+\]
+All three preferred lengths can occur together. For the denominator,
+pairing the largest square $(x+y)^2$ with the largest mass $a$ can only
+decrease the sum. Indeed swapping squares $u\ge v$ between masses
+$m\le m'$ saves $(u-v)(1/m-1/m')\ge0$. Name the two remaining variables
+so that their masses are $b,c$.
+
+We now have an upper bound by the maximum over \emph{all} real
+$(x,y)\ne(0,0)$ of
+\begin{equation}\label{quot}
+ \frac{D^2(x+y)^2-\ell^2xy}{(x+y)^2/a+x^2/b+y^2/c}.
+\end{equation}
+This enlargement is exact. Place the mass $a$ at the apex of a triangle
+of sides $D,D,\ell$ and the other masses at the ends of its base. For
+this triangle \eqref{quot} is exactly \eqref{ratio} for every real
+$x,y$. To realize these momenta, choose a unit normal $n$ and take
+$v_i=(p_i/m_i)n$. The mass center is at rest. The configuration is
+noncollinear and some normal velocity is nonzero, so the resulting
+local solution is nonplanar. Scaling all velocities by the same
+positive factor sets any desired $J>0$ without changing the quotient.
+
+For completeness, the numerator and denominator matrices are
+\[
+ A=\begin{pmatrix}D^2&D^2-\ell^2/2\\D^2-\ell^2/2&D^2\end{pmatrix},
+ \qquad
+ B=\begin{pmatrix}1/a+1/b&1/a\\1/a&1/a+1/c\end{pmatrix}.
+\]
+As $B$ is positive definite, the maximum is the larger eigenvalue of
+$B^{-1/2}AB^{-1/2}$. Expanding
+\[
+ \det(A-kB)=\frac M{abc}(k^2-I_*k)+\ell^2(D^2-\ell^2/4)
+\]
+gives \eqref{K}.
+\end{proof}
+
+\section{A simple correction and sharp constants}
+
+For fixed nonzero $(x,y)$ the quotient \eqref{quot} is affine in
+$\ell^2$. Its maximum therefore lies below the chord joining the
+values at $\ell=0,D$. The former is an algebraic limit. At $\ell=0$,
+\[
+ x^2/b+y^2/c\ \ge\ (x+y)^2/(b+c)
+\]
+with equality at $x:y=b:c$, so $K(D,0)=WD^2$. Write
+$\equilateral=K(1,1)$. Homogeneity now gives
+\begin{equation}\label{chord}
+ K(D,\ell)\ \le\ WD^2-(W-\equilateral)\ell^2 .
+\end{equation}
+This is the strongest correction of the form $C\ell^2$ for the given
+masses, since equality holds when $\ell=D$.
+
+To bound $\equilateral$, consider a unit equilateral triangle and project
+its centered positions on the unit direction of $\sum p_i q_i$.
+Write $z_i$ for the projections. Cauchy--Schwarz bounds
+\eqref{ratio} by the projected second moment $V=\sum m_i z_i^2$.
+Relabel the points in increasing order of $z_i$, set
+$u=z_2-z_1$, $v=z_3-z_2$ and $L=u+v\le1$. Expanding the variance gives
+\[
+ V=\frac{1}{M}\sum_{i<j}m_i m_j(z_i-z_j)^2
+   = L(W_1 u+W_3 v)-W_2 uv .
+\]
+The three projected edge squares sum to $3/2$, since the edge directions
+differ by $120^\circ$ and the projection axis lies in the triangle plane.
+Hence $L^2-uv=(u^2+v^2+L^2)/2=3/4$ and
+\[
+ W-V\ \ge\ W(1-L^2)+W_-uv\ \ge\ W_-/4 .
+\]
+This proves the correction in \eqref{ladder}. Strict improvement over
+the diameter-only bound follows from $\ell>0$, and $W\le M/4$ gives
+the last inequality.
+
+For equal masses, $W=W_-=2M/9$ and taking $x=y$ in \eqref{quot} attains
+$W(D^2-\ell^2/4)$. Thus the coefficient $1/4$ is sharp, and the exact
+minimum speed for equal masses is
+\[
+ \frac{9J}{2M(D^2-\ell^2/4)} .
+\]
+For every fixed mass triple the isosceles examples as $\ell\downarrow0$
+approach $J/(WD^2)$. Masses in the ratio $2:1:1$ give $W=M/4$, proving
+sharpness of the universal constant. This completes Theorem~\ref{main}.
+
+\section{Consequences for a trajectory}
+
+\begin{corollary}\label{recurrence}
+Suppose every separation stays in $[\ell,D]$ on a regular interval
+$[t_0,t_1]$. Then
+\[
+ \phi(t_1)-\phi(t_0)\ \ge\ \frac{J(t_1-t_0)}{K(D,\ell)} .
+\]
+If $t_1-t_0\ge\pi K(D,\ell)/J$, the line sweeps through every direction
+in the reference plane. With only a diameter bound, a duration of
+$\pi WD^2/J$ suffices.
+\end{corollary}
+\begin{proof}
+Integrate \eqref{ladder} and use the period $\pi$ of an unoriented line.
+\end{proof}
+
+A bounded nonplanar solution that remains regular for all future times
+therefore visits every nodal direction infinitely often. The arguments
+give no guarantee that a particular solution remains bounded or that the
+instantaneously optimal shape persists.
+
+Conversely, let $D$ and $\ell$ be the actual longest and shortest sides
+at an instant. The dimensionless deficit
+$\varepsilon=1-J/(WD^2\dot\phi)$ measures proximity to the sharp
+diameter bound. Equation \eqref{ladder} implies
+\[
+ \frac{\ell}{D}\le 2\sqrt{\frac{W}{W_-}\,\varepsilon}.
+\]
+For equal masses a deficit of one percent forces some pair to lie within
+one fifth of the diameter. The equality examples show that both the
+coefficient and the square-root dependence are exact in that case.
+
+\paragraph{If all three side lengths are known.}
+For a fixed noncollinear triangle, \eqref{ratio} also gives the sharp
+range $J/\lambda_+\le\dot\phi\le J/\lambda_-$, where
+\[
+ \lambda_\pm=\frac{I\pm\sqrt{I^2-4abc|N|^2/M}}{2}.
+\]
+Indeed, label the vertices with masses $a,b,c$ in that order. Replace
+$A$ in the proof of Lemma~\ref{extreme} by the Gram matrix of
+$q_2-q_1,q_3-q_1$. Its determinant is $|N|^2$, and the trace of $B^{-1}A$
+is $(ab r_{12}^2+ac r_{13}^2+bc r_{23}^2)/M=I$. The same normal
+velocity construction attains both eigenvalues. At a syzygy $\lambda_-$
+vanishes. The continuation argument gives the actual rate $J/I$ there.
+
+\paragraph{Verification and scope.}
+The companion \repo{formal/Plane.lean}{Lean 4 file} checks the algebra of
+the normal and angular identities, the diameter and fixed-mass
+inequalities, and the scalar implication giving the syzygy rate.
+The continuation, the optimization using the shortest side and the
+time integral are proved here on paper. A
+\href{https://hendler.github.io/threebody/}{three-dimensional simulation}
+illustrates Newtonian motion using relative sides, a representation also
+discussed by Drory \cite{Dr}. Uniform common acceleration disappears in
+the moving frame. Differential external forces may destroy conservation
+of $\J$ or invariance of planar states, the two dynamical properties used
+above.
+
+\begin{thebibliography}{9}
+\bibitem{Dr} A.~Drory. \emph{Pair Space in Classical Mechanics I.
+The Three-Body Problem}. \href{https://arxiv.org/abs/2410.14737}{arXiv:2410.14737} (2024).
+\bibitem{HS} W.~Y.~Hsiang and E.~Straume. \emph{Kinematic geometry of
+triangles and the study of the three-body problem}.
+\href{https://arxiv.org/abs/math-ph/0608060}{arXiv:math-ph/0608060} (2006).
+See \href{https://arxiv.org/pdf/math-ph/0608060\#page=17}{p.~17, Eq.~(54)} and Sect.~5.2.1.
+\bibitem{Mo} R.~Montgomery. \emph{The Geometric Phase in the Three-Body
+Problem}. \href{https://arxiv.org/abs/dg-ga/9510005}{arXiv:dg-ga/9510005} (1995).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,92 @@
+% Regenerate both notes with "just paper" at the repository root.
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[margin=.70in,top=.48in,bottom=.46in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tikz}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\hypersetup{pdftitle={Which pulls can we leave out?},pdfsubject={Lunar forecasts at two laser observatories}}
+\definecolor{ink}{HTML}{142E36}
+\definecolor{sea}{HTML}{006C62}
+\definecolor{gold}{HTML}{A65D04}
+\definecolor{slate}{HTML}{415E62}
+\definecolor{line}{HTML}{BED2CD}
+\definecolor{mint}{HTML}{DBF1E9}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{sea}#1}}
+\newcommand{\subhead}[1]{{\sffamily\bfseries\fontsize{14}{16}\selectfont #1\par}\vspace{5pt}}
+\newcommand{\divider}{\par\vspace{8pt}{\color{line}\hrule height .6pt}\vspace{8pt}}
+\newcommand{\repo}[2]{\href{https://github.com/Hendler/threebody/blob/research/pair-motion/#1}{\textbf{#2}}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\input{results/pair-paper/values.tex}
+\begin{document}
+\color{ink}
+\labeltext{LUNAR FORECASTS \enspace / \enspace TEN BODIES}\hfill\labeltext{RESEARCH NOTE \enspace / \enspace PREPRINT}
+\par\vspace{5pt}{\color{ink}\hrule height 1pt}\vspace{9pt}
+{\fontsize{30}{32}\selectfont\bfseries Which pulls can we leave out?\par}
+\vspace{5pt}
+{\sffamily\fontsize{12}{15}\selectfont
+The Moon and Earth feel nearly the same pull from a distant planet. Can we predict the Moon by keeping that small difference and ignoring how the other planets pull on one another?\par}
+\divider
+\begin{minipage}[c]{.345\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (s) at (0,.76);
+\coordinate (e) at (-.94,-.5);
+\coordinate (m) at (.94,-.5);
+\foreach \a in {12,63,115,166,218,270,322}{
+  \coordinate (p) at ({2.63*cos(\a)},{1.53*sin(\a)});
+  \foreach \b in {s,e,m}{\draw[sea!44,thin] (p)--(\b);}
+  \fill[sea] (p) circle(3pt);
+}
+\filldraw[fill=mint,draw=ink,thick] (s)--(e)--(m)--cycle;
+\foreach \b/\name/\col in {s/Sun/gold,e/Earth/ink,m/Moon/ink}{
+  \node[fill=\col,text=white,font=\sffamily\bfseries\small,rounded corners=2pt,inner sep=3pt] at (\b) {\name};
+}
+\end{tikzpicture}\par
+{\sffamily\footnotesize\color{slate}Gravitational interactions\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{.625\linewidth}
+\subhead{Keep 24 of 45 pairs}
+Three pairs form the central triangle. Each of the seven other planets adds three more. All ten bodies still move. We track the Moon relative to Earth by subtracting Earth's acceleration from the Moon's.\par\vspace{5pt}
+We first add Earth's bulge, leading relativistic effects and the Moon's rotating, uneven gravity to the full model. In the smaller model, we keep detailed corrections within the central trio.
+\end{minipage}
+\divider
+\subhead{What two telescopes measured}
+We compared predictions with \stationcount{} laser timing records in 2024. Each month we took positions, velocities and gravity constants from either JPL DE440 or France's INPOP21a. The last column uses the published orbit at each observation. We converted round-trip times to one-way distances.\par
+\vspace{7pt}
+\labeltext{MEDIAN ABSOLUTE RANGE ERROR \enspace / \enspace METRES}\hfill{\color{slate}\sffamily\small Three and ten use point masses.}\par
+\vspace{3pt}
+{\small\sffamily\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\hline
+Station & Start & Count & Three & Ten & 45 pairs & \textbf{24 pairs} & Published\\
+\hline
+\resultsrows
+\hline
+\end{tabular*}\par}
+\vspace{7pt}
+Switching from 45 to 24 pairs changed every predicted range by less than \textbf{1 mm}. Against each published orbit, the 24-pair gap stayed below \textbf{\monthgap{} mm in range} and \textbf{10 cm in 3D} at the sampled times. Starting only once on January 1 raised those limits to \yeargap{} mm and 3.55 m.\par
+\vspace{5pt}
+\textbf{Why similar scores can mislead.} A laser sees one direction. All rows share approximate light travel times and surface geometry. Both can mask orbit differences. The table cannot establish equal accuracy or rank the published solutions.
+\divider
+\subhead{A first-day limit from the starting positions and velocities}
+For Newtonian point masses, dropping the 21 pairs changes the other planets' accelerations immediately. Their positions change by order $t^2$. That changes the trio's accelerations by order $t^2$, so two integrations give a position difference of order $t^4$.\par\vspace{5pt}
+Bound the position differences by $Mt^2$ for all bodies and $Nt^4$ for the trio, using the least such constants on $0\le t\le T$. Integrating the force bounds gives $12M\le6B+LT^2 M$ and $60N\le5EM+2LT^2 N$. Eliminate $M,N$ for all 24 starts with $T=86{,}400$ s to get
+\[
+  \max_{0\le t\le T}\left\|r_{45}(t)-r_{24}(t)\right\|
+   \le 2NT^4 \le \frac{30EBT^4}{(12-LT^2)(30-LT^2)} < \mathbf{\daylimit}\,\mu\mathrm{m}.
+\]
+{\small Here $r$ is the Earth-to-Moon vector. $B$ bounds omitted acceleration, $E$ bounds the trio's sensitivity to the other planets and $L$ bounds the sensitivity of retained accelerations, with $LT^2<12$. In km and seconds we used $B=5\times 10^{-10}$, $E=1.6\times 10^{-18}$ and $L=7\times 10^{-11}$. Lean checks the final algebra and input bounds. This limit covers only the omitted Newtonian pulls. It excludes shape, relativity and numerical error.\par}
+\divider
+{\sffamily\footnotesize\color{sea}
+\href{https://hendler.github.io/threebody/\#planets}{\textbf{Try both stations}}\enspace / \enspace
+\repo{docs/planets.md}{Method and data}\enspace / \enspace
+\repo{docs/omission.md}{Derivation}\enspace / \enspace
+\repo{formal/Omission.lean}{Lean algebra}\hfill
+\href{https://polac.obspm.fr/llrdatae.html}{POLAC}\enspace / \enspace
+\href{https://ssd.jpl.nasa.gov/doc/Park.2021.AJ.DE440.pdf}{DE440}\enspace / \enspace
+\href{https://www.imcce.fr/content/medias/recherche/equipes/asd/inpop/inpop21a.pdf}{INPOP21a}\par}
+\end{document}

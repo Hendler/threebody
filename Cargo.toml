@@ -1,6 +1,6 @@
 [workspace]
 members = [
-  "threebody-core",
-  "threebody-cli", "threebody-discover",
+  "archive/threebody-core",
+  "archive/threebody-cli", "archive/threebody-discover",
 ]
 resolver = "2"

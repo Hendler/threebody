@@ -1,0 +1,101 @@
+% Regenerate the three notes with "just paper" at the repository root.
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[margin=.70in,top=.48in,bottom=.46in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tikz}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\hypersetup{pdftitle={One pull for many moons},pdfsubject={A sharp uniform approximation for gravity and a test with Jupiter's moons}}
+\definecolor{ink}{HTML}{142E36}
+\definecolor{sea}{HTML}{006C62}
+\definecolor{gold}{HTML}{A65D04}
+\definecolor{slate}{HTML}{415E62}
+\definecolor{line}{HTML}{BED2CD}
+\definecolor{mint}{HTML}{DBF1E9}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{sea}#1}}
+\newcommand{\subhead}[1]{{\sffamily\bfseries\fontsize{14}{16}\selectfont #1\par}\vspace{5pt}}
+\newcommand{\divider}{\par\vspace{8pt}{\color{line}\hrule height .6pt}\vspace{8pt}}
+\newcommand{\repo}[2]{\href{https://github.com/Hendler/threebody/blob/research/pair-motion/#1}{\textbf{#2}}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\input{results/pair-paper/values.tex}
+\begin{document}
+\color{ink}
+\labeltext{GRAVITY \enspace / \enspace MODEL REDUCTION}\hfill\labeltext{RESEARCH NOTE \enspace / \enspace PREPRINT}
+\par\vspace{5pt}{\color{ink}\hrule height 1pt}\vspace{9pt}
+{\fontsize{30}{32}\selectfont\bfseries One pull for many moons\par}
+\vspace{5pt}
+{\sffamily\fontsize{12}{15}\selectfont
+A distant body pulls a little harder on the near side of a group than on the far side. If we use one acceleration for the whole group, which vector keeps the worst relative error smallest?\par}
+\divider
+\begin{minipage}[c]{.405\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\filldraw[fill=mint,draw=sea!75,thick] (4.67,0) circle (1.38);
+\draw[line,thin] (0,0)--(6.35,0);
+\draw[slate,<->] (0,-1.08)--node[fill=white,inner sep=2pt] {$D$} (4.67,-1.08);
+\draw[slate,dashed] (0,-.27)--(0,-1.2) (4.67,0)--(4.67,-1.2);
+\draw[slate,->] (4.67,0)--node[left] {$R$} (4.67,1.38);
+\fill[gold] (0,0) circle (5pt);
+\node[above,font=\sffamily\small] at (0,.15) {Source};
+\foreach \p/\n/\d in {3.29/near/1.53,4.67/center/.76,6.05/far/.45}{
+  \draw[ink,very thick,->] (\p,0)--++(-\d,0);
+  \fill[ink] (\p,0) circle (2pt);
+  \node[below,font=\sffamily\small] at (\p,-.03) {\n};
+}
+\draw[sea,very thick,->] (3.01,.83)--++(-.70,0);
+\node[above,font=\sffamily\bfseries\small,sea] at (2.65,.84) {shared};
+\end{tikzpicture}\par
+{\sffamily\footnotesize\color{slate}Exact pulls along the diameter\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{.575\linewidth}
+\subhead{Shrink the pull at the center}
+Place the group in a ball of radius $R$. The source is a point mass at distance $D>R$ from the center. Put $r=R/D$. For the Newtonian field $g$ and its central value $g_0$, the unique best constant and its error are
+\[
+\color{sea}
+w_*=\frac{g_0}{1+r^2},\qquad
+\max_{\rm ball}\frac{\|w_*-g\|}{\|g\|}=\frac{2r}{1+r^2}.
+\]
+\end{minipage}
+\divider
+\subhead{Why two points suffice}
+Put the source at zero and the center at a unit vector $e$. Reverse both pulls and set $\|g_0\|=1$.
+At a point $x$ with $\|x-e\|\le r$, put $t=\|x\|$, $p=1-r$, $q=1+r$. Then $p\le t\le q$ and $g=x/t^3$.
+For any multiple $ke$ of the central pull, expanding the squares and using the triangle inequality gives
+\[
+\frac{\|ke-g\|}{\|g\|}=\left\|\frac{x}{t}-kt^2e\right\|
+=\|e-ktx\|\le |1-kt|+|k|tr
+=\max_{d\in\{p,q\}}|1-ktd|.
+\]
+Since $p^2\le td\le q^2$, the last expression is at most $\max\{|1-kp^2|,|1-kq^2|\}$. The near and far points attain those errors. A sideways component strictly increases both.\par
+\vspace{5pt}
+\textbf{The scalar rule is classical.} \href{https://doi.org/10.2307/2305170}{P\'olya (1950)} gives the harmonic mean for a positive interval. Here the endpoints are $q^{-2}$ and $p^{-2}$. Balancing $1-kp^2=kq^2-1$ gives $k=2/(p^2+q^2)$ and the result above. Simply copying the central pull ($k=1$) gives worst error $2r+r^2$.
+\divider
+\subhead{A test with Io and Europa}
+We predicted where the two moons would appear relative to one another using Jupiter, its four largest moons and the Sun. Keep the 12 pairs touching Jupiter, Io or Europa. Dropping the other three removes the Sun's pull on Ganymede and Callisto. We restored a single solar acceleration for them using a ball centered on Jupiter. Their mutual pull stayed off.\par
+\vspace{7pt}
+\labeltext{SKY ERRORS \enspace / \enspace MILLIARCSECONDS}\hfill{\sffamily\small\color{slate}\occultations{} observations on \dates{} dates, 2014--15}\par\vspace{3pt}
+{\small\sffamily\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\hline
+Model & Median miss & Median by date & Largest gap to all 15\\
+\hline
+\jovianrows
+\hline
+\end{tabular*}\par}
+\vspace{6pt}
+{\small Both medians compare with positions inferred from light curves. The second gives each date equal weight. The last column compares predictions. We used monthly JPL starts and common viewing geometry for our models and JPL. Lainey scores use the catalogue's published residuals.\par
+\vspace{5pt}
+\textbf{Limits.} At the widest of seven starts the worst instantaneous error in the Sun's pull falls from \centererror\% to \scalederror\% (rounded). Both choices give the same median to two decimals. This test cannot establish equal orbit accuracy, a speed advantage or a bound on drift.\par}
+\divider
+{\sffamily\footnotesize\color{sea}
+\href{https://hendler.github.io/threebody/\#jupiter}{\textbf{Replay the crossings}}\enspace / \enspace
+\repo{docs/jupiter.md}{Method and data}\enspace / \enspace
+\repo{formal/Shared.lean}{Lean}\enspace / \enspace
+\repo{docs/shared-gravity-history.md}{Prior work}\hfill
+\href{https://nsdb.imcce.fr/obsphe/obsphe-en/Jmu/phemu15-astrom.html}{PHEMU15}\enspace / \enspace
+\href{https://ssd.jpl.nasa.gov/horizons/}{JPL Horizons}\enspace / \enspace
+\href{https://nvlpubs.nist.gov/nistpubs/jres/72B/jresv72Bn1p1_A1b.pdf}{Aissen (1968)}\par}
+\end{document}

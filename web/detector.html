@@ -1,0 +1,78 @@
+      <section id="detector" aria-labelledby="detectorTitle">
+        <div class="waveHeading">
+          <div>
+            <p class="kicker">Gravitational detector · 3D experiment</p>
+            <h2 id="detectorTitle">Find the hidden fourth body.</h2>
+            <p class="detectorSource">Inspired by OpenAI’s <a href="https://github.com/openai/math/blob/main/preprints/Tidal-observation-and-steering-in-the-Newtonian-N-body-problem-December-29-2026/paper.pdf"><cite>Tidal observation and steering in the Newtonian N-body problem</cite></a> (<a href="https://github.com/openai/math/blob/main/preprints/Tidal-observation-and-steering-in-the-Newtonian-N-body-problem-December-29-2026/build/main.tex#L370-L421">Theorem 2.1</a>).</p>
+          </div>
+          <p>Two relative acceleration measurements can locate a hidden mass outside the triangle’s plane unless all three corners are equally far from it.</p>
+        </div>
+        <div class="lab detectorLab">
+          <div class="stage">
+            <div class="space">
+              <canvas id="detectorSpace" role="img" tabindex="0" aria-label="A, B and C form a triangle. Drag or use arrow keys to rotate, plus and minus to zoom."></canvas>
+              <div class="detectorOverlay"><span id="detectorGeometry"></span><span>Drag to rotate</span></div>
+            </div>
+            <div class="detectorSwitches">
+              <label class="traceSwitch"><input type="checkbox" id="detectorPlanes" checked><span id="detectorLayer">Show planes</span></label>
+              <label class="traceSwitch"><input type="checkbox" id="detectorReveal">Reveal source</label>
+            </div>
+          </div>
+          <aside class="waveControls detectorTools" aria-label="Gravity detector settings and measurements">
+            <div class="bar"><h3>Test the detector</h3><button id="detectorReset" class="reset">Reset</button></div>
+            <div class="detectorChoices">
+              <label>Hidden body
+                <select id="detectorMode">
+                  <option value="offset">Off center</option>
+                  <option value="near">Near center</option>
+                  <option value="tie">Two equal distances</option>
+                  <option value="axis">Over the center</option>
+                  <option value="none">No body</option>
+                </select>
+              </label>
+              <label>Pair error
+                <select id="detectorNoise">
+                  <option value="0">Exact</option>
+                  <option value="1e-7">10⁻⁷</option>
+                  <option value="1e-5">10⁻⁵</option>
+                </select>
+              </label>
+            </div>
+            <div>
+              <label class="traceSwitch"><input type="checkbox" id="detectorPulse" aria-describedby="detectorHint">Kick A upward</label>
+              <p class="fine" id="detectorHint"></p>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <p id="detectorStatus"></p>
+              <p class="fine" id="detectorField"></p>
+              <dl class="detectorResult">
+                <dt>Estimate (x, y, z)</dt><dd id="detectorPosition"></dd>
+                <dt>Estimated mass</dt><dd id="detectorMass"></dd>
+                <dt>Distance bound</dt><dd id="detectorBound"></dd>
+              </dl>
+              <div id="detectorTruth" hidden>
+                <p id="detectorActual"></p>
+                <p>Position error <b id="detectorError"></b></p>
+              </div>
+            </div>
+          </aside>
+        </div>
+        <p class="fine detectorUnits">Each side is one unit long and <i>G</i> = 1. We assume exactly one external point mass, known internal gravity and full 3D acceleration vectors. Pair error caps the uncertainty in each relative acceleration vector. The distance bound limits how far the estimate could be from the source under those assumptions. The bound excludes rounding.</p>
+        <div class="waveExplanation">
+          <div>
+            <h3>Why three planes meet</h3>
+            <p>Subtract the known bodies’ mutual gravity. For each pair, the remaining difference in acceleration and the line joining the pair define a plane through the hidden mass. If one source lies outside the triangle’s plane at three different distances, the three planes meet at its position.</p>
+            <div class="readingLinks"><a href="docs/detector.pdf" class="textlink">One-page paper ↗</a><a href="__REPO__/docs/triangle-detector.md" class="textlink">Full proof and tests ↗</a></div>
+          </div>
+          <div>
+            <h3>What if the distances match?</h3>
+            <p>Try <b>Over the center</b>. Equal distances hide the height. Give A a known upward kick. Compare the rate of change of relative acceleration just before and after the kick. The jump gives a direction from A that crosses the vertical line through the center.</p>
+          </div>
+        </div>
+        <details class="curveDetail">
+          <summary>How does this connect to the spinning triangle?</summary>
+          <p>A steady tide along the spin axis speeds up the spin and slows the vertical wobble. For tiny pushes, subtract the squared wobble rate from the squared spin rate and divide by three. That gives the strength of the tide.</p>
+          <p>We tried that shortcut in two simulations starting at strength 0.01. It gave 0.01000 for a steady tide and 0.01266 when a fourth body fell toward the triangle. The rates average over time while the tide changes. The detector above uses acceleration differences at one instant.</p>
+          <div class="readingLinks"><a class="textlink" href="#curve">See the original wobble ↑</a><a class="textlink" href="__REPO__/scripts/detector_period.py">Reproduce the comparison ↗</a></div>
+        </details>
+      </section>

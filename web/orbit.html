@@ -1,0 +1,491 @@
+    <section id="motion" aria-labelledby="curveTitle">
+      <!--__CURVE__-->
+      <!--__DETECTOR__-->
+      <div class="finding" id="firstRule">
+        <div class="findingText">
+          <p class="kicker">A prediction without a simulation</p>
+          <h2 id="finding">Predict the first lineup <em>without tracing the orbit.</em></h2>
+          <p>Drop three bodies from rest under Newtonian gravity, with BC longest, AC next and AB shortest. <strong>If B is at least as heavy as A, then A will be in the middle</strong> when they first line up, whatever C weighs.</p>
+          <p>We extend the <a href="__REPO__/docs/three-body-history.md">equal-mass result</a> to unequal masses and show <a href="__REPO__/docs/side-order.md">exactly where the guarantee ends</a>. If A is heavier, the same masses and side order can yield A in the middle, B in the middle, or a collision.</p>
+        </div>
+        <svg class="lineupSketch" viewBox="0 0 460 206" role="img" aria-labelledby="sketchTitle sketchDesc">
+          <title id="sketchTitle">From a triangle to a straight line</title>
+          <desc id="sketchDesc">BC is the longest side and AB the shortest. When B has at least the mass of A, the first lineup is B, A, C, with all three bodies distinct.</desc>
+          <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M32 145 136 23 141 145Z" fill="#dceee6" stroke="#65867f" stroke-width="2"/>
+            <path d="M32 145 136 23" stroke="#006c62" stroke-width="3"/>
+            <path d="M193 101H259m-9-8 9 8-9 8" stroke="#728584" stroke-width="2"/>
+            <path d="M294 99H432" stroke="#006c62" stroke-width="2.5"/>
+          </g>
+          <circle cx="352" cy="99" r="22" fill="#c7e8d9"/>
+          <g fill="#006c62"><circle cx="141" cy="145" r="9"/><circle cx="352" cy="99" r="9"/></g>
+          <g fill="#ac431d"><circle cx="32" cy="145" r="12"/><circle cx="294" cy="99" r="12"/></g>
+          <g fill="#655db0"><circle cx="136" cy="23" r="9"/><circle cx="432" cy="99" r="9"/></g>
+          <g text-anchor="middle" fill="currentColor">
+            <g font-size="19" font-weight="600">
+              <text x="164" y="151">A</text><text x="10" y="134">B</text><text x="110" y="28">C</text>
+              <text x="294" y="71">B</text><text x="352" y="71" fill="#006c62">A</text><text x="432" y="71">C</text>
+            </g>
+            <text x="225" y="80" font-size="23" fill="#006c62" font-family="Georgia,serif">m<tspan dy="5" font-size="14">B</tspan><tspan dy="-5"> ≥ m</tspan><tspan dy="5" font-size="14">A</tspan></text>
+            <g font-size="17" fill="#40595c"><text x="87" y="193">At release</text><text x="363" y="193">First lineup</text></g>
+          </g>
+        </svg>
+        <div class="findingLinks tryLinks" role="navigation" aria-label="Check the result">
+          <a class="action primary" href="#lineup">Test the rule ↓</a>
+          <a href="#simulation">3D orbit ↓</a>
+          <a href="docs/first-syzygy.pdf">Full paper ↗</a>
+        </div>
+      </div>
+      <div class="evidence tryLinks">
+        <p><a href="__REPO__/docs/lineup-certificate.md">Unique collision ↗</a> For masses 4, 1 and 1, exactly one starting offset in our 10<sup>−11</sup>-wide interval makes A and B collide at first lineup. Halve the error on either side and their separation falls to about a quarter.</p>
+        <p><a href="#response">Quantum limit ↓</a> For a Gaussian wave with equal springs, the best unit quadratic push gives a <strong>90.92%</strong> chance that C is closer to A than to B. It wins at every margin through four dimensions. In five, another push can win. <a href="#quantum">Try gravity ↓</a></p>
+      </div>
+      <!--__LINEUP__-->
+      <div class="orbitIntro waveHeading">
+        <div>
+          <p class="kicker">Explore the full motion</p>
+          <h2 id="title3d">Three bodies, <em>two arrows.</em></h2>
+        </div>
+        <p>Draw an arrow from C to A and one from C to B. Their difference gives the third side. Here you can give the bodies starting velocities, change their masses and turn the view in 3D.</p>
+      </div>
+      <div class="lab orbitLab" id="simulation">
+        <div class="stage">
+          <div class="space">
+            <canvas id="space" tabindex="0" role="img" aria-label="The paths of three gravitating bodies in space" aria-describedby="gesture viewHelp"></canvas>
+            <div class="viewBar">
+              <div class="views" role="group" aria-label="Camera presets">
+                <button data-view="home" aria-pressed="true">3D view</button>
+                <button data-view="above" aria-pressed="false">Down the axis</button>
+                <button data-view="face" aria-pressed="false">Face-on</button>
+                <button data-view="edge" aria-pressed="false">Edge-on</button>
+              </div>
+              <div class="zoom">
+                <button id="closer" aria-label="Zoom in" title="Zoom in">+</button>
+                <button id="farther" aria-label="Zoom out" title="Zoom out">−</button>
+              </div>
+            </div>
+            <span id="gesture">Drag to orbit · Pinch to zoom</span>
+          </div>
+          <div class="transport">
+            <button id="run3d" class="play" aria-label="Play orbit" title="Play orbit">
+              <svg class="playIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4 20 12 7 20z"/></svg>
+              <svg class="pauseIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+            </button>
+            <button id="restart3d" title="Replay from start" aria-label="Replay orbit">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3.5 10.5a8.6 8.6 0 1 1 1.8 7.2M3.5 4.5v6h6"/></svg>
+            </button>
+            <div class="timeline">
+              <input type="range" min="0" max="9" value="0" step="any" id="seek3d" aria-label="Orbit time">
+            </div>
+            <output class="mono time" id="time3d" for="seek3d" aria-live="off">t 0.00</output>
+            <select id="speed3d" aria-label="Orbit playback speed">
+              <option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option>
+            </select>
+          </div>
+        </div>
+        <aside class="orbitPanel" aria-label="Orbit and display controls">
+          <div class="bar"><h2 id="orbitName">Orbit</h2><button class="reset" id="restore3d">Reset</button></div>
+          <select id="scenario" aria-label="Choose an orbit"></select>
+          <fieldset class="layers">
+            <legend>Show</legend>
+            <label><input type="checkbox" id="triangle" checked>Triangle</label>
+            <label><input type="checkbox" id="plane" checked>Plane</label>
+            <label><input type="checkbox" id="trails" checked>Trails</label>
+            <label><input type="checkbox" id="past">Past triangles</label>
+            <label><input type="checkbox" id="line" checked>Gold line</label>
+            <label><input type="checkbox" id="labels" checked>Labels</label>
+          </fieldset>
+          <fieldset>
+            <legend>Follow</legend>
+            <div class="segment">
+              <label><input type="radio" name="follow" value="-1" checked><span>Center</span></label>
+              <label><input type="radio" name="follow" value="0"><span>A</span></label>
+              <label><input type="radio" name="follow" value="1"><span>B</span></label>
+              <label><input type="radio" name="follow" value="2"><span>C</span></label>
+            </div>
+          </fieldset>
+          <div class="meter">
+            <div class="bar"><h3 id="meterTitle">Gold line</h3><output class="mono" id="sweep" aria-live="off"></output></div>
+            <p id="lineStory"></p>
+            <div id="lineData">
+              <div><span>Turning speed</span><b id="turnSpeed"></b></div>
+              <div><span>Lower bound</span><b id="turnFloor"></b></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <p id="orbitWarning" role="alert" hidden></p>
+      <div class="caption orbitCaption"><span id="viewHelp">The cross marks the center of mass. Use the arrow keys to orbit and + or − to zoom when the scene has focus.</span><a href="#initial">Change masses &amp; motion ↓</a></div>
+      <p id="pushReturn" hidden><span id="pushOrigin"></span> <a id="pushBack" href="#response" class="textlink">Go back to the cloud ↓</a></p>
+
+      <details id="initial">
+        <summary>Starting positions, velocities and masses</summary>
+        <form id="inputs3d">
+          <p>Choose any three starting points and velocities in 3D. The axes stay fixed as the camera turns. The simulation uses dimensionless units with G = 1.</p>
+          <div id="stateInputs"></div>
+          <div class="actions">
+            <button class="action primary" type="submit">Run these values</button>
+            <button class="action" type="button" id="undo3d">Restore orbit preset</button>
+            <button class="action" type="button" id="trackCsv">Download current run</button>
+          </div>
+          <p id="formNote" role="status">The CSV includes position and velocity in the original frame for each body.</p>
+        </form>
+      </details>
+      <section class="analysis how" id="idea">
+        <div>
+          <p class="kicker">The common equation</p>
+          <h2>One energy for both models</h2>
+          <p>The lengths of the arrows give AC and BC. Subtract the arrows and take the length to get AB. With each mass and the gravitational constant set to one, the internal energy is</p>
+          <div class="hamiltonian" role="math" aria-label="H equals p squared plus q squared plus p dot q minus the sum of the three inverse distances">
+            <span>H = p² + q² + p · q</span> <span>− (1/AC + 1/BC + 1/AB)</span>
+          </div>
+          <p>Here <b>p</b> and <b>q</b> are the momenta of A and B in the center-of-mass frame. Their squares are squared lengths. C moves too, with momentum <b>−p − q</b>. That gives the dot product.</p>
+          <p>Classically, this energy gives velocities and forces. In quantum mechanics, each momentum becomes <b>−iℏ∇</b>, a derivative acting on a wave over the same two arrows.</p>
+          <a class="textlink" href="__REPO__/docs/triangle-wave.md">Derivation for any three masses ↗</a>
+        </div>
+        <div class="data shape">
+          <div class="bar"><h3>Side lengths</h3><span class="unit">Live · model units</span></div>
+          <svg id="sides" role="img" aria-label="Three side lengths over the simulated time. The vertical marker follows the player." viewBox="0 0 470 184"></svg>
+          <div class="sideLegend mono"><span>AB <b id="lenAB"></b></span><span>BC <b id="lenBC"></b></span><span>CA <b id="lenCA"></b></span></div>
+          <p class="fine">The arrows carry direction as well as length. Knowing only the lengths can leave two opposite spins looking identical.</p>
+        </div>
+      </section>
+      <!--__PUSH__-->
+      <!--__WAVE__-->
+      <section class="limit how" id="turning">
+        <div>
+          <p class="kicker">A prediction you can check</p>
+          <h2>The line turns one way.</h2>
+          <p>Imagine a level table through the center of mass. Its upright axis is the total angular momentum, which stays fixed under gravity. The moving plane cuts this table along the gold line.</p>
+          <p>Look down the axis. In a genuinely 3D orbit, the line turns counterclockwise. It can speed up and slow down, but it cannot reverse. The stronger the spin and the tighter the group, the higher its minimum speed.</p>
+          <div class="actions">
+            <button id="above3d" class="action primary">Watch from above</button>
+            <button id="pass3d" class="action">See a lineup</button>
+          </div>
+        </div>
+        <div class="data inset">
+          <h3>How fast must it turn?</h3>
+          <div class="simpleRule"><span>Speed ≥</span><span><span>4 × angular momentum</span><span>total mass × longest side²</span></span></div>
+          <p>Speed means radians per time unit. The rule uses the magnitude of angular momentum about the center of mass. It applies between collisions, with no outside forces.</p>
+          <p id="example3d"></p>
+          <div class="readingLinks"><a href="moving-plane.pdf" class="textlink">One-page argument ↗</a><a href="docs/precession.pdf" class="textlink">Sharp speed bound ↗</a></div>
+        </div>
+      </section>
+      <section class="limit how estimate" id="weigh" aria-labelledby="weighTitle">
+        <div>
+          <p class="kicker">Classical motion · Infer the masses</p>
+          <h2 id="weighTitle">What can three frames tell us?</h2>
+          <p>Hide the masses and velocities. Use only the first three sets of 3D positions and their times to estimate the masses, then predict the rest of the simulation.</p>
+          <p><strong>Sides</strong> tracks the arrows between bodies. <strong>Paths</strong> tracks each body and assumes the camera never accelerates.</p>
+          <label class="movingObserver"><input type="checkbox" id="accelerating"> Accelerate the camera</label>
+          <div class="actions">
+            <button id="weighSwap" class="action">Try the equilateral orbit</button>
+            <a href="#simulation" class="action">View this orbit ↑</a>
+          </div>
+          <p class="fine">This test uses simulated positions without measurement noise. Small position errors can distort the estimates. <a href="__REPO__/docs/weighing.md">Check the limits&nbsp;↗</a></p>
+        </div>
+        <div class="data" aria-live="polite">
+          <h3 id="weighName">Mass estimates</h3>
+          <table aria-label="Input masses and the two estimated mass triples">
+            <thead><tr><th scope="col">Body</th><th scope="col">Input</th><th scope="col">Sides</th><th scope="col">Paths</th></tr></thead>
+            <tbody id="estimates"></tbody>
+          </table>
+          <p class="fine" id="weighStory"></p>
+          <div id="forecastCheck" hidden>
+            <h3 id="forecastCount"></h3>
+            <div class="errors">
+              <span>Body position <b id="positionMiss"></b></span>
+              <span>Side length <b id="lengthMiss"></b></span>
+            </div>
+            <p class="fine">Maximum errors in model units using the masses from the sides. The later frames only score the prediction.</p>
+          </div>
+        </div>
+      </section>
+      <div class="nextLab">
+        <div><p class="kicker">A separate experiment</p><h2>What if you can only measure distances?</h2></div>
+        <a class="action" href="#spin">Try the spin experiment →</a>
+      </div>
+      <div class="tryLinks archivalLinks" role="navigation" aria-label="Other experiments">
+        <span class="kicker">Other experiments</span>
+        <div><a href="#weigh">Weigh bodies ↑</a><a href="#laser">The Moon ↓</a><a href="#jupiter">Jupiter ↓</a></div>
+      </div>
+      <details id="applications">
+        <summary>Earlier comparisons with astronomical observations</summary>
+      <section class="limit how" id="laser" aria-labelledby="laserTitle">
+        <div>
+          <p class="kicker">Experiment 1 · Predict the Moon</p>
+          <h2 id="laserTitle">Which orbit fits the measurements?</h2>
+          <p>A telescope in Grasse, France, timed laser pulses bouncing off the Moon. We checked three predictions against all 963 Grasse measurements in the <a href="https://polac.obspm.fr/llrdatae.html">2024 archive</a>.</p>
+          <fieldset class="laserStart">
+            <legend class="sr">When to initialize the Newtonian orbits from JPL</legend>
+            <div class="segment">
+              <label><input id="monthlyStart" type="radio" name="laserStart" checked><span>Restart monthly</span></label>
+              <label><input id="annualStart" type="radio" name="laserStart"><span>Start once on Jan 1</span></label>
+            </div>
+          </fieldset>
+          <table aria-label="Absolute range errors by model">
+            <thead><tr><th scope="col">Model</th><th scope="col">Median miss</th><th scope="col">This reading</th></tr></thead>
+            <tbody id="laserScores"></tbody>
+          </table>
+          <p id="laserVerdict"><span aria-live="polite"></span> <button id="showException">See an exception</button></p>
+          <p class="fine"><span id="laserScope"></span> All three range errors include our approximate light-time calculation and atmospheric correction. <a href="#planets">See what changes with ten bodies ↓</a></p>
+          <div class="readingLinks"><a href="__REPO__/docs/laser.md" class="textlink">Method and checks&nbsp;↗</a><button class="textlink" id="laserCsv">Download readings ↓</button></div>
+        </div>
+        <div class="laserPlayground">
+          <div class="stage controlled pulseStage">
+            <div class="reading">
+              <div class="bar"><span id="laserDate"></span><span id="laserIndex"></span></div>
+              <svg id="laserScene" viewBox="0 0 480 147" role="img" aria-label="A laser pulse travels from Grasse to a lunar reflector and returns. Schematic, with equal time for each leg.">
+                <defs>
+                  <radialGradient id="terra" cx=".81" cy=".34" r=".74"><stop stop-color="#74dccc"/><stop offset=".35" stop-color="#2f93ad"/><stop offset=".73" stop-color="#155277"/><stop offset="1" stop-color="#102a43"/></radialGradient>
+                  <radialGradient id="luna" cx=".24" cy=".25" r=".77"><stop stop-color="#fff6d6"/><stop offset=".55" stop-color="#ded6bf"/><stop offset="1" stop-color="#7e8192"/></radialGradient>
+                </defs>
+                <g fill="#b4cdd8" opacity=".5">
+                  <circle cx="105" cy="16" r="1"/><circle cx="150" cy="54" r=".8"/><circle cx="65" cy="23" r="1"/>
+                  <circle cx="16" cy="40" r="1.2"/><circle cx="295" cy="41" r="1"/><circle cx="249" cy="125" r=".7"/>
+                  <circle cx="341" cy="96" r=".9"/><circle cx="382" cy="9" r="1.2"/><circle cx="310" cy="130" r="1.1"/>
+                  <circle cx="202" cy="16" r=".9"/><circle cx="130" cy="118" r="1.2"/><circle cx="463" cy="30" r=".8"/>
+                </g>
+                <circle cx="43" cy="79" r="39" fill="url(#terra)" stroke="#75cde3"/>
+                <ellipse cx="43" cy="79" rx="18" ry="39" transform="rotate(18 43 79)" fill="none" stroke="#b5f2f040"/>
+                <path d="M7 66q30 26 72 25M24 46q24 21 56 20M6 91q26 18 54 21" fill="none" stroke="#b5f2f040"/>
+                <circle cx="438" cy="79" r="21" fill="url(#luna)"/>
+                <g fill="#78778346"><circle cx="448" cy="71" r="5"/><circle cx="433" cy="85" r="4"/><circle cx="431" cy="70" r="2.2"/></g>
+                <g fill="none" stroke="#79e4ce">
+                  <path d="M82 79H417" stroke-dasharray="3 5" opacity=".7"/>
+                  <path d="M222 67h37m-6-4 6 4-6 4M259 91h-37m6-4-6 4 6 4" opacity=".85"/>
+                </g>
+                <circle cx="82" cy="79" r="3.2" fill="white"/><circle cx="417" cy="79" r="3.2" fill="white"/>
+                <g id="lightSpot"><circle r="10" fill="#77ffdd55"/><circle r="4.5" fill="#94ffde"/></g>
+                <text x="43" y="140" text-anchor="middle">Grasse</text>
+                <text x="438" y="121" text-anchor="middle" id="reflector"></text>
+              </svg>
+              <div class="bar measured">
+                <div><span>Round trip</span><strong id="flightTime"></strong></div>
+                <div><span>Measured range</span><strong id="laserRange"></strong></div>
+              </div>
+              <p>Each reading combines many pulses. Range is half the distance light travels in that time. Replay uses the recorded time and a drawing with distances shortened.</p>
+            </div>
+            <div class="transport">
+              <button class="pairPlay" id="pulsePlay">Replay pulse</button>
+              <button id="previousLaser" aria-label="Previous laser reading">‹</button>
+              <div class="timeline"><input id="laserSeek" type="range" min="1" step="1" aria-label="Laser reading"></div>
+              <button id="nextLaser" aria-label="Next laser reading">›</button>
+            </div>
+          </div>
+          <div class="allowance">
+            <label for="missAllowance">What if each miss is off by up to <strong id="allowanceValue">10 m</strong>?</label>
+            <input id="missAllowance" type="range" min="0" max="120" step="1" value="10" aria-label="Hypothetical uncertainty in each absolute miss, in metres" aria-describedby="guarantee">
+            <p class="fine" id="guarantee" aria-live="polite"></p>
+            <p class="fine">One miss could grow while the other shrinks. Only a lead larger than twice the allowance is safe.</p>
+          </div>
+        </div>
+      </section>
+      <section class="limit how" id="planets" aria-labelledby="planetTitle">
+        <div>
+          <p class="kicker">Two telescopes · 2024</p>
+          <h2 id="planetTitle">Which forces close the gap?</h2>
+          <p>Start with the Sun, Earth and Moon. Add the other seven planets, then Earth’s bulge, relativity and the Moon’s uneven gravity as it turns. Each “+” row keeps the previous changes.</p>
+          <div class="stationInputs">
+            <label>Observatory
+              <select id="stationChoice"><option>Grasse</option><option>Apache Point</option></select>
+            </label>
+            <label>Starting orbit
+              <select id="orbitSource"><option value="de440">JPL DE440</option><option value="inpop21a">INPOP21a</option></select>
+            </label>
+          </div>
+          <fieldset>
+            <legend class="sr">When to restart the ten-body calculation</legend>
+            <div class="segment">
+              <label><input type="radio" name="planetStart" id="planetMonthly" checked><span>Restart monthly</span></label>
+              <label><input type="radio" name="planetStart" id="planetAnnual"><span>Start once on Jan 1</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="data">
+          <h3 id="stationTitle"></h3>
+          <table aria-label="Absolute errors in measured range">
+            <thead><tr><th scope="col">Model</th><th scope="col">Median miss</th><th scope="col">95th percentile</th></tr></thead>
+            <tbody id="planetScores"></tbody>
+          </table>
+          <p class="fine"><strong>Can we skip 21 pairs?</strong> Let each added planet interact only with the Sun, Earth and Moon. Keep the detailed corrections within the original trio.</p>
+          <p id="pairResult" aria-live="polite"></p>
+          <div class="gapStats">
+            <span>Largest range gap<b id="maxRange"></b></span>
+            <span>Largest 3D gap<b id="maxSpace"></b></span>
+          </div>
+          <p class="fine" id="gapScope"></p>
+        </div>
+        <div class="planetNotes">
+          <p class="fine">The starting orbit supplies positions, velocities and gravity constants. Every model uses the same approximate telescope and timing calculation. Similar misses along one line of sight can hide a larger difference in space.</p>
+          <p class="fine">With point masses alone, skipping the 21 pairs between added planets changes the Earth–Moon vector by <strong>less than 4 µm on day one</strong> for all 24 monthly starts. <a href="__REPO__/docs/omission.md">Check the bound ↗</a></p>
+          <div class="readingLinks">
+            <a class="textlink" href="lunar-forecast.pdf">One-page results ↗</a>
+            <a class="textlink" href="__REPO__/docs/planets.md">How it works ↗</a>
+            <a class="textlink" href="__REPO__/examples/lunar-ranges.csv">All 1,094 readings ↗</a>
+            <a class="textlink" href="#moon">Try one planet at a time ↓</a>
+          </div>
+        </div>
+      </section>
+      <section class="limit how" id="moon">
+        <div>
+          <p class="kicker">Orbit replay · January 2025</p>
+          <h2>What does the Sun change?</h2>
+          <p>Start with JPL’s January 1 positions and velocities. Predict the Moon’s position relative to Earth for 30 days from that single start. The Sun pulls on both bodies by slightly different amounts.</p>
+          <h3 id="moonDate">Distance from JPL on January 31</h3>
+          <div class="errors">
+            <span>Earth + Moon <b id="twoError"></b></span>
+            <span>With the Sun <b id="threeError"></b></span>
+          </div>
+          <div class="datePicks" role="group" aria-label="Check a prediction date">
+            <button data-day="0">Jan 1</button><button data-day="7">Jan 8</button>
+            <button data-day="14">Jan 15</button><button data-day="30">Jan 31</button>
+          </div>
+          <label class="planetOption" for="extraPlanet">Change the three-body prediction
+            <select id="extraPlanet">
+              <optgroup label="Add just one planet">
+                <option>Mercury</option><option>Venus</option><option>Mars</option><option>Jupiter</option>
+                <option>Saturn</option><option>Uranus</option><option>Neptune</option>
+              </optgroup>
+              <optgroup label="All seven other planets">
+                <option value="planets">Ten point masses</option>
+                <option value="earth">Also Earth’s bulge</option>
+                <option value="gr">Also relativity</option>
+                <option value="full">Also the Moon’s shape · 45 pairs</option>
+                <option value="reduced" selected>Simplified model · 24 pairs</option>
+              </optgroup>
+            </select>
+          </label>
+          <div class="gapStats">
+            <span>Shift from three bodies<b id="planetShift"></b></span>
+            <span>Gap to JPL<b id="planetError"></b></span>
+          </div>
+          <p class="fine">Choose <strong>Gap to JPL</strong> to magnify the selected model’s daily 3D offsets from <a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a>. The scale changes with the model. The <a href="#laser">laser tests</a> compare predictions with measurements.</p>
+          <a class="textlink" href="__REPO__/docs/moon.md">Check the inputs and results&nbsp;↗</a>
+        </div>
+        <div class="stage controlled">
+          <div class="space lunar">
+            <canvas id="moonSky" tabindex="0" role="img" aria-label="Predicted lunar orbits with and without solar gravity. Drag to rotate or use the arrow keys."></canvas>
+            <div class="viewBar">
+              <div class="views" role="group" aria-label="Moon camera">
+                <button id="earthView" aria-pressed="true">Earth view</button>
+                <button id="moonView" aria-pressed="false">Moon close-up</button>
+                <button id="residualView" aria-pressed="false">Gap to JPL</button>
+              </div>
+            </div>
+            <div class="moonLegend" id="orbitLegend"><span>● With Sun</span><span>○ Without Sun</span><span>· JPL daily</span></div>
+            <div class="moonLegend" id="offsetLegend" hidden></div>
+          </div>
+          <div class="transport">
+            <button id="lunarPlay" class="pairPlay">Play month</button>
+            <div class="timeline"><input type="range" min="0" max="30" step="1" value="30" id="lunarSeek" aria-label="Days since January 1, 2025"></div>
+            <output id="lunarDay" class="mono time" for="lunarSeek" aria-live="off">Jan 31</output>
+          </div>
+        </div>
+      </section>
+      <section class="limit how" id="jupiter" aria-labelledby="jupiterTitle">
+        <div>
+          <p class="kicker">Experiment 2 · Jupiter</p>
+          <h2 id="jupiterTitle">Can two moons share one pull?</h2>
+          <p>When Io and Europa cross in the sky, telescopes can measure how far apart their centers appear. Try predicting that separation with Jupiter, its four largest moons and the Sun.</p>
+          <p>Six bodies make 15 pairs. Keep the 12 touching Jupiter, Io or Europa. Now Ganymede and Callisto miss the Sun’s pull. Choose <strong>Share Sun</strong> to give both moons a scaled copy of Jupiter’s solar acceleration.</p>
+          <table id="skyTable" aria-label="Sky errors in milliarcseconds for 100 observations">
+            <thead><tr><th scope="col">Model</th><th scope="col">Median miss</th><th scope="col">Worst gap to all 15</th></tr></thead>
+            <tbody id="skyScores"></tbody>
+          </table>
+          <p class="fine">The median compares each model with <a href="https://nsdb.imcce.fr/obsphe/obsphe-en/Jmu/phemu15-astrom.html">100 measured offsets</a> on 39 dates. The last column compares predictions. One mas is a milliarcsecond, a tiny angle.</p>
+          <p class="fine">Each month starts from JPL data. The catalogue derives positions from light curves. Small score differences cannot rank the orbits. Simply copying Jupiter’s pull also gives 51.47 mas.</p>
+          <div class="readingLinks">
+            <a class="textlink" href="shared-gravity.pdf">One-page proof ↗</a>
+            <a class="textlink" href="__REPO__/docs/jupiter.md">Inputs and checks ↗</a>
+            <a class="textlink" href="__REPO__/docs/shared-gravity-history.md">What was already known? ↗</a>
+          </div>
+        </div>
+        <div class="skyLab">
+          <label class="sr" for="skyEvent">Observation number, UTC date and observatory code</label>
+          <div class="eventChooser">
+            <button id="skyBack" aria-label="Previous observation">‹</button>
+            <select id="skyEvent"></select>
+            <button id="skyNext" aria-label="Next observation">›</button>
+          </div>
+          <fieldset>
+            <legend class="sr">Choose which forces to calculate</legend>
+            <div class="segment">
+              <label><input type="radio" name="skyMode" value="twelve" id="dropSolar"><span>Drop 3 pairs</span></label>
+              <label><input type="radio" name="skyMode" value="minimax" id="shareSolar" checked><span>Share Sun</span></label>
+              <label><input type="radio" name="skyMode" value="six" id="allSolar"><span>All 15</span></label>
+            </div>
+          </fieldset>
+          <div class="stage controlled" id="skyStage">
+            <div class="bar">
+              <strong id="skyOrder"></strong>
+              <time id="skyTime"></time>
+            </div>
+            <svg id="pairSky" viewBox="0 0 480 260" role="img" aria-label="Io and Europa projected on the sky. The dashed circle at time zero marks the measured foreground position.">
+              <defs>
+                <radialGradient id="ioShade" cx="36%" cy="29%" r="77%">
+                  <stop stop-color="#ffe9a6"/><stop offset=".56" stop-color="#eab352"/><stop offset=".87" stop-color="#a76025"/><stop offset="1" stop-color="#522d24"/>
+                </radialGradient>
+                <radialGradient id="iceShade" cx="35%" cy="28%" r="77%">
+                  <stop stop-color="#fff9e7"/><stop offset=".63" stop-color="#d0dfe4"/><stop offset=".88" stop-color="#8ca5b7"/><stop offset="1" stop-color="#35495d"/>
+                </radialGradient>
+                <clipPath id="roundMoon"><circle r="50"/></clipPath>
+                <g id="ioDisk" clip-path="url(#roundMoon)">
+                  <circle r="50" fill="url(#ioShade)"/>
+                  <path d="M-54-9L-34-7-24-24-5-17 8-28 25-12 42-10 34-23 9-41-30-39Z M-27 43L-25 27-5 13 16 22 38 10 44 23 9 40-5 33Z" fill="#ab4921" opacity=".25"/>
+                  <path d="M-49 7Q-25 19-9-1T45 8M-26-42Q-8-31 11-38M-9 48Q8 30 35 39" fill="none" stroke="#ffe293" opacity=".45" stroke-width="4"/>
+                  <g fill="#6a371e" opacity=".65"><circle cx="-24" cy="-16" r="3.8"/><circle cx="19" cy="9" r="6"/><circle cx="30" cy="-19" r="2"/><circle cx="-14" cy="26" r="2.5"/><circle cx="10" cy="-34" r="3.2"/></g>
+                </g>
+                <g id="europaDisk" clip-path="url(#roundMoon)">
+                  <circle r="50" fill="url(#iceShade)"/>
+                  <g fill="none" stroke="#8f5940" opacity=".58" stroke-width="1.1">
+                    <path d="M-36-47Q-20-23 0-16L27-8 49 24M-44-22Q-6-4 7 20L45 43M-30 45Q-1 25 2-2T12-51M24-49Q42-12 4 19L-10 52"/>
+                    <path d="M-50 22L-23 12-10 13 33-34M-42-41Q-31 12-9 24L25 45M-45 33L-18 24-9 27 14 21 51-1M-46-10L-26-10 4 7 37 1 50-8" stroke-width=".6"/>
+                  </g>
+                </g>
+              </defs>
+              <g id="starDots"></g>
+              <path id="skyTrack" fill="none" stroke="#dfecee" stroke-opacity=".55" stroke-dasharray="3 5"/>
+              <use id="skyRear" href="#ioDisk"/>
+              <use id="skyFront" href="#europaDisk"/>
+              <g id="skyObserved" fill="none" stroke="#76ffdb" stroke-width="2">
+                <circle id="skyRing" stroke-dasharray="5 4"/>
+                <path id="skyDelta" stroke="#172935" stroke-width="1.5"/>
+                <path d="M-6 0H6M0-6V6" stroke="#112531" stroke-width="5"/>
+                <path d="M-6 0H6M0-6V6"/>
+              </g>
+              <circle id="skyDot" r="4" fill="white" stroke="#122c38" stroke-width="2"/>
+              <g fill="#bed3da" font-size="13">
+                <text x="18" y="23">N ↑</text>
+                <path id="skyScale" stroke="currentColor" fill="none"/>
+                <text id="skyScaleText" x="18" y="236">250 mas</text>
+              </g>
+            </svg>
+            <div class="skyKey"><span>● Predicted center</span><span id="skyLegend">◌ Measured at 0 s</span></div>
+            <div class="transport">
+              <button id="skyPlay" class="pairPlay">Play 4 min</button>
+              <div class="timeline">
+                <input type="range" min="-120" max="120" step="1" value="0" id="skySeek" aria-label="Seconds from the observation">
+              </div>
+              <output id="skySecond" class="mono" for="skySeek" aria-live="off"></output>
+              <button id="skyZero" title="Jump to observation">Compare</button>
+            </div>
+          </div>
+          <p class="fine" id="skyMiss" aria-live="polite"></p>
+          <details id="sharedRule">
+            <summary>How good can one pull be?</summary>
+            <p class="fine">Draw a ball around the moons. Let <i>r</i> be its radius divided by the distance from its center to the Sun. For any multiple of the central pull, the worst relative error occurs at the nearest or farthest point. Pólya’s 1950 rule for numbers balances those two errors.</p>
+            <div class="bar"><label for="skyRadius">Radius as a share of distance</label><output id="radiusValue" for="skyRadius"></output></div>
+            <input id="skyRadius" type="range" min="0" max=".9" step=".000001" value=".25">
+            <p class="fine">Divide the pull at the center by <strong>1 + r²</strong> to use <strong id="sharedFraction"></strong> of it.</p>
+            <div class="gapStats" role="group" aria-label="Worst relative acceleration error">
+              <span>Copy center · worst error<b id="centerWorst"></b></span>
+              <span>Scale pull · worst error<b id="sharedWorst"></b></span>
+            </div>
+            <button id="jupiterSize" class="textlink">Try Jupiter’s widest start</button>
+            <p class="fine">This bounds one source’s acceleration at an instant. An orbit can drift over time. The slider changes the example only.</p>
+          </details>
+        </div>
+      </section>
+      </details>
+    </section>

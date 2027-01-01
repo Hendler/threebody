@@ -1,0 +1,124 @@
+      <section id="curve" aria-labelledby="curveTitle">
+        <div class="curveIntro">
+          <div>
+            <p class="kicker">Three-body problem &nbsp; / &nbsp; Simulation</p>
+            <h1 id="curveTitle">Three bodies.<br><em>Two arrows.</em></h1>
+          </div>
+          <div class="curveLead">
+            <p id="curveFinding">When three bodies spin in an equilateral triangle, a tiny upward push on one corner makes it <strong>bob once per turn.</strong></p>
+            <p class="curveScore">0.1% push · 1,000 km sides · 64 steps · <b>0.29 mm miss</b></p>
+            <a class="textlink detectorJump" href="#detector">Use the triangle to find a hidden mass ↓</a>
+          </div>
+        </div>
+        <section id="curveProof" aria-label="Formula and proof for a small upward push">
+          <div>
+            <h2 class="kicker">The small-push formula</h2>
+            <div class="curveEquation"><math display="block" aria-label="Height at time t is approximately the upward speed divided by the spin rate, times the sine of the spin rate times t.">
+              <mi>z</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>≈</mo>
+              <mfrac><mi>u</mi><mi>ω</mi></mfrac><mspace width="0.2em"></mspace><mi>sin</mi><mo>(</mo><mi>ω</mi><mi>t</mi><mo>)</mo>
+            </math></div>
+            <p>Push one corner up at speed <i>u</i>. At time <i>t</i>, its height relative to another corner is <i>z</i>. This wave repeats once per turn at spin rate <i>ω</i>.</p>
+          </div>
+          <div>
+            <h2 class="kicker">The short proof</h2>
+            <div class="curveEquation"><math display="block" aria-label="The relative vertical acceleration equals minus G times total mass divided by side length cubed, times height. This equals minus the spin rate squared times height.">
+              <msup><mi>z</mi><mo>″</mo></msup><mo>=</mo><mo>−</mo>
+              <mfrac><mrow><mi>G</mi><mi>M</mi></mrow><msup><mi>L</mi><mn>3</mn></msup></mfrac><mspace width="0.15em"></mspace><mi>z</mi>
+              <mo>=</mo><mo>−</mo><msup><mi>ω</mi><mn>2</mn></msup><mi>z</mi>
+            </math></div>
+            <p>A lift <i>z</i> changes a side of length <i>L</i> to <math><msqrt><mrow><msup><mi>L</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></msqrt></math>. Ignore the tiny <i>z</i>² term and the sides stay equal. Gravity then pulls back with the same force per unit mass and distance in every direction, so the bob and spin share a frequency. <i>M</i> is total mass and <i>G</i> is the gravitational constant.</p>
+          </div>
+          <div>
+            <h2 class="kicker">The solver’s error bound</h2>
+            <div class="curveEquation"><math display="block" aria-label="Error is at most a constant for the chosen time span times the nudge squared times the step size to the fourth power.">
+              <mi>E</mi><mo>≤</mo><msub><mi>C</mi><mi>T</mi></msub><msup><mi>δ</mi><mn>2</mn></msup><msup><mi>h</mi><mn>4</mn></msup>
+            </math></div>
+            <p>Matching the spin captures the whole first-order wobble. For a fixed time span <i>T</i>, <i>C</i><sub>T</sub> is constant. Keep the step size <i>h</i> fixed and halving a small push <i>δ</i> cuts the error bound by four.</p>
+            <a class="textlink" href="__REPO__/docs/spinning-triangle.md">Full proof and solver equations ↗</a>
+          </div>
+        </section>
+        <div class="lab curveLab">
+          <div class="stage">
+            <div class="space">
+              <canvas id="curveSpace" tabindex="0" role="img" aria-label="Three equal masses in a spinning triangle. Drag or use arrow keys to rotate the computed orbit."></canvas>
+              <div class="curveOverlay"><span id="curveScale"></span><span>Drag to rotate</span></div>
+              <div id="curveLegend" class="curveLegend" hidden><span>A &nbsp;Star</span><span>B &nbsp;Planet</span><span>C &nbsp;Moon</span></div>
+            </div>
+            <div class="transport">
+              <button id="curvePlay" class="play" aria-label="Play orbit" title="Play orbit">
+                <svg class="playIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4 20 12 7 20z"/></svg>
+                <svg class="pauseIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+              </button>
+              <button id="curveZero" class="clockLink">Start</button>
+              <input id="curveSeek" type="range" min="0" max="1" step="any" value="1" aria-label="Orbit playback">
+              <output class="mono" id="curveTime" for="curveSeek" aria-live="off"></output>
+            </div>
+          </div>
+          <aside class="waveControls curveTools" aria-label="Orbit comparison">
+            <div class="bar"><h2>Test the forecast</h2><button class="reset" id="curveReset">Reset</button></div>
+            <fieldset>
+              <legend class="curveMode">System</legend>
+              <div class="segment">
+                <label><input id="curveTriple" type="radio" name="curveSystem" checked><span>Equal masses</span></label>
+                <label><input id="curveMoon" type="radio" name="curveSystem"><span>Star + planet + moon</span></label>
+              </div>
+            </fieldset>
+            <div class="curveChoices">
+              <label id="curveNudgeLabel">Upward nudge
+                <select id="curveNudge">
+                  <option value="0.001">0.1% of speed</option>
+                  <option value="0.002">0.2% of speed</option>
+                  <option value="0.005">0.5% of speed</option>
+                  <option value="0.01">1% of speed</option>
+                  <option value="0.1">10% of speed</option>
+                </select>
+              </label>
+              <label id="curveOrbitLabel" hidden>Starting shape
+                <select id="curveOrbit">
+                  <option value="0">Circular</option>
+                  <option value="0.0001">Barely oval</option>
+                  <option value="0.001">Slightly oval</option>
+                  <option value="0.3">Elongated</option>
+                </select>
+              </label>
+              <label>Steps
+                <select id="curveSteps"><option>32</option><option selected>64</option><option>128</option><option>256</option></select>
+              </label>
+            </div>
+            <label class="traceSwitch" id="curveRateLabel"><input type="checkbox" id="curveRate">Overestimate spin by 1%</label>
+            <div aria-live="polite" aria-atomic="true">
+              <table class="curveTable">
+                <caption>Relative position error at the finish</caption>
+                <tbody>
+                  <tr><th scope="row">Our spin estimate</th><td id="curveSpin"></td></tr>
+                  <tr><th scope="row">Sixth-order Hermite</th><td id="curveSixth"></td></tr>
+                  <tr><th scope="row">Local curve fit</th><td id="curveFitted"></td></tr>
+                  <tr><th scope="row">Fourth-order Hermite</th><td id="curveFourth"></td></tr>
+                  <tr><th scope="row">Kepler split <small>(SABA3)</small></th><td id="curveKepler"></td></tr>
+                </tbody>
+              </table>
+              <p id="curveVerdict"></p><p id="curveWork" class="fine"></p>
+            </div>
+            <div class="curveOptions">
+              <label class="traceSwitch" id="curveZoomLabel" hidden><input type="checkbox" id="curveZoom" checked>Zoom moon</label>
+              <label class="traceSwitch"><input type="checkbox" id="curveSides" checked>Triangle</label>
+              <label class="traceSwitch"><input type="checkbox" id="curvePlane">Plane</label>
+            </div>
+          </aside>
+        </div>
+        <div class="caption curveFoot">
+          <span id="curveCaption"></span>
+          <button class="textlink" id="curveCsv">Download path ↓</button>
+        </div>
+        <details id="curveDetails" class="curveDetail">
+          <summary>What does the error mean, and when does the fit work?</summary>
+          <p><strong>Equal masses.</strong> Start with a spinning triangle 1,000 km on each side. Give A an upward speed, measured as a percentage of its speed relative to B. We check all three arrows after the time an undisturbed triangle takes to turn once. The table shows the largest distance between a predicted arrow tip and its reference tip. A vertical lift hardly changes the lengths at first. That’s why the starting spin is a good guide. Double a small nudge and our error grows about fourfold. Try overestimating the spin to see how much knowing that rate matters.</p>
+          <p><strong>Why three is special.</strong> In a spinning equilateral triangle, every tiny up-and-down motion has the same rhythm as the spin. Our rule follows that rhythm exactly to first order. This works for every vertical push only when all pairs are equally far apart. Four different points in a plane can’t do that.</p>
+          <p><strong>Star, planet and moon.</strong> We measure the moon’s position relative to the planet after one nominal orbit. Its tilted orbit has a 1,000 km semimajor axis. The choices set its initial eccentricity to 0, 0.0001, 0.001 or 0.3. The star perturbs even the circular start. Splitting the motion into two simpler orbits works particularly well here.</p>
+          <p><strong>How it works.</strong> Keep two arrows, their velocities and the motion of the center of mass. The last side closes the triangle. We estimate how the pulls will turn using the masses and the starting size of the orbit. After launch, one gravity calculation per step corrects the predicted positions. This version of Numerov’s method uses three recent pulls. The local curve fit estimates each turn separately using the rate of change of gravity.</p>
+          <p><strong>Checking the answer.</strong> The reference follows three ideal point masses with Newtonian gravity using 60-digit arithmetic. The error measures how well we solve those equations. It cannot tell you how close a forecast is to the real Moon. Python supplies the reference and the Hermite and Kepler comparisons. Your browser recomputes both fits.</p>
+          <p><strong>Different costs.</strong> At 64 steps we calculate gravity 67 times including launch and the final velocity. Sixth-order Hermite also uses 67 samples, plus the rate of change of gravity each time. The local fit and fourth-order Hermite use 65 such samples. The Kepler method corrects two separate orbits. We cap the number of corrections at the step count. These operations take different amounts of time.</p>
+          <div class="readingLinks"><a href="__REPO__/docs/spinning-triangle.md" class="textlink">Triangle result ↗</a><a href="__REPO__/docs/kepler-comparison.md" class="textlink">Kepler comparison ↗</a><a href="__REPO__/scripts/curve_lab.py" class="textlink">Check the numbers ↗</a><a href="__REPO__/docs/gap.md" class="textlink">Tiny gravity differences ↗</a></div>
+        </details>
+        <div class="curveNav"><a href="#simulation">Set your own orbit ↓</a><a href="#firstRule">Predict a lineup ↓</a><a href="#response">Try quantum motion ↓</a></div>
+      </section>
