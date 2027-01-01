@@ -25,16 +25,18 @@ function startLab(config) {
     const spin=destination && el("spin").contains(destination);
     el("spin").hidden=!spin;
     el("motion").hidden=!!spin;
-    el("ideaLink").href=spin ? "#readings" : "#idea";
+    el("ideaLink").href=spin ? "#readings" : "#curveDetails";
+    if (destination===el("curveDetails")) destination.open=true;
     el("otherLab").href=spin ? "#simulation" : "#spin";
     el("otherLab").textContent=spin ? "3D orbit" : "Spin experiment";
-    document.querySelector(".skip").href=spin ? "#experiment" : "#simulation";
+    document.querySelector(".skip").href=spin ? "#experiment" : "#curveSpace";
     if (spin && !spinReady) {boot(config);spinReady=true;}
     if (!spin && !orbitReady) {
       try {
         const wave=waveLab(config.wave);
         const tryPush=motionLab(config.orbits,wave);
         wave.connect(tryPush);
+        curveLab(config.curve);
         lineupLab();
         responseLab(tryPush);
         orbitReady=true;

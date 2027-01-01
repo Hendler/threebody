@@ -1,3 +1,6 @@
+import OrbitStep
+import Curve
+import Tide
 import Audit
 import OneBit
 import Spin
@@ -98,3 +101,23 @@ import Focus
 #print axioms PairMotion.Audit.fourMoment
 #print axioms PairMotion.Audit.injectiveStep
 #print axioms PairMotion.Audit.separation
+
+#print axioms PairMotion.Tide.polarization
+#print axioms PairMotion.Tide.symmetric
+#print axioms PairMotion.Tide.blend
+#print axioms PairMotion.Tide.constants
+#print axioms PairMotion.Tide.rayMaximum
+#print axioms PairMotion.Tide.twoBound
+#print axioms PairMotion.Tide.otherBlend
+
+#print axioms PairMotion.Curve.curvature
+#print axioms PairMotion.Curve.vertical
+#print axioms PairMotion.Curve.oscillator
+#print axioms PairMotion.Curve.bestFit
+
+#print axioms PairMotion.OrbitStep.residual
+#print axioms PairMotion.OrbitStep.harmonic
+#print axioms PairMotion.OrbitStep.offset
+#print axioms PairMotion.OrbitStep.shiftedStep
+#print axioms PairMotion.OrbitStep.reconstruct
+#print axioms PairMotion.OrbitStep.launchDefect

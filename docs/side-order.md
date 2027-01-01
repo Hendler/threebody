@@ -8,7 +8,7 @@ $$
 
 **Look at the mass opposite the middle-length side.** If $B$ is at least as heavy as $A$, then $BC$ stays longest and **$A$ sits in the middle at the first lineup**. If $B$ is at least as heavy as $C$, then $AB$ stays shortest. Each test is sharp as a guarantee over all triangles with this initial ranking.
 
-[Interactive experiment](https://hendler.github.io/threebody/#lineup) · [One page](../academic_paper.pdf) · [Collision bracket](lineup-certificate.md) · [Angle test and two reversals](shape-order.md) · [Lean scope](../formal/README.md)
+[Interactive experiment](https://hendler.github.io/threebody/#lineup) · [One page](first-lineup.pdf) · [Collision bracket](lineup-certificate.md) · [Angle test and two reversals](shape-order.md) · [Lean scope](../formal/README.md)
 
 ## Theorem
 

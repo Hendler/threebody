@@ -5,6 +5,7 @@ from dataclasses import asdict
 import json
 from pathlib import Path
 
+import curve_lab
 import camera_clock as camera
 import laser_check as laser
 import perfect_spin as perfect
@@ -33,7 +34,7 @@ def configuration():
     jupiter = json.loads(jupiter_check.RESULTS.read_text(encoding="utf-8"))
     for event in jupiter["events"]:
         event["forecasts"] = {k: event["forecasts"][k] for k in jupiter_check.PLAYBACK}
-    return {"orbits": triangle.presets(), "wave": triangle_wave.configuration(),
+    return {"curve": curve_lab.configuration(), "orbits": triangle.presets(), "wave": triangle_wave.configuration(),
             "january": {"initial": initial, "check": check, "residuals": solar["january"]},
             "stations": solar["stations"],
             "jupiter": jupiter,
@@ -50,16 +51,17 @@ def render():
     data = configuration()
     parts = {
         "<!--__ORBIT__-->": (WEB / "orbit.html").read_text(encoding="utf-8"),
+        "<!--__CURVE__-->": (WEB / "curve.html").read_text(encoding="utf-8"),
         "<!--__LINEUP__-->": (WEB / "lineup.html").read_text(encoding="utf-8"),
         "<!--__PUSH__-->": (WEB / "response.html").read_text(encoding="utf-8"),
         "<!--__WAVE__-->": (WEB / "wave.html").read_text(encoding="utf-8"),
         "/*__STYLE__*/": "\n".join((WEB / name).read_text(encoding="utf-8")
-                                  for name in ("style.css", "orbit.css", "wave.css")),
+                                  for name in ("style.css", "orbit.css", "wave.css", "curve.css")),
         "/*__PHYSICS__*/": "\n".join((WEB / name).read_text(encoding="utf-8")
                                     for name in ("physics.js", "triangle.js", "triangleWave.js", "springs.js")),
         "/*__APP__*/": "\n".join((WEB / script).read_text(encoding="utf-8")
                                 for script in ("view.js", "charts.js", "playback.js", "camera.js",
-                                               "app.js", "scene.js", "lineup.js", "moon.js", "laser.js", "planets.js",
+                                               "app.js", "scene.js", "spin-step.js", "curve.js", "lineup.js", "moon.js", "laser.js", "planets.js",
                                                "jupiter.js", "wave.js", "response.js", "orbit.js")),
         "/*__CONFIG__*/": json.dumps(data, separators=(",", ":"), allow_nan=False),
         "__JERK__": f"{data['jerk']:g}",

@@ -4,9 +4,21 @@ Run `just proof` at the repository root using `just` and Lean 4.37.1 (pinned in 
 
 [Check.lean](Check.lean) prints the kernel axiom dependencies of each main theorem. Expected output contains only `propext`, `Classical.choice` and `Quot.sound`. The proofs are generic over algebraic structures, including linearly ordered fields with the indicated instances. They apply in particular to real coordinates.
 
+## One new gravity evaluation per step
+
+[OrbitStep.lean](OrbitStep.lean) checks the algebra of the [shifted Numerov recurrence](../docs/spinning-triangle.md). The three-sample forecast has an error equal to the change in oscillator residual. It reproduces a sinusoid plus a constant. With harmonic positions and the specified weight identity, the shifted update and reconstruction give the exact next position. `launchDefect` factors the leading first-step error coefficient for a vertical mode. These checks leave the oscillator relation, Taylor expansions, velocity recovery, convergence, geometry and experiments as separate arguments.
+
+## Fitting a turning pull
+
+[Curve.lean](Curve.lean) checks four algebraic steps for the [spinning triangle](../docs/spinning-triangle.md). `curvature` checks the contraction after differentiating the force. `bestFit` proves strict minimization of the squared mismatch. `vertical` gives the quadratic change of a dot product under normal perturbations, and `oscillator` reduces the difference of the vertical accelerations to the common oscillator given equal coefficients. The variational equation, exact integration identities, numerical order and benchmark are outside the Lean proof.
+
+## Tiny differences between large pulls
+
+[Tide.lean](Tide.lean) checks the algebra behind the [symmetric formula](../docs/symmetric-tide.md). `polarization`, `symmetric` and `blend` recover the force difference component by component. `constants`, `rayMaximum` and `twoBound` support the factor-of-two bound. `otherBlend` gives an explicit polynomial counterexample to that bound for every other fixed weight. The proof still requires geometric norm identities and nonzero denominators. These checks do not establish floating-point accuracy or the order of the [fitted orbit solver](../docs/fitted-orbit.md).
+
 ## First lineup
 
-[One page](../academic_paper.pdf) · [Mass proof](../docs/side-order.md) · [Angle proof](../docs/shape-order.md) · [Numerical enclosure](../docs/lineup-certificate.md)
+[One page](../docs/first-lineup.pdf) · [Mass proof](../docs/side-order.md) · [Angle proof](../docs/shape-order.md) · [Numerical enclosure](../docs/lineup-certificate.md)
 
 [Lineup.lean](Lineup.lean) checks the following steps of the argument.
 

@@ -10,7 +10,7 @@ $$
 $$
 
 The bracket has width $10^{-11}$. Uniqueness is local to this bracket.
-We make no claim about other offsets or collisions after the first lineup.
+The [wider-window check and gap formula](lineup-shortcut.md) extend this first-lineup result. Neither calculation classifies collisions after the first lineup.
 
 There is also a sharp change in the **separation at the first lineup**.
 Write $\delta=x-x_*$ and let $T$ be the first lineup time for offset $x$.

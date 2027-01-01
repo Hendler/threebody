@@ -91,7 +91,7 @@ proof:
   cd formal
   export LEAN_PATH=../results/formal
   mkdir -p "$LEAN_PATH"
-  for unit in Dependence Separation Four Plane Mass Range Omission Shared Shape Lineup Focus Audit Wave OneBit Spin Mask Forecast Pulse FourReadings Moment Direction ShortPulse LongPulse Perfect Camera; do
+  for unit in Dependence Separation Four Plane Mass Range Omission Shared Shape Lineup Focus Audit Tide Curve OrbitStep Wave OneBit Spin Mask Forecast Pulse FourReadings Moment Direction ShortPulse LongPulse Perfect Camera; do
     lean -j1 -DwarningAsError=true -o "$LEAN_PATH/$unit.olean" "$unit.lean"
   done
   lean -j1 -DwarningAsError=true "$PWD/Grasse.lean"
@@ -110,16 +110,17 @@ paper: demo
   export PATH="$PATH:/Library/TeX/texbin"
   mkdir -p results/pair-paper
   python3 -B scripts/paper_data.py > results/pair-paper/values.tex
-  for source in academic_paper.tex docs/moving-plane.tex docs/lunar-forecast.tex docs/shared-gravity.tex; do
+  for source in academic_paper.tex docs/first-lineup.tex docs/moving-plane.tex docs/lunar-forecast.tex docs/shared-gravity.tex; do
     pdflatex -halt-on-error -interaction=nonstopmode -output-directory=results/pair-paper "$source"
     name=$(basename "$source" .tex)
     grep -q '(1 page,' "results/pair-paper/$name.log" || { echo "Expected a single page for $name" >&2; exit 1; }
   done
   cp results/pair-paper/{academic_paper,moving-plane,lunar-forecast,shared-gravity}.pdf .
+  cp results/pair-paper/first-lineup.pdf docs/
 
 pair-paper: paper
 
-# Run explicitly after committing the regenerated lab and all seven PDFs.
+# Run explicitly after committing the regenerated lab and all eight PDFs.
 publish:
   bash scripts/publish_pages.sh
 

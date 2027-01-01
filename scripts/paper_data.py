@@ -1,8 +1,9 @@
-"""Regenerate the figures and check the numerical examples in all four notes."""
+"""Regenerate the figures and check the numerical examples in all five notes."""
 
 import json
 import math
 
+import curve_lab
 import certify_lineup
 import forced_motion as fm
 import jupiter_check
@@ -110,7 +111,29 @@ def shape_figure():
         print("}")
 
 
+def curve_results():
+    circle, _ = curve_lab.verify()
+    for name, nudge in (("tiny",.001),("double",.002),("large",.1)):
+        row = curve_lab.triangle_results(nudge,64)
+        if (row["spin"] < row["sixth"]) != (nudge < .1):
+            raise ArithmeticError("recheck triangle comparison")
+        for key, scale, digits in (("spin",1000 if nudge < .1 else 1,2),
+                                   ("fitted",1000 if nudge < .1 else 1,1),
+                                   ("sixth",100,1),("hermite",1,0),("kepler",.001,1)):
+            num = f"{row[key]*scale:.{digits}f}"
+            print(rf"\def\{name}{key}{{{num}}}")
+    case = curve_lab.triangle_case(.001)
+    miss = curve_lab.spin_error(case, curve_lab.formation(.001), 64, ratio=1.01)
+    print(rf"\def\rateerror{{{miss*100:.1f}}}")
+    print(rf"\def\moonspin{{{1000*circle['spin']:.2f}}}")
+    print(rf"\def\moonfitted{{{1000*circle['fitted']:.2f}}}")
+    print(rf"\def\moonkepler{{{1e6*circle['kepler']:.2f}}}")
+    print(rf"\def\moonsixth{{{100*circle['sixth']:.1f}}}")
+    print(rf"\def\moonfourth{{{circle['hermite']:.0f}}}")
+
+
 def main():
+    curve_results()
     for key, (x, _, _) in zip(("left", "right"), certify_lineup.verify(), strict=True):
         print(rf"\def\collision{key}{{{x}}}")
     shape_figure()

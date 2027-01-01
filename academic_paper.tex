@@ -2,11 +2,11 @@
 \documentclass[11pt,letterpaper]{article}
 \pdfinfoomitdate=1
 \pdftrailerid{}
-\usepackage[margin=.70in,top=.48in,bottom=.46in]{geometry}
+\usepackage[margin=.70in,top=.58in,bottom=.46in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,tikz}
 \usepackage[hidelinks,bookmarks=false]{hyperref}
-\hypersetup{pdftitle={Who lands in the middle?},pdfsubject={Sharp mass and angle criteria for three bodies released from rest}}
+\hypersetup{pdftitle={Three bodies, two arrows},pdfsubject={One gravity calculation per step in a spinning triangle}}
 \definecolor{ink}{HTML}{142E36}
 \definecolor{sea}{HTML}{006C62}
 \definecolor{gold}{HTML}{A65D04}
@@ -15,7 +15,7 @@
 \definecolor{mint}{HTML}{DBF1E9}
 \newcommand{\labeltext}[1]{{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{sea}#1}}
 \newcommand{\subhead}[1]{{\sffamily\bfseries\fontsize{14}{16}\selectfont #1\par}\vspace{5pt}}
-\newcommand{\divider}{\par\vspace{7pt}{\color{line}\hrule height .6pt}\vspace{7pt}}
+\newcommand{\divider}{\par\vspace{9pt}{\color{line}\hrule height .6pt}\vspace{9pt}}
 \newcommand{\repo}[2]{\href{https://github.com/Hendler/threebody/blob/research/pair-motion/#1}{\textbf{#2}}}
 \newcommand{\lab}{\href{https://hendler.github.io/threebody/}{\textbf{hendler.github.io/threebody}}}
 \pagestyle{empty}
@@ -26,74 +26,59 @@
 \color{ink}
 \labeltext{THREE-BODY DYNAMICS \enspace / \enspace NEWTONIAN GRAVITY}\hfill\labeltext{RESEARCH NOTE \enspace / \enspace PREPRINT}
 \par\vspace{5pt}{\color{ink}\hrule height 1pt}\vspace{9pt}
-{\fontsize{30}{32}\selectfont\bfseries Who lands in the middle?\par}
+{\fontsize{31}{33}\selectfont\bfseries Three bodies, two arrows\par}
 \vspace{5pt}
-{\sffamily\fontsize{12}{15}\selectfont
-Drop three positive point masses from rest. Label them so $BC>CA>AB$.
-Which predictions must hold until the first straight line, including a possible collision?\par}
-\vspace{7pt}
-\begin{minipage}[c]{.29\linewidth}
+{\sffamily\fontsize{13}{16}\selectfont
+Nudge one corner of a spinning triangle out of its plane. After one turn, our largest miss was
+\textbf{\color{sea}\tinyspin\,mm across 1,000\,km}. Sixth-order Hermite missed by \tinysixth\,cm in the same 64 steps.\par}
+\divider
+\begin{minipage}[c]{.395\linewidth}
 \centering
-\begin{tikzpicture}[x=1.04cm,y=1.04cm,font=\sffamily\small]
-\coordinate (A) at (1,0); \coordinate (B) at (-1,0); \coordinate (C) at (.5,2.07);
-\fill[mint] (A)--(B)--(C)--cycle;
-\draw[sea,line width=1.6pt] (B)--node[above left,inner sep=2pt]{$a$}(C);
-\draw[gold,line width=1.6pt] (C)--node[right]{$b$}(A);
-\draw[slate,line width=1.3pt] (A)--node[below]{$c$}(B);
-\draw[slate,dashed] (C)--(0,0);
-\fill (A) circle(2.8pt) node[right=3pt]{A};
-\fill[gold] (B) circle(3.2pt) node[left=3pt]{\textbf{B}};
-\fill (C) circle(2.8pt) node[above=3pt]{C};
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth, every node/.style={font=\sffamily\small}]
+  \coordinate (A) at (-.65,1.15);
+  \coordinate (B) at (-1.90,-.76);
+  \coordinate (C) at (2.55,-.39);
+  \fill[mint] (A)--(B)--(C)--cycle;
+  \draw[line, thick] (0,0) ellipse (2.65 and 1.18);
+  \draw[sea,->,line width=1.2pt] (1.46,-.985) arc (-56.6:-29:2.65 and 1.18);
+  \draw[slate, densely dashed,thick] (A)--(B);
+  \draw[sea,line width=1.8pt,->,shorten >=5pt] (C)--(A);
+  \draw[sea,line width=1.8pt,->,shorten >=5pt] (C)--(B);
+  \draw[gold,->,line width=1.6pt] (A)--++(0,.95) node[right, gold]{\bfseries Push};
+  \foreach \p/\d in {A/left,B/below left,C/right} {
+    \fill[ink] (\p) circle (4pt) node[\d=3pt]{\bfseries \p};}
+  \node[slate] at (0,-1.57) {Each side starts at 1,000\,km};
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[c]{.685\linewidth}
-\subhead{Look opposite the middle-length side.}
-For fixed masses, each guarantee holds for \textbf{every} starting triangle with $a>b>c$ exactly under the condition shown.
-\par\vspace{5pt}
-{\renewcommand{\arraystretch}{1.2}
-\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
-No collision at first lineup & $\boldsymbol{m_B\ge m_A}$\\
-$BC$ stays strictly longest and A is in the middle & $\boldsymbol{m_B\ge m_A}$\\
-$AB$ stays strictly shortest (possibly zero) & $\boldsymbol{m_B\ge m_C}$\\
-All ranks persist, all bodies stay distinct & $\boldsymbol{m_B\ge\max(m_A,m_C)}$
-\end{tabular*}}
+\begin{minipage}[c]{.585\linewidth}
+\subhead{One gravity calculation per step}
+Draw two arrows from C to A and B. Their difference gives the third side. Keep their velocities and the motion of the center of mass too. That gives the full motion in 3D.\par\vspace{5pt}
+Start with the spin rate set by the masses and side length. Use it and the last three pulls to predict where the arrows will point. Calculate gravity once there and correct the positions. Repeat.
 \end{minipage}
 \divider
-\subhead{Why two comparisons suffice}
-Write $u=A-B$, $v=C-(A+B)/2$ and choose the planar orientation so $D=u\times v>0$.
-Set $K=u\times\dot u$, $H=v\times\dot v$ and $f_s=s^{-3}$. Subtracting Newton's equations gives
-\[
-\begin{aligned}
-Q&=\frac{a^2-b^2}{2D}=\frac{u\cdot v}{D},&
-D^2\dot Q&=|v|^2K-|u|^2H,\\
-\dot K&=m_CD(f_b-f_a),&
--4\dot H/D&=(2m_A+m_C)(f_b-f_a)+2(m_B-m_A)(f_c-f_a).
-\end{aligned}
-\]
-While $a$ leads and $m_B\ge m_A$, $K$ grows and $H$ falls from zero. Thus $Q$ increases.
-For a shortest-side comparison rewrite the last expression as
-$(2m_B+m_C)(f_b-f_a)+2(m_A-m_B)(f_b-f_c)$ and relabel so $b$ is shortest.
-When both tests pass, protect the adjacent gaps. When only one passes, compare its extreme with both rivals. Each normalized gap grows, ruling out a first tie.
-At the endpoint the tracked arms are parallel and nonzero. Indeed $\int_0^T |\dot u|^2\,dt<\infty$ by the energy estimate, and once $|K|\ge\kappa>0$ we have $|(\log |u|)^{\cdot}|\le|\dot u|^2/\kappa$. The same argument applies to $v$.
-\par\vspace{5pt}
-\textbf{Sharpness.} At a resting tie $a=b=d>c$, $(a^2-b^2)''=(m_A-m_B)c^2(f_d-f_c)$.
-If $m_A>m_B$, $b$ takes the lead and keeps it by the rule with labels reversed. Nearby scalene starts still put B in the middle. The lower tie gives the other threshold. A right angle at A puts A in the middle. Along a continuous path between these starts the middle must switch via a collision.
+\subhead{How far off was each prediction?}
+Start three equal masses spinning together. Give A extra speed perpendicular to the triangle, measured as a fraction of its speed relative to B. After one original turn, compare the tips of all three predicted arrows with a separate calculation and take the largest miss.\par
+\vspace{9pt}
+{\sffamily\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\textbf{Experiment} & \textbf{Spin estimate} & \textbf{Hermite 6} & \textbf{Hermite 4} & \textbf{Kepler split}\\[4pt]\hline
+\rule{0pt}{14pt}Triangle, 0.1\% push & \textbf{\color{sea}\tinyspin\,mm} & \tinysixth\,cm & \tinyhermite\,m & \tinykepler\,km\\[3pt]
+Triangle, 10\% push & \largespin\,m & \textbf{\color{sea}\largesixth\,cm} & \largehermite\,m & \largekepler\,km\\[3pt]
+Star, planet and moon & \moonspin\,mm & \moonsixth\,cm & \moonfourth\,m & \textbf{\color{sea}\moonkepler\,$\mu$m}\\[4pt]\hline
+\end{tabular*}\par}
+\vspace{6pt}
+For the last row, track a moon relative to its planet for one orbit. It starts on a tilted circle of radius 1,000\,km. Here splitting the motion into two simpler orbits wins by a wide margin.
 \divider
-\subhead{A unique collision in a narrow interval}
-Set $A=(0.5,0)$, $B=(-0.5,0)$, $C=(x,1.2)$ and $(m_A,m_B,m_C)=(4,1,1)$.
-Interval integration gives opposite middle bodies at the ends. In regularized coordinates the interval bounds make every segment-average Jacobian in the event region invertible. Thus there is exactly one A--B collision offset in
-\[
-\color{sea}\boxed{\quad \collisionleft < x < \collisionright \quad}
-\]
-For a miss $\delta$ in this interval, $AB$ at lineup is within $1\%$ of $0.046\delta^2$ (left) or $0.02995\delta^2$ (right).
-\par\vspace{5pt}
-\textbf{If the masses are unknown, check the angle.} A fixed scalene triangle keeps its longest side for every positive mass choice exactly when its largest angle is at least $90^\circ$. That angle opens while its side leads. In an acute triangle, making A dominant lets the shorter arm fall inward fast enough to reverse the lead.
+\subhead{Why doubling the push quadruples the error here}
+Lifting one corner changes the height immediately. The side lengths change only as the \textbf{square} of that lift, by Pythagoras. To first order, the up-and-down motion follows the same rhythm as the spin. Our formula follows both exactly at that order. Double the push from 0.1\% to 0.2\% and the measured miss grows about fourfold, from \tinyspin\,mm to \doublespin\,mm.\par\vspace{5pt}
+{\small\color{slate}
+\textbf{Result.} For any positive masses near an equilateral rotation with a purely perpendicular perturbation $\delta$, the error over a fixed time is $O(\delta^2 h^4)$ for small step size $h$ in exact arithmetic. This rule follows every vertical push to first order exactly when all pair distances are equal. A spinning triangle can do that. Four bodies in a plane cannot.\par}
 \divider
-{\sffamily\fontsize{9}{11}\selectfont\color{slate}
-\href{https://arxiv.org/pdf/2611.41774\#page=20}{\textbf{Link et al.} (2026), \S5.2} ask about unequal masses.
-\href{https://www.alphaxiv.org/abs/2612.first-syzygies-common-force-law}{\textbf{Plato machine} (2026)} gives counterexamples across rankings. We fix one ranking. Priority and independent review remain open.\par\vspace{4pt}
-\color{sea}\lab\hfill \repo{docs/first-syzygy.pdf}{Full paper}\enspace / \enspace
-\repo{docs/shape-order.md}{Angle proof}\enspace / \enspace
-\repo{formal/README.md}{Lean scope}\enspace / \enspace
-\repo{docs/lineup-certificate.md}{Interval check}\par}
+\subhead{What if we get the spin wrong?}
+Use a spin rate just 1\% too high in the first row, without changing the actual launch. The miss grows from \tinyspin\,mm to \rateerror\,cm. Knowing the original spin makes the shortcut useful. For a large disturbance, sixth-order Hermite already wins with the correct starting rate.
+\divider
+{\sffamily\fontsize{9.5}{11.5}\selectfont\color{slate}
+These are simulated point masses under Newtonian gravity. The reference uses 60-digit arithmetic in Cartesian coordinates. Our fitted Numerov method uses 67 gravity samples including startup and final velocity. Hermite 6 and 4 use 67 and 65 samples respectively, each also computing how fast gravity changes. The Kepler split uses 63 corrections plus 128 two-body solves. These require different amounts of work.\par}
+\vspace{9pt}
+{\sffamily\small\color{sea}Try it in 3D at \lab\hfill\repo{docs/spinning-triangle.md}{Proof and data}\quad\repo{formal/OrbitStep.lean}{Lean identities}}
 \end{document}

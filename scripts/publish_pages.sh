@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Publish only the committed page and seven PDFs, without changing branches.
+# Publish only the committed page and eight PDFs, without changing branches.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 python3 -B scripts/build_demo.py --check
 artifacts=(index.html academic_paper.pdf lunar-forecast.pdf moving-plane.pdf shared-gravity.pdf)
-papers=(first-syzygy.pdf precession.pdf steering.pdf)
+papers=(first-lineup.pdf first-syzygy.pdf precession.pdf steering.pdf)
 git diff --exit-code --quiet HEAD -- "${artifacts[@]}" "${papers[@]/#/docs/}" || {
-  echo 'Commit the regenerated HTML and all seven PDFs before publishing.' >&2
+  echo 'Commit the regenerated HTML and all eight PDFs before publishing.' >&2
   exit 1
 }
 
@@ -22,12 +22,13 @@ legacy=$'.nojekyll\nacademic_paper.pdf\nindex.html'
 lunar="$legacy"$'\nlunar-forecast.pdf'
 previous_set="$lunar"$'\nshared-gravity.pdf'
 four="$lunar"$'\nmoving-plane.pdf\nshared-gravity.pdf'
-expected=$'.nojekyll\nacademic_paper.pdf\ndocs/first-syzygy.pdf\ndocs/precession.pdf\ndocs/steering.pdf\nindex.html\nlunar-forecast.pdf\nmoving-plane.pdf\nshared-gravity.pdf'
+seven=$'.nojekyll\nacademic_paper.pdf\ndocs/first-syzygy.pdf\ndocs/precession.pdf\ndocs/steering.pdf\nindex.html\nlunar-forecast.pdf\nmoving-plane.pdf\nshared-gravity.pdf'
+expected="${seven/docs\/first-syzygy/$'docs/first-lineup.pdf\ndocs/first-syzygy'}"
 if [[ "$(git ls-tree -r --name-only "$tree")" != "$expected" ]]; then
   echo 'Missing a committed page or paper. Check the source branch.' >&2
   exit 1
 fi
-message="Publish the three-body lab and seven papers from $source_commit"
+message="Publish the three-body lab and eight papers from $source_commit"
 remote_ref=refs/heads/gh-pages
 remote="$(git ls-remote --heads origin "$remote_ref")"
 if [[ -z "$remote" ]]; then
@@ -37,7 +38,7 @@ else
   previous="$(git rev-parse FETCH_HEAD)"
   contents="$(git ls-tree -r --name-only "$previous")"
   if [[ "$contents" != "$legacy" && "$contents" != "$lunar" &&
-        "$contents" != "$previous_set" && "$contents" != "$four" && "$contents" != "$expected" ]]; then
+        "$contents" != "$previous_set" && "$contents" != "$four" && "$contents" != "$seven" && "$contents" != "$expected" ]]; then
     echo 'Unexpected content on gh-pages. Inspect the branch before publishing.' >&2
     exit 1
   fi

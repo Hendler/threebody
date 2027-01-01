@@ -1,10 +1,14 @@
 # Which parts were known?
 
-[One-page result](../academic_paper.pdf) · [Proof of the shape bound](shape-response.md) · [Matter waves under gravity](triangle-wave.md)
+[Spin experiment](spinning-triangle.md) · [Lineup result](first-lineup.pdf) · [Proof of the shape bound](shape-response.md) · [Matter waves under gravity](triangle-wave.md)
 
-**Assessment, 31 December 2026.** Much of this project has identifiable predecessors. The two-arrow reduction is standard mechanics. The drawing of triangle shapes, the exact correspondence for matched Gaussian spring clouds, and the basic quantum interference mechanism also have clear precedents. The two main candidates for an original contribution are the [classification for a fixed side ranking](side-order.md) and the [simultaneous optimum for every margin](focus.md). We found related theorems and an earlier construction of unequal-mass reversals. We did not find either exact classification in the sources checked. These are AI-assisted research drafts. Independent mathematical review and priority verification remain open.
+**Assessment, 31 December 2026.** Much of this project has identifiable predecessors. The two-arrow reduction is standard mechanics. The drawing of triangle shapes, the exact correspondence for matched Gaussian spring clouds, and the basic quantum interference mechanism also have clear precedents. Two candidates for an original contribution are the [classification for a fixed side ranking](side-order.md) and the [simultaneous optimum for every margin](focus.md). We found related theorems and an earlier construction of unequal-mass reversals. We did not find either exact classification in the sources checked. These are AI-assisted research drafts. Independent mathematical review and priority verification remain open.
 
 The [project review in issue 3](https://github.com/Hendler/threebody/issues/3) proposed the dimension cutoff and using first variations for the binary. Its automated assessments do not establish publication priority. See the [follow-up and outstanding questions](research-status.md).
+
+## How new is the orbit solver?
+
+[Störmer–Cowell and Numerov integration](https://user.it.uu.se/~perl/ODE_07/NumODEsbook.pdf#page=143), [trigonometric fitting](https://www.cs.purdue.edu/homes/wxg/selected_works/section_10/014.pdf) and [explicit fitted Numerov-type methods](https://www.sciencedirect.com/science/article/abs/pii/S0168927406002236) predate this project. The [vertical variational equations](https://www.ceremade.dauphine.fr/~fejoz/Articles/flow.pdf#page=16) are established celestial mechanics. The [spinning triangle note](spinning-triangle.md) combines a three-sample predictor with a fitted shift, startup, velocity reconstruction and a test for when *every* vertical variation is captured. We have not ruled out an earlier equivalent method or theorem. The [local Hermite fit](fitted-orbit.md) and [symmetric field calculation](symmetric-tide.md) have separate precedents.
 
 ## What changes when the masses differ?
 

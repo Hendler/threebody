@@ -2,6 +2,22 @@
 
 [**Open the 3D lab**](https://hendler.github.io/threebody/) · [**One-page paper**](academic_paper.pdf) · [First lineup](https://hendler.github.io/threebody/#lineup) · [Steer a cloud](https://hendler.github.io/threebody/#response) · [Change quantum phase](https://hendler.github.io/threebody/#quantum) · [Lean proofs](formal/README.md)
 
+**One new gravity calculation per step.** Give a spinning equilateral triangle a small upward push. In 64 steps our largest miss after a turn was **0.29 mm across 1,000 km**, compared with **38.1 cm** for the sixth-order Hermite implementation here. Both used 67 gravity samples including startup and terminal velocity. Hermite also computed the rate of change of each pull.
+
+[Try the 3D comparison](https://hendler.github.io/threebody/). Double the push from 0.1% to 0.2% of the relative speed. The miss grows about fourfold, to 1.16 mm. Overestimate the starting spin by just 1% and the original miss jumps to 35.6 cm.
+
+**Why it works.** Two arrows locate all three bodies relative to one another. Their velocities and the moving center of mass complete the picture. As the triangle turns, we predict gravity from three recent samples and the spin rate set by the starting geometry. Evaluate gravity once at the predicted positions, correct the arrows and repeat.
+
+**What we can prove.** Every small vertical push on the spinning equilateral triangle follows the same rhythm as the spin to first order. Our rule captures that entire first-order response. For a fixed time, the error is bounded by a constant times the squared nudge times the fourth power of the step size. For this algorithm to follow *every* vertical push to first order, all pair distances must be equal. Four bodies in a plane cannot meet that condition.
+
+**Where another method wins.** For a 10% push, Hermite wins by about tenfold. In the star–planet–moon experiment a specialist Kepler solver wins. The benchmarks measure numerical errors against an independent calculation of the same Newtonian equations. They establish neither a runtime advantage nor improved accuracy against observations. Frequency fitting has a long history. The recurrence, its application and the sharp condition are research proposals awaiting independent review.
+
+[Derivation and comparisons](docs/spinning-triangle.md) · [Force-only code](scripts/spin_step.py) · [Local fit without a known frequency](docs/fitted-orbit.md) · [Tiny gravity differences](docs/gap.md) · [Kepler split](docs/kepler-comparison.md)
+
+## Predict a lineup without tracing the orbit
+
+[One-page lineup paper](docs/first-lineup.pdf)
+
 **Drop three bodies from rest. Who ends up in the middle?** Suppose BC starts longest, AC next and AB shortest. For positive point masses under Newtonian gravity, the answer is guaranteed to be A for every such triangle exactly when **B weighs at least as much as A**.
 
 [Try the drop](https://hendler.github.io/threebody/#lineup). Swap the heavy body. Use **Compare** twice to see two different first lineups from almost the same triangle.
@@ -20,7 +36,7 @@ $$
 \boxed{0.03354879058 < x < 0.03354879059.}
 $$
 
-**A test for close-encounter solvers.** Miss this offset by $\delta$ inside the bracket. At first lineup the separation $AB$ is between $0.0456\delta^2$ and $0.0464\delta^2$ on the left, and between $0.0297\delta^2$ and $0.0302\delta^2$ on the right. The [interval proof](docs/lineup-certificate.md) bounds the whole bracket. Other offsets outside it remain unclassified.
+**A test for close-encounter solvers.** Miss this offset by $\delta$ inside the bracket. At first lineup the separation $AB$ is between $0.0456\delta^2$ and $0.0464\delta^2$ on the left, and between $0.0297\delta^2$ and $0.0302\delta^2$ on the right. The [interval proof](docs/lineup-certificate.md) bounds the whole bracket. A [stronger check](docs/lineup-shortcut.md) extends uniqueness to a window two million times wider. After that check, a two-constant formula predicts the gap to within 0.1% for offsets at least $10^{-17}$ from the reported center in that window.
 
 [Mass proof](docs/side-order.md) · [Angle proof and two reversals](docs/shape-order.md) · [Interval proof](docs/lineup-certificate.md) · [Numerical experiment](docs/lineup-lab.md)
 
@@ -114,6 +130,10 @@ The main Python scripts run on 3.11+ with the standard library. Install Node.js 
 
 ```sh
 python3 -B scripts/first_lineup.py
+python3 -B scripts/curve_lab.py
+python3 -B scripts/spin_step.py
+python3 -B scripts/gap_benchmark.py
+python3 -B scripts/lineup_shortcut.py --verify
 python3 -B scripts/certify_lineup.py
 python3 -B scripts/focus.py --strength 1 --margin 0.5
 python3 -B scripts/shape_response.py --push 1 0 --time 0.5
@@ -129,11 +149,11 @@ just paper
 just manuscripts
 ```
 
-- `just demo` rebuilds the standalone HTML from [web/](web/). `just paper` rechecks the collision bracket and regenerates the figures and all four one-page PDFs with pdfLaTeX, Latin Modern and TikZ. `just manuscripts` rebuilds the three longer PDFs in `docs/`.
+- `just demo` rebuilds the standalone HTML from [web/](web/). `just paper` rechecks the collision bracket and regenerates the figures and all five one-page PDFs with pdfLaTeX, Latin Modern and TikZ. `just manuscripts` rebuilds the three longer PDFs in `docs/`.
 - `just proof` runs Lean 4.37.1 on one thread without Mathlib. The [formal scope](formal/README.md) lists the algebraic statements and their assumptions. Calculus, physical interpretation and numerical integration are separate.
 - An optional [independent quadrature check](scripts/check_wave_quadrature.py) uses NumPy. The lab and the rational checks need no scientific Python packages.
 - Browser tests use Playwright. Run `python3 -B scripts/check_demo.py` with optional `--browser webkit` or `--browser firefox`. Add `--orbit-preview docs/plane.webp --wave-preview docs/wave.webp` to regenerate both animations with FFmpeg.
-- After committing the generated files, `just publish` publishes only the HTML, the seven PDFs and an empty `.nojekyll` to `origin/gh-pages`. GitHub Pages serves that branch from its root.
+- After committing the generated files, `just publish` publishes only the HTML, the eight PDFs and an empty `.nojekyll` to `origin/gh-pages`. GitHub Pages serves that branch from its root.
 
 ## Related experiments
 

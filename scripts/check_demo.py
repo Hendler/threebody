@@ -20,10 +20,94 @@ def load(page):
         page.goto(FILE.as_uri())
 
 
+def curve(page):
+    at = page.locator
+    scene, seek = at("#curveSpace"), at("#curveSeek")
+    assert at("#curveTitle").is_visible() and scene.is_visible()
+    initial = ["0.291 mm", "38.1 cm", "0.8 mm", "101 m", "44.9 km"]
+    assert at(".curveTable td").all_text_contents() == initial
+    assert at("#curveVerdict").text_content().startswith("Sixth-order Hermite missed")
+    assert "63 corrections and 64 pairs" in at("#curveWork").text_content()
+    assert at("#curvePlay").get_attribute("aria-label") == "Play orbit"
+    at("#curveZero").click()
+    assert seek.get_attribute("aria-valuetext") == "Step 0 of 64"
+    at("#curvePlay").click()
+    page.wait_for_function("document.querySelector('#curveSeek').valueAsNumber > .04")
+    at("#curvePlay").click()
+    seek.press("End")
+    assert at("#curveTime").text_content() == "64 / 64"
+
+    def pixels():
+        return scene.evaluate("e=>e.toDataURL()")
+
+    scene.scroll_into_view_if_needed()
+    frame = pixels()
+    box = scene.bounding_box()
+    x, y = box["x"]+box["width"]/2, box["y"]+box["height"]/2
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x+70, y+40, steps=4)
+    page.mouse.up()
+    assert pixels() != frame
+    for action in (lambda: scene.press("ArrowLeft"), at("#curveSides").uncheck, at("#curvePlane").check):
+        frame = pixels()
+        action()
+        assert pixels() != frame
+    assert at(".curveTable td").all_text_contents() == initial
+    assert at("#curveTime").text_content() == "64 / 64"
+    with page.expect_download() as save:
+        at("#curveCsv").click()
+    with save.value.path().open(newline="", encoding="utf8") as f:
+        rows = list(csv.DictReader(f))
+    assert [int(r["step"]) for r in rows] == list(range(65))
+    assert float(rows[0]["BC_x_m"]) == 1_000_000
+    assert abs(float(rows[16]["CA_z_m"])-1000) < 1
+
+    at("#curveRate").check()
+    assert at("#curveSpin").text_content() == "35.6 cm"
+    assert at("#curveFitted").text_content() == "0.8 mm"
+    at("#curveRate").uncheck()
+    at("#curveNudge").select_option("0.002")
+    assert at("#curveSpin").text_content() == "1.16 mm"
+    assert at("#curveFitted").text_content() == "3.2 mm"
+    at("#curveSteps").select_option("32")
+    assert at("#curveFitted").text_content() == "4.88 cm"
+    assert "30 corrections" in at("#curveWork").text_content()
+    at("#curveSteps").select_option("64")
+    at("#curveNudge").select_option("0.1")
+    assert at(".curveTable td").all_text_contents()[:2] == ["2.64 m", "26.2 cm"]
+    assert at("#curveVerdict").text_content().startswith("Sixth-order Hermite is closest")
+
+    at("#curveMoon").check()
+    assert at("#curveNudge").is_hidden() and at("#curveOrbit").is_visible()
+    assert at("#curveFitted").text_content() == "1.05 mm"
+    assert at("#curveSpin").text_content() == "0.262 mm"
+    assert at("#curveRate").is_hidden()
+    assert at("#curveKepler").text_content() == "0.349 μm"
+    frame = pixels()
+    at("#curveZoom").uncheck()
+    assert pixels() != frame and "True distances" in at("#curveScale").text_content()
+    assert at("#curveFitted").text_content() == "1.05 mm"
+    at("#curveOrbit").select_option("0.001")
+    assert at(".curveTable td").all_text_contents()[:2] == ["25.6 cm", "36.5 cm"]
+    size = page.viewport_size
+    page.set_viewport_size({"width":320, "height":720})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert scene.bounding_box()["height"] >= 280
+    assert at("#curveLegend").is_visible()
+    page.set_viewport_size(size)
+    at("#curveReset").click()
+    assert at("#curveTriple").is_checked() and at("#curveZoom").is_checked()
+    assert at("#curveSides").is_checked() and not at("#curvePlane").is_checked()
+    assert at(".curveTable td").all_text_contents() == initial
+    page.evaluate("scrollTo(0,0)")
+
+
 def findings(page):
     at = page.locator
     result = at(".finding")
-    assert result.is_visible() and result.bounding_box()["y"] < 160
+    assert result.is_visible() and at("#curve").bounding_box()["y"] < 160
+    assert at("#curve").bounding_box()["y"] < result.bounding_box()["y"]
     assert "Predict the first lineup" in at("#finding").text_content()
     assert "B is at least as heavy as A" in result.locator("strong").text_content()
     assert "If A is heavier" in result.text_content()
@@ -524,6 +608,7 @@ def check(page):
     page.on("request", lambda r: network.append(r.url) if r.url.startswith("http") else None)
     page.set_default_timeout(5000)
     load(page)
+    curve(page)
     findings(page)
     orbit(page)
     at = page.locator
