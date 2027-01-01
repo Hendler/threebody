@@ -36,6 +36,7 @@ function startLab(config) {
         const tryPush=motionLab(config.orbits,wave);
         wave.connect(tryPush);
         curveLab(config.curve);
+        detectorLab();
         lineupLab();
         responseLab(tryPush);
         orbitReady=true;

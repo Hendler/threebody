@@ -1,0 +1,86 @@
+% Run "just paper" at the repository root.
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[margin=.70in,top=.58in,bottom=.46in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tikz}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\hypersetup{pdftitle={Find the hidden fourth body},pdfsubject={Position and mass from relative accelerations}}
+\definecolor{ink}{HTML}{142E36}
+\definecolor{sea}{HTML}{006C62}
+\definecolor{gold}{HTML}{A65D04}
+\definecolor{slate}{HTML}{415E62}
+\definecolor{line}{HTML}{BED2CD}
+\definecolor{mint}{HTML}{DBF1E9}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{sea}#1}}
+\newcommand{\subhead}[1]{{\sffamily\bfseries\fontsize{14}{16}\selectfont #1\par}\vspace{5pt}}
+\newcommand{\divider}{\par\vspace{9pt}{\color{line}\hrule height .6pt}\vspace{9pt}}
+\newcommand{\repo}[2]{\href{https://github.com/Hendler/threebody/blob/research/pair-motion/#1}{\textbf{#2}}}
+\newcommand{\lab}{\href{https://hendler.github.io/threebody/}{\textbf{hendler.github.io/threebody}}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\input{results/pair-paper/values.tex}
+\newcommand{\paperref}[2]{\href{https://github.com/openai/math/tree/main/preprints/#1-December-29-2026}{\textbf{#2}}}
+\begin{document}
+\color{ink}
+\labeltext{NEWTONIAN GRAVITY \enspace / \enspace INVERSE PROBLEM}\hfill\labeltext{RESEARCH NOTE \enspace / \enspace PREPRINT}
+\par\vspace{5pt}{\color{ink}\hrule height 1pt}\vspace{9pt}
+{\fontsize{29}{32}\selectfont\bfseries Find the hidden fourth body\par}
+\vspace{6pt}
+{\sffamily\fontsize{13}{16}\selectfont
+Three bodies in a triangle can locate a single unseen mass outside their plane by comparing their accelerations, \textbf{\color{sea}unless all three are equally far from it}.\par}
+\divider
+\begin{minipage}[c]{.36\linewidth}
+\centering
+\begin{tikzpicture}[scale=.91,every node/.style={font=\sffamily\bfseries\small}]
+  \coordinate (A) at (-2.05,-.9);
+  \coordinate (B) at (.03,-1.6);
+  \coordinate (C) at (2.16,-.46);
+  \coordinate (S) at (.68,1.46);
+  \fill[mint] (A)--(B)--(C)--cycle;
+  \fill[sea,opacity=.16] (A)--(B)--(S)--cycle;
+  \fill[gold,opacity=.2] (C)--(B)--(S)--cycle;
+  \fill[slate,opacity=.08] (A)--(C)--(S)--cycle;
+  \draw[teal,dashed,thick] (A)--(C);
+  \draw[sea,line width=1pt] (S)--(A)--(B)--(C)--cycle (B)--(S);
+  \foreach \p/\d in {A/left,B/below,C/right}{
+    \fill[ink] (\p) circle (3.5pt) node[\d=2pt]{\p};}
+  \draw[gold] (S) circle (7pt);
+  \fill[gold] (S) circle (3pt) node[above=7pt]{Hidden mass};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.62\linewidth}
+\subhead{Each pair gives a plane}
+Measure two independent 3D relative accelerations at one instant. Subtract the three known bodies' mutual gravity. A uniform acceleration cancels. For an edge $e_{ij}=p_i-p_j$ and the remaining difference $D_{ij}$, the source $s$ satisfies
+\[
+  \boxed{(e_{ij}\times D_{ij})\cdot(s-p_i)=0.}
+\]
+Both pulls point at $s$, so their difference lies in the plane through that edge and $s$. Add the two measured differences to get the third, reversing its sign for the closing edge.
+\end{minipage}
+\divider
+\subhead{When does the answer become unique?}
+Write $a_i=s-p_i$ and $k_i=Gm/|a_i|^3$ for an unknown positive mass $m$. Then
+$D_{ij}=k_i a_i-k_j a_j$ and $e_{ij}\times D_{ij}=(k_j-k_i)(a_i\times a_j)$.\par\vspace{5pt}
+\textbf{Three different distances.} The three planes meet only at $s$. Their normals have determinant
+$(k_B-k_A)(k_C-k_B)(k_A-k_C)\det(a_A,a_B,a_C)^2$. Once we know $s$, the size of the signal gives $Gm$.\par\vspace{5pt}
+\textbf{Two equal distances.} Two planes give a line. Along it, a strictly monotone equation in signed inverse distance selects a single point. The linked proof derives this from convexity of the cubed distance.\par\vspace{5pt}
+\textbf{All equal.} Every reading reduces to $D_{ij}=-k e_{ij}$. A heavier mass farther away can give exactly the same data. Give A a known upward velocity change and measure the jump in the rate of change of relative acceleration. After a correction this gives a line from A to the source, resolving the height.
+\divider
+\subhead{How accurate is the detector?}
+{\small
+Each side is one unit long. In two synthetic tests the same error pattern changes each pair reading by at most $10^{-5}$ acceleration units. Near the center line, the planes become hard to distinguish.\par\vspace{5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\textbf{Source location} & \textbf{Position error} & \textbf{Upper bound}\\[2pt]\hline
+\rule{0pt}{13pt}Off center $(0.75,-0.25,1.6)$ & \offsetMiss & \offsetBound\\
+Near center $(0.01,-0.003,1.6)$ & \nearMiss & \nearBound\\[3pt]\hline
+\end{tabular*}\par\vspace{6pt}
+The bound assumes exact probe positions and bounded errors in the corrected acceleration differences. The kick needs extra derivative data. These tests use simulated point masses and exclude instrument calibration and roundoff from the proof.\par}
+\divider
+{\sffamily\fontsize{9.5}{11.5}\selectfont\color{slate}
+\textbf{Why use one instant?} The spin and wobble periods estimated an imposed axial tide of 0.01 as \fixedTide. For a falling fourth mass with the same starting tide they gave \movingTide. The tide changed during the turn.\par\vspace{5pt}
+\textbf{Related work.} OpenAI, \paperref{Tidal-observation-and-steering-in-the-Newtonian-N-body-problem}{Tidal observation and steering}, Theorem 2.1, December 2026, uses multipole data and time derivatives. This separate single-source argument awaits independent review.\par}
+\vspace{8pt}
+{\sffamily\small\color{sea}\href{https://hendler.github.io/threebody/\#detector}{\textbf{Try the 3D detector}}\hfill\repo{docs/triangle-detector.md}{Proof and sources}\quad\repo{scripts/detector_lab.py}{Reproduce}\quad\repo{formal/Detector.lean}{Lean algebra}}
+\end{document}

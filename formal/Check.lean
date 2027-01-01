@@ -1,3 +1,4 @@
+import Detector
 import OrbitStep
 import Curve
 import Tide
@@ -121,3 +122,14 @@ import Focus
 #print axioms PairMotion.OrbitStep.shiftedStep
 #print axioms PairMotion.OrbitStep.reconstruct
 #print axioms PairMotion.OrbitStep.launchDefect
+
+#print axioms PairMotion.Detector.frequency
+#print axioms PairMotion.Detector.edgeNormal
+#print axioms PairMotion.Detector.incidence
+#print axioms PairMotion.Detector.determinant
+#print axioms PairMotion.Detector.unique
+#print axioms PairMotion.Detector.coefficient
+#print axioms PairMotion.Detector.jerk
+#print axioms PairMotion.Detector.tied
+#print axioms PairMotion.Detector.radialRelation
+#print axioms PairMotion.Detector.kickJump

@@ -1,6 +1,6 @@
 # Three bodies, two arrows
 
-[**Open the 3D lab**](https://hendler.github.io/threebody/) · [**One-page paper**](academic_paper.pdf) · [First lineup](https://hendler.github.io/threebody/#lineup) · [Steer a cloud](https://hendler.github.io/threebody/#response) · [Change quantum phase](https://hendler.github.io/threebody/#quantum) · [Lean proofs](formal/README.md)
+[**Open the 3D lab**](https://hendler.github.io/threebody/) · [**One-page paper**](academic_paper.pdf) · [**Find a fourth body**](https://hendler.github.io/threebody/#detector) · [First lineup](https://hendler.github.io/threebody/#lineup) · [Steer a cloud](https://hendler.github.io/threebody/#response) · [Change quantum phase](https://hendler.github.io/threebody/#quantum) · [Lean proofs](formal/README.md)
 
 **One new gravity calculation per step.** Give a spinning equilateral triangle a small upward push. In 64 steps our largest miss after a turn was **0.29 mm across 1,000 km**, compared with **38.1 cm** for the sixth-order Hermite implementation here. Both used 67 gravity samples including startup and terminal velocity. Hermite also computed the rate of change of each pull.
 
@@ -13,6 +13,14 @@
 **Where another method wins.** For a 10% push, Hermite wins by about tenfold. In the star–planet–moon experiment a specialist Kepler solver wins. The benchmarks measure numerical errors against an independent calculation of the same Newtonian equations. They establish neither a runtime advantage nor improved accuracy against observations. Frequency fitting has a long history. The recurrence, its application and the sharp condition are research proposals awaiting independent review.
 
 [Derivation and comparisons](docs/spinning-triangle.md) · [Force-only code](scripts/spin_step.py) · [Local fit without a known frequency](docs/fitted-orbit.md) · [Tiny gravity differences](docs/gap.md) · [Kepler split](docs/kepler-comparison.md)
+
+## Can the triangle detect a hidden mass?
+
+**Two relative acceleration vectors can locate one unseen point mass outside the triangle’s plane, unless all three corners are equally far from it.** We assume exact 3D measurements and known internal gravity. Each pair gives a plane through the source when its two distances differ. Three planes meet at one point. Two planes and the inverse-square law also suffice.
+
+Try [the detector](https://hendler.github.io/threebody/#detector). Choose **Over the center** to see why acceleration alone cannot determine height. Enable **Kick A upward** to supply an extra measurement of the change in relative jerk. Then try **Near center** with pair error to see how the location bound grows.
+
+[One-page detector note](docs/detector.pdf) · [Proof, accuracy and limits](docs/triangle-detector.md) · [Code](scripts/detector.py) · [OpenAI’s related tidal reconstruction preprint](https://github.com/openai/math/tree/main/preprints/Tidal-observation-and-steering-in-the-Newtonian-N-body-problem-December-29-2026)
 
 ## Predict a lineup without tracing the orbit
 
@@ -130,6 +138,8 @@ The main Python scripts run on 3.11+ with the standard library. Install Node.js 
 
 ```sh
 python3 -B scripts/first_lineup.py
+python3 -B scripts/detector_lab.py
+python3 -B scripts/detector_period.py
 python3 -B scripts/curve_lab.py
 python3 -B scripts/spin_step.py
 python3 -B scripts/gap_benchmark.py
@@ -149,11 +159,11 @@ just paper
 just manuscripts
 ```
 
-- `just demo` rebuilds the standalone HTML from [web/](web/). `just paper` rechecks the collision bracket and regenerates the figures and all five one-page PDFs with pdfLaTeX, Latin Modern and TikZ. `just manuscripts` rebuilds the three longer PDFs in `docs/`.
+- `just demo` rebuilds the standalone HTML from [web/](web/). `just paper` rechecks the collision bracket and regenerates the figures and all six one-page PDFs with pdfLaTeX, Latin Modern and TikZ. `just manuscripts` rebuilds the three longer PDFs in `docs/`.
 - `just proof` runs Lean 4.37.1 on one thread without Mathlib. The [formal scope](formal/README.md) lists the algebraic statements and their assumptions. Calculus, physical interpretation and numerical integration are separate.
 - An optional [independent quadrature check](scripts/check_wave_quadrature.py) uses NumPy. The lab and the rational checks need no scientific Python packages.
 - Browser tests use Playwright. Run `python3 -B scripts/check_demo.py` with optional `--browser webkit` or `--browser firefox`. Add `--orbit-preview docs/plane.webp --wave-preview docs/wave.webp` to regenerate both animations with FFmpeg.
-- After committing the generated files, `just publish` publishes only the HTML, the eight PDFs and an empty `.nojekyll` to `origin/gh-pages`. GitHub Pages serves that branch from its root.
+- After committing the generated files, `just publish` publishes only the HTML, the nine PDFs and an empty `.nojekyll` to `origin/gh-pages`. GitHub Pages serves that branch from its root.
 
 ## Related experiments
 

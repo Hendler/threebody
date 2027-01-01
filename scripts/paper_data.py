@@ -1,9 +1,11 @@
-"""Regenerate the figures and check the numerical examples in all five notes."""
+"""Regenerate the figures and check the numerical examples in all six notes."""
 
 import json
 import math
 
 import curve_lab
+import detector_lab
+import detector_period
 import certify_lineup
 import forced_motion as fm
 import jupiter_check
@@ -132,7 +134,21 @@ def curve_results():
     print(rf"\def\moonfourth{{{circle['hermite']:.0f}}}")
 
 
+def detector_results():
+    offset, near = detector_lab.verify()
+    fixed = detector_period.measure(.01)
+    moving = detector_period.measure(.01, moving=True)
+    print(rf"\def\fixedTide{{{fixed.estimate:.5f}}}")
+    print(rf"\def\movingTide{{{moving.estimate:.5f}}}")
+    for name, fit in (("offset",offset), ("near",near)):
+        error = math.dist(fit.position,detector_lab.SOURCES[name])
+        print(rf"\def\{name}Miss{{{error:.5f}}}")
+        # Round position bounds outward for the table.
+        print(rf"\def\{name}Bound{{{math.ceil(fit.bound*1e5)/1e5:.5f}}}")
+
+
 def main():
+    detector_results()
     curve_results()
     for key, (x, _, _) in zip(("left", "right"), certify_lineup.verify(), strict=True):
         print(rf"\def\collision{key}{{{x}}}")

@@ -115,6 +115,59 @@ def curve(page):
     page.evaluate("scrollTo(0,0)")
 
 
+def detector(page):
+    at = page.locator
+    canvas = at("#detectorSpace")
+    at(".detectorJump").click()
+    assert canvas.is_visible() and at("#detectorTruth").is_hidden()
+    assert at("#detectorPosition").text_content() == "0.75, -0.25, 1.6"
+    assert at("#detectorMass").text_content() == "0.4"
+    assert "Three planes" in at("#detectorStatus").text_content()
+    assert at("#detector a[href='docs/detector.pdf']").is_visible()
+    def pixels():
+        return canvas.evaluate("el=>el.toDataURL()")
+    for action in (lambda: canvas.press("ArrowRight"), at("#detectorPlanes").uncheck,
+                   at("#detectorReveal").check):
+        previous = pixels()
+        action()
+        assert previous != pixels()
+    assert at("#detectorTruth").is_visible()
+    at("#detectorPlanes").check()
+    at("#detectorNoise").select_option("1e-5")
+    def checked_error():
+        error = float(at("#detectorError").text_content())
+        assert 0 < error <= float(at("#detectorBound").text_content().removeprefix("≤ "))
+        return error
+    far = checked_error()
+    mode = at("#detectorMode")
+    mode.select_option("near")
+    assert checked_error() > 25*far
+    mode.select_option("axis")
+    assert at("#detectorPulse").is_disabled()
+    at("#detectorNoise").select_option("0")
+    assert at("#detectorStatus").text_content() == "Height unknown"
+    assert at("#detectorPosition").text_content() == "Unavailable"
+    at("#detectorPulse").check()
+    assert at("#detectorPosition").text_content() == "0, 0, 1.6"
+    assert at("#detectorMass").text_content() == "0.4"
+    assert at("#detectorNoise").is_disabled()
+    mode.select_option("tie")
+    assert not at("#detectorPulse").is_checked()
+    assert at("#detectorPosition").text_content() == "0, 0.6, 1.6"
+    mode.select_option("none")
+    assert at("#detectorStatus").text_content() == "No signal resolved"
+    assert at("#detectorPosition").text_content() == "Unavailable"
+    size = page.viewport_size
+    page.set_viewport_size({"width":320, "height":720})
+    mode.select_option("offset")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert canvas.bounding_box()["height"] >= 280
+    page.set_viewport_size(size)
+    at("#detectorReset").click()
+    assert at("#detectorTruth").is_hidden() and at("#detectorPlanes").is_checked()
+    page.evaluate("scrollTo(0,0)")
+
+
 def findings(page):
     at = page.locator
     result = at(".finding")
@@ -621,6 +674,7 @@ def check(page):
     page.set_default_timeout(5000)
     load(page)
     curve(page)
+    detector(page)
     findings(page)
     orbit(page)
     at = page.locator

@@ -4,6 +4,10 @@ Run `just proof` at the repository root using `just` and Lean 4.37.1 (pinned in 
 
 [Check.lean](Check.lean) prints the kernel axiom dependencies of each main theorem. Expected output contains only `propext`, `Classical.choice` and `Quot.sound`. The proofs are generic over algebraic structures, including linearly ordered fields with the indicated instances. They apply in particular to real coordinates.
 
+## Finding a fourth body
+
+[Detector.lean](Detector.lean) supports the [single-source detector](../docs/triangle-detector.md). `frequency` eliminates a common squared frequency. `edgeNormal`, `incidence`, `determinant` and `unique` establish the plane identities and intersection under the stated nonvanishing hypotheses. `coefficient` isolates one force coefficient. `jerk`, `tied`, `radialRelation` and `kickJump` check algebra used in the equal-distance cases. The proof of strict convexity for two planes, physical differentiation, reconstruction from a kick, error radius and numerical experiments are written or executable arguments.
+
 ## One new gravity evaluation per step
 
 [OrbitStep.lean](OrbitStep.lean) checks the algebra of the [shifted Numerov recurrence](../docs/spinning-triangle.md). The three-sample forecast has an error equal to the change in oscillator residual. It reproduces a sinusoid plus a constant. With harmonic positions and the specified weight identity, the shifted update and reconstruction give the exact next position. `launchDefect` factors the leading first-step error coefficient for a vertical mode. These checks leave the oscillator relation, Taylor expansions, velocity recovery, convergence, geometry and experiments as separate arguments.

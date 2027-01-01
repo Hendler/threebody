@@ -6,6 +6,7 @@
 
 | Question | Answer and scope | Reproduction |
 |---|---|---|
+| When is a fourth mass identifiable? | [Two relative acceleration vectors](triangle-detector.md) uniquely determine one off-plane mass and its position except at three equal distances. One ideal kick and a jerk jump cover that case. | `python3 -B scripts/detector_lab.py` |
 | When can one spin rate follow every vertical nudge to first order? | [Exactly when all distances are equal](spinning-triangle.md) for the specified numerical rule at planar relative equilibria. | `python3 -B scripts/curve_lab.py` |
 | Can we guarantee who lands in the middle? | [Mass and angle theorem](first-syzygy.pdf) for release from rest. The fixed-ranking criteria hold up through the inverse-square potential. For stronger singularities every ranking permits a binary first event. | [Proof](side-order.md) and [simulator](https://hendler.github.io/threebody/#lineup) |
 | Is there really one collision? | [Exactly one offset](lineup-certificate.md) inside an interval of width $10^{-11}$, now [extended to a window of width $0.00002$](lineup-shortcut.md). First-lineup separation is proportional to squared offset error within explicit, different bounds on the two sides. | `python3 -B scripts/certify_lineup.py` |
@@ -18,6 +19,7 @@
 
 ## Work that remains open
 
+- Bound the effect of position uncertainty, partial observations and finite actuator duration on the [fourth-body detector](triangle-detector.md). Establish what can still be inferred with several perturbers.
 - Determine the sharp derivative cutoff for arbitrary positive masses and noncoplanar tetrahedra.
 - Certify the weak-gravity numerical coefficients, study large observation times and solve the optimum at finite coupling. Find the exact budget and margin boundary for each dimension above four.
 - Classify the collision set outside the wider certified window. A local uniqueness result does not settle the rest of the family.
