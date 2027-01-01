@@ -178,6 +178,11 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
   .analysis,.limit{grid-template-columns:1fr;gap:30px;padding:34px 0}
   .data svg{max-height:260px}
 }
+@media(max-width:800px){
+  .masthead .repo{display:none}
+  .masthead nav{gap:14px}
+  .masthead .logo{font-size:23px;gap:5px}
+}
 @media(max-width:660px){
   .wrap{width:92%}
   main{padding-top:30px}

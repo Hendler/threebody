@@ -25,8 +25,7 @@ function startLab(config) {
     const spin=destination && el("spin").contains(destination);
     el("spin").hidden=!spin;
     el("motion").hidden=!!spin;
-    el("ideaLink").href=spin ? "#readings" : "#curveDetails";
-    if (destination===el("curveDetails")) destination.open=true;
+    el("ideaLink").href=spin ? "#readings" : "#curveProof";
     el("otherLab").href=spin ? "#simulation" : "#spin";
     el("otherLab").textContent=spin ? "3D orbit" : "Spin experiment";
     document.querySelector(".skip").href=spin ? "#experiment" : "#curveSpace";

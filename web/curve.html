@@ -5,10 +5,37 @@
             <h1 id="curveTitle">Three bodies.<br><em>Two arrows.</em></h1>
           </div>
           <div class="curveLead">
-            <p>Two arrows track the whole triangle. Give it a spin and nudge one corner up. Using the starting spin rate, we can predict the motion with <strong>one gravity calculation per step</strong> after launch.</p>
-            <p>Our largest miss after one turn was <strong>0.29 mm across 1,000 km</strong>. Sixth-order Hermite missed by 38 cm in the same 64 steps. Try a bigger push or a moon orbit to see where other methods win.</p>
+            <p id="curveFinding">When three bodies spin in an equilateral triangle, a tiny upward push on one corner makes it <strong>bob once per turn.</strong></p>
+            <p class="curveScore">0.1% push · 1,000 km sides · 64 steps · <b>0.29 mm miss</b></p>
           </div>
         </div>
+        <section id="curveProof" aria-label="Formula and proof for a small upward push">
+          <div>
+            <h2 class="kicker">The small-push formula</h2>
+            <div class="curveEquation"><math display="block" aria-label="Height at time t is approximately the upward speed divided by the spin rate, times the sine of the spin rate times t.">
+              <mi>z</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>≈</mo>
+              <mfrac><mi>u</mi><mi>ω</mi></mfrac><mspace width="0.2em"></mspace><mi>sin</mi><mo>(</mo><mi>ω</mi><mi>t</mi><mo>)</mo>
+            </math></div>
+            <p>Push one corner up at speed <i>u</i>. At time <i>t</i>, its height relative to another corner is <i>z</i>. This wave repeats once per turn at spin rate <i>ω</i>.</p>
+          </div>
+          <div>
+            <h2 class="kicker">The short proof</h2>
+            <div class="curveEquation"><math display="block" aria-label="The relative vertical acceleration equals minus G times total mass divided by side length cubed, times height. This equals minus the spin rate squared times height.">
+              <msup><mi>z</mi><mo>″</mo></msup><mo>=</mo><mo>−</mo>
+              <mfrac><mrow><mi>G</mi><mi>M</mi></mrow><msup><mi>L</mi><mn>3</mn></msup></mfrac><mspace width="0.15em"></mspace><mi>z</mi>
+              <mo>=</mo><mo>−</mo><msup><mi>ω</mi><mn>2</mn></msup><mi>z</mi>
+            </math></div>
+            <p>A lift <i>z</i> changes a side of length <i>L</i> to <math><msqrt><mrow><msup><mi>L</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></msqrt></math>. Ignore the tiny <i>z</i>² term and the sides stay equal. Gravity then pulls back with the same force per unit mass and distance in every direction, so the bob and spin share a frequency. <i>M</i> is total mass and <i>G</i> is the gravitational constant.</p>
+          </div>
+          <div>
+            <h2 class="kicker">The solver’s error bound</h2>
+            <div class="curveEquation"><math display="block" aria-label="Error is at most a constant for the chosen time span times the nudge squared times the step size to the fourth power.">
+              <mi>E</mi><mo>≤</mo><msub><mi>C</mi><mi>T</mi></msub><msup><mi>δ</mi><mn>2</mn></msup><msup><mi>h</mi><mn>4</mn></msup>
+            </math></div>
+            <p>Matching the spin captures the whole first-order wobble. For a fixed time span <i>T</i>, <i>C</i><sub>T</sub> is constant. Keep the step size <i>h</i> fixed and halving a small push <i>δ</i> cuts the error bound by four.</p>
+            <a class="textlink" href="__REPO__/docs/spinning-triangle.md">Full proof and solver equations ↗</a>
+          </div>
+        </section>
         <div class="lab curveLab">
           <div class="stage">
             <div class="space">
@@ -87,7 +114,7 @@
           <p><strong>Equal masses.</strong> Start with a spinning triangle 1,000 km on each side. Give A an upward speed, measured as a percentage of its speed relative to B. We check all three arrows after the time an undisturbed triangle takes to turn once. The table shows the largest distance between a predicted arrow tip and its reference tip. A vertical lift hardly changes the lengths at first. That’s why the starting spin is a good guide. Double a small nudge and our error grows about fourfold. Try overestimating the spin to see how much knowing that rate matters.</p>
           <p><strong>Why three is special.</strong> In a spinning equilateral triangle, every tiny up-and-down motion has the same rhythm as the spin. Our rule follows that rhythm exactly to first order. This works for every vertical push only when all pairs are equally far apart. Four different points in a plane can’t do that.</p>
           <p><strong>Star, planet and moon.</strong> We measure the moon’s position relative to the planet after one nominal orbit. Its tilted orbit has a 1,000 km semimajor axis. The choices set its initial eccentricity to 0, 0.0001, 0.001 or 0.3. The star perturbs even the circular start. Splitting the motion into two simpler orbits works particularly well here.</p>
-          <p><strong>How it works.</strong> Keep two arrows, their velocities and the motion of the center of mass. The last side closes the triangle. We estimate how the pulls will turn using the masses and the starting size of the orbit. Then we check gravity at the predicted positions and correct them. This version of Numerov’s method uses three recent pulls. The local curve fit estimates each turn separately using the rate of change of gravity.</p>
+          <p><strong>How it works.</strong> Keep two arrows, their velocities and the motion of the center of mass. The last side closes the triangle. We estimate how the pulls will turn using the masses and the starting size of the orbit. After launch, one gravity calculation per step corrects the predicted positions. This version of Numerov’s method uses three recent pulls. The local curve fit estimates each turn separately using the rate of change of gravity.</p>
           <p><strong>Checking the answer.</strong> The reference follows three ideal point masses with Newtonian gravity using 60-digit arithmetic. The error measures how well we solve those equations. It cannot tell you how close a forecast is to the real Moon. Python supplies the reference and the Hermite and Kepler comparisons. Your browser recomputes both fits.</p>
           <p><strong>Different costs.</strong> At 64 steps we calculate gravity 67 times including launch and the final velocity. Sixth-order Hermite also uses 67 samples, plus the rate of change of gravity each time. The local fit and fourth-order Hermite use 65 such samples. The Kepler method corrects two separate orbits. We cap the number of corrections at the step count. These operations take different amounts of time.</p>
           <div class="readingLinks"><a href="__REPO__/docs/spinning-triangle.md" class="textlink">Triangle result ↗</a><a href="__REPO__/docs/kepler-comparison.md" class="textlink">Kepler comparison ↗</a><a href="__REPO__/scripts/curve_lab.py" class="textlink">Check the numbers ↗</a><a href="__REPO__/docs/gap.md" class="textlink">Tiny gravity differences ↗</a></div>

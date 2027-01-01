@@ -24,6 +24,17 @@ def curve(page):
     at = page.locator
     scene, seek = at("#curveSpace"), at("#curveSeek")
     assert at("#curveTitle").is_visible() and scene.is_visible()
+    def check_proof():
+        proof = at("#curveProof")
+        assert proof.is_visible() and "bob once per turn" in at("#curveFinding").inner_text()
+        assert proof.bounding_box()["y"] + proof.bounding_box()["height"] <= scene.bounding_box()["y"]
+        formulas = proof.locator("math[display=block]")
+        assert formulas.count() == 3
+        for formula in formulas.all():
+            assert formula.is_visible() and formula.get_attribute("aria-label")
+            assert formula.evaluate("el => el.getBoundingClientRect().right <= innerWidth")
+    check_proof()
+    assert at("#ideaLink").get_attribute("href") == "#curveProof"
     initial = ["0.291 mm", "38.1 cm", "0.8 mm", "101 m", "44.9 km"]
     assert at(".curveTable td").all_text_contents() == initial
     assert at("#curveVerdict").text_content().startswith("Sixth-order Hermite missed")
@@ -95,6 +106,7 @@ def curve(page):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert scene.bounding_box()["height"] >= 280
     assert at("#curveLegend").is_visible()
+    check_proof()
     page.set_viewport_size(size)
     at("#curveReset").click()
     assert at("#curveTriple").is_checked() and at("#curveZoom").is_checked()
