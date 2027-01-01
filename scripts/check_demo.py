@@ -124,6 +124,12 @@ def detector(page):
     assert at("#detectorMass").text_content() == "0.4"
     assert "Three planes" in at("#detectorStatus").text_content()
     assert at("#detector a[href='docs/detector.pdf']").is_visible()
+    citation = at("#detector .waveHeading .detectorSource")
+    assert citation.is_visible() and "OpenAI" in citation.inner_text()
+    source = ("https://github.com/openai/math/blob/main/preprints/"
+              "Tidal-observation-and-steering-in-the-Newtonian-N-body-problem-December-29-2026/")
+    assert citation.get_by_role("link", name="Tidal observation and steering in the Newtonian N-body problem").get_attribute("href") == source + "paper.pdf"
+    assert citation.get_by_role("link", name="Theorem 2.1").get_attribute("href") == source + "build/main.tex#L370-L421"
     def pixels():
         return canvas.evaluate("el=>el.toDataURL()")
     for action in (lambda: canvas.press("ArrowRight"), at("#detectorPlanes").uncheck,

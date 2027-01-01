@@ -1,5 +1,8 @@
 .detectorJump{display:inline-block;font-size:15px;letter-spacing:0;margin-top:10px}
 #detector{border-top:1px solid var(--rule);padding-block:34px 40px}
+.detectorSource{margin-top:10px;color:var(--quiet);font-size:14px;line-height:1.6;text-wrap:pretty}
+.detectorSource a{color:var(--teal)}
+.detectorSource a:last-child{white-space:nowrap}
 .detectorLab{grid-template-columns:minmax(0,1fr) clamp(372px,34vw,444px)}
 #detectorSpace{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #detectorSpace:active{cursor:grabbing}
