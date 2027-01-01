@@ -832,7 +832,7 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
           <p class="kicker">Three-body problem · Preprint</p>
           <h1 id="finding">Predict the first lineup <em>without tracing the orbit.</em></h1>
           <p>Drop three bodies from rest under Newtonian gravity, with BC longest, AC next and AB shortest. <strong>If B is at least as heavy as A, then A will be in the middle</strong> when they first line up, whatever C weighs.</p>
-          <p>We extend the <a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/three-body-history.md">equal-mass result</a> to unequal masses and show exactly where the guarantee ends. If A is heavier, the same masses and side order can yield A in the middle, B in the middle, or a collision.</p>
+          <p>We extend the <a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/three-body-history.md">equal-mass result</a> to unequal masses and show <a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/side-order.md">exactly where the guarantee ends</a>. If A is heavier, the same masses and side order can yield A in the middle, B in the middle, or a collision.</p>
         </div>
         <svg class="lineupSketch" viewBox="0 0 460 206" role="img" aria-labelledby="sketchTitle sketchDesc">
           <title id="sketchTitle">From a triangle to a straight line</title>
@@ -859,12 +859,12 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
         <div class="findingLinks tryLinks" role="navigation" aria-label="Check the result">
           <a class="action primary" href="#lineup">Test the rule ↓</a>
           <a href="#simulation">3D orbit ↓</a>
-          <a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/side-order.md">Full proof ↗</a>
+          <a href="docs/first-syzygy.pdf">Full paper ↗</a>
         </div>
       </div>
       <div class="evidence tryLinks">
-        <p><a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/lineup-certificate.md">Collision bound ↗</a> Start A and B one unit apart. For masses 4, 1 and 1, we proved they collide for at least one starting position of C in an interval just 10<sup>−11</sup> units wide.</p>
-        <p><a href="#response">Quantum limit ↓</a> For a Gaussian wave with equal springs, the best unit quadratic push gives a <strong>90.92%</strong> chance that C is closer to A than to B. It remains optimal at every normalized margin. <a href="#quantum">Try gravity ↓</a></p>
+        <p><a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/lineup-certificate.md">Unique collision ↗</a> For masses 4, 1 and 1, exactly one starting offset in our 10<sup>−11</sup>-wide interval makes A and B collide at first lineup. Halve the error on either side and their separation falls to about a quarter.</p>
+        <p><a href="#response">Quantum limit ↓</a> For a Gaussian wave with equal springs, the best unit quadratic push gives a <strong>90.92%</strong> chance that C is closer to A than to B. It wins at every margin through four dimensions. In five, another push can win. <a href="#quantum">Try gravity ↓</a></p>
       </div>
             <section id="lineup" aria-labelledby="dropTitle">
         <div class="waveHeading">
@@ -936,7 +936,7 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
         <div class="waveExplanation">
           <div>
             <h3>Where does the answer change?</h3>
-            <p>Give A four times the mass of B. Press <b>Compare</b> twice. The initial side ranking stays the same, yet B and A take turns in the middle. At 0.050 the lead changes twice. A separate calculation with rounding bounds proves that A and B collide for at least one shift between <b>0.03354879058</b> and <b>0.03354879059</b>. The slider samples either side. Uniqueness is open.</p>
+            <p>Give A four times the mass of B. Press <b>Compare</b> twice. The initial side ranking stays the same, yet B and A take turns in the middle. At 0.050 the lead changes twice. We proved that exactly one shift makes A and B collide in the interval between <b>0.03354879058</b> and <b>0.03354879059</b>. Miss that shift by a tiny amount within this interval. At first lineup the gap is about 0.046 times the squared error on the left and 0.030 times it on the right. The slider shows wider misses.</p>
             <div class="readingLinks"><a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/lineup-lab.md">Slow clock ↗</a><a class="textlink" href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/lineup-certificate.md">Check the interval ↗</a></div>
           </div>
           <div>
@@ -1147,8 +1147,8 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
           </div>
           <div>
             <h3>One optimum for every margin</h3>
-            <p>Three equal masses are joined by equal ideal springs. For this cloud the optimum holds across every time and all 21 coefficients of a quadratic phase at fixed energy. The controls explore two of those coefficients. Match the spreads to see the classical and quantum curves agree. With Newtonian gravity the optimum is open. A much stronger push, k = 25, guarantees over 99.35% at a zero margin by t = 0.040 in the stated units.</p>
-            <div class="readingLinks"><a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/focus.md" class="textlink">Sharp bound ↗</a><a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/focus-gravity.md" class="textlink">Bounds under gravity ↗</a></div>
+            <p>Three equal masses are joined by equal ideal springs. For this cloud the optimum holds across every time and all 21 coefficients of a quadratic phase at fixed energy. The controls explore two of those coefficients. Match the spreads to see the classical and quantum curves agree. The all-margin guarantee works through four spatial dimensions. In five, a different push can win at a high margin. Add weak Newtonian attraction in 3D and the first-order calculation at k = 1 suggests a small inward squeeze and an earlier measurement.</p>
+            <div class="readingLinks"><a href="docs/steering.pdf" class="textlink">Steering paper ↗</a><a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/focus-gravity.md" class="textlink">Gravity bounds ↗</a><a href="https://github.com/Hendler/threebody/blob/research/pair-motion/docs/weak-gravity.md" class="textlink">Weak gravity ↗</a></div>
           </div>
         </div>
       </section>
@@ -1278,7 +1278,7 @@ footer a{text-decoration:none;display:inline-block;margin-left:15px}
           <div class="simpleRule"><span>Speed ≥</span><span><span>4 × angular momentum</span><span>total mass × longest side²</span></span></div>
           <p>Speed means radians per time unit. The rule uses the magnitude of angular momentum about the center of mass. It applies between collisions, with no outside forces.</p>
           <p id="example3d"></p>
-          <a href="moving-plane.pdf" class="textlink">See the one-page argument ↗</a>
+          <div class="readingLinks"><a href="moving-plane.pdf" class="textlink">One-page argument ↗</a><a href="docs/precession.pdf" class="textlink">Sharp speed bound ↗</a></div>
         </div>
       </section>
       <section class="limit how estimate" id="weigh" aria-labelledby="weighTitle">
